@@ -56,9 +56,9 @@ tamamlanmış sonuç henüz yok; B'deki kötüleşme yalnız artırmaya bağlana
 - **Hazır iBVP-FactorizePhys sınandı:** resmî ağ profili ve dikkat modülü açık ek kontrol, mevcut test
   hattında tur5'i geçemedi. Yeni aday çıkarımları CPU'da yapıldı; eski tur5 sonuçları doğrulanmış
   önbellekten kullanıldı. [CPU karşılaştırması ve protokol sınırları](results/derin_ogrenme/ibvp_pretrained/SONUCLAR.md).
-- **EMPD karşılaştırmasının ilk Kaggle denemesi** 30 Kasım'da girdi kontrolünde durdu.
-  Defter 283 PhysDrive oturumundan hiçbirini göremediği için bu koşuda eğitim başlamadı.
-  [PhysDrive ve EMPD karşılaştırma defteri](kaggle/rppg_empd_karsilastirma.ipynb).
+- **EMPD karşılaştırması veri hazırlığında.** 2 Aralık çıktısında 193 EMPD kaydından 133'ü işlendi.
+  112 kaydın kesitleri hazır, 21 kayıt elendi. A/B eğitim sonuçları henüz oluşmadı.
+  [Koşu günlüğü](docs/07_arastirma_gunlugu.md#2-aralık-2026--empd-veri-hazırlığı) · [Kaggle defteri](kaggle/rppg_empd_karsilastirma.ipynb).
 
 ---
 

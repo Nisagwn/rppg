@@ -78,6 +78,12 @@ model kullanıldı.
 | 26 Kasım | PhysDrive, PURE ağırlıklarından FactorizePhys ince ayarı | 3 epoch tamamlandı. Doğrulama MAE başlangıçta **18,84 BPM**, sonraki epoch'larda sırasıyla 26,26, 24,68 ve 22,45 BPM oldu. Doğrulamada başlangıç ağırlıkları seçildi. Bu ağırlıklarla 45 test kaydının değerlendirilebilen 38'inde oturum başına ortalama MAE **12,02 BPM** oldu. Kaynak, indirilen Kaggle çıktısındaki `physdrive_full/rapor.json`. [Eğitim defteri](../kaggle/rppg_physdrive_cpu_pilot.ipynb) |
 | 30 Kasım | PhysDrive ve PhysDrive + EMPD karşılaştırması, Kaggle sürüm 1 | Girdi kontrolünde beklenen 283 PhysDrive oturumundan 0'ı bulundu. Koşu ilk eğitim adımından önce durdu. Bu sürüm için ağırlık veya test sonucu oluşmadı. [A/B deney defteri](../kaggle/rppg_empd_karsilastirma.ipynb) |
 
+### 2 Aralık 2026 — EMPD veri hazırlığı
+
+Kaggle çıktısı `results (20).zip` içinde 193 EMPD kaydından 133'ü için işlem kaydı var.
+112 kaydın RGB ve nabız kesitleri hazır, 21 kayda dışlama nedeni yazılmış. Kalan 60 EMPD kaydı ve PhysDrive kesitleri sonraki koşuya kalmış.
+Arşivde model ağırlığı veya `comparison.json` bulunmuyor. Sonraki koşu, bu sürümün **Notebook Output** girdisini kullanarak hazırlığı sürdürebilir. [Kaggle defteri](../kaggle/rppg_empd_karsilastirma.ipynb)
+
 ---
 
 ## 3. Bulgular (makale için katkı adayları)
