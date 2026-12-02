@@ -14,16 +14,11 @@ sinyal işlemeyle başlayıp derin öğrenmeye uzanıyor; sonunda telefonun tara
 
 ---
 
-## Güncel durum — 23 Kasım 2026
+## Güncel durum — 2 Aralık 2026
 
-**PhysDrive erişim bağlantısı alındı; veri henüz eğitimde kullanılmadı.** Yaklaşık 70 GB olarak bildirilen ZIP'in
-gerçek dosya yapısı, katılımcı eşlemesi ve RGB/PPG zamanlaması henüz doğrulanmadı.
-[`inspect_physdrive_zip.py`](scripts/inspect_physdrive_zip.py), arşivi çıkarmadan envanter ve küçük etiket
-dosyalarının biçim raporunu üretir; video gövdelerini okumaz, GPU kullanmaz. Tercih edilen ilk adım yerel ZIP'i
-incelemektir. [Kaggle ön kontrol defteri](kaggle/rppg_physdrive_onkontrol.ipynb) de eklendi; **bu bir eğitim
-defteri değildir**. Bulut kullanım izni varsa özel HF deposundaki ZIP de bloklar hâlinde okunabilir
-(`--hf-repo kullanici/depo --hf-file dosya.zip`, ortamda `HF_TOKEN`); gerçek PhysDrive üzerinde bu yol
-henüz denenmedi. İndirme bağlantısı, ham veri ve kişisel başvuru belgeleri depoya eklenmez.
+**PhysDrive ince ayarı 26 Kasım'da tamamlandı.** Üç epoch boyunca en düşük doğrulama hatası
+başlangıç ağırlıklarında kaldı (18,84 BPM). Bu ağırlıkların test hatası, değerlendirilebilen 38 oturumda
+12,02 BPM oldu. [Eğitim geçmişi ve Kaggle defterleri](docs/07_arastirma_gunlugu.md#kasım-2026-eğitim-kayıtları)
 
 **Uygulamanın varsayılanı hâlâ 5. tur FactorizePhys (tur5), sürüm v19.** Son deneyler mevcut modelin yerine
 geçecek bir iyileşme göstermedi. [Mevcut model](https://nisagwn.github.io/rppg/?model=tur5) ve
@@ -61,9 +56,9 @@ tamamlanmış sonuç henüz yok; B'deki kötüleşme yalnız artırmaya bağlana
 - **Hazır iBVP-FactorizePhys sınandı:** resmî ağ profili ve dikkat modülü açık ek kontrol, mevcut test
   hattında tur5'i geçemedi. Yeni aday çıkarımları CPU'da yapıldı; eski tur5 sonuçları doğrulanmış
   önbellekten kullanıldı. [CPU karşılaştırması ve protokol sınırları](results/derin_ogrenme/ibvp_pretrained/SONUCLAR.md).
-- **EMPD henüz eğitim veya testte kullanılmadı.** Yalnız metadata, küçük PPG örneği ve arşiv başlıkları
-  incelendi; RGB/PPG veri yükleyicisi henüz yok.
-  [Yeni veri kaynaklarının 11 Kasım tarihli teknik incelemesi](research_notes/veri_arastirmasi_2026_11_11/ARASTIRMA.md).
+- **EMPD karşılaştırmasının ilk Kaggle denemesi** 30 Kasım'da girdi kontrolünde durdu.
+  Defter 283 PhysDrive oturumundan hiçbirini göremediği için bu koşuda eğitim başlamadı.
+  [PhysDrive ve EMPD karşılaştırma defteri](kaggle/rppg_empd_karsilastirma.ipynb).
 
 ---
 
@@ -162,7 +157,7 @@ sonuç göstermez; hata, sonuç verdiği saniyelerde ölçülür.
 |---|---|
 | **Araştırma günlüğü:** bütün deneyler, bulgular, anlamlılık testleri, olumsuz sonuçlar | [`docs/07_arastirma_gunlugu.md`](docs/07_arastirma_gunlugu.md) |
 | Eğitim turlarının ayrıntılı sonuçları | [`results/derin_ogrenme/`](results/derin_ogrenme/) (`kaggle_tur*/SONUCLAR.md`) |
-| Telefon uyarlama B/42: tamamlanan son ince ayar, başlangıç ve son model kontrolü | [`B deney raporu`](results/derin_ogrenme/telefon_uyarlama_B_seed42/SONUCLAR.md) |
+| Telefon uyarlama B/42, başlangıç ve son model kontrolü | [`B deney raporu`](results/derin_ogrenme/telefon_uyarlama_B_seed42/SONUCLAR.md) |
 | PURE S1, mobil aday ve S1/S2 tekrar planı | [`PURE sonrası adımlar`](docs/06_pure_sonraki_adimlar.md) |
 | Hazır iBVP modeliyle CPU karşılaştırması | [`iBVP sonuçları`](results/derin_ogrenme/ibvp_pretrained/SONUCLAR.md) |
 | Yeni veri kaynakları ve EMPD teknik incelemesi (11 Kasım) | [`Veri araştırması`](research_notes/veri_arastirmasi_2026_11_11/ARASTIRMA.md) |

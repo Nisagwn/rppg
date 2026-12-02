@@ -4,7 +4,7 @@ Bu belge, proje bittikten sonra yazılacak makalenin ham malzemesidir. Hangi den
 hangi kararın alındığı ve neyin başarısız olduğu kronolojik olarak burada toplanır. Ayrıntılı tablolar ilgili
 klasörlerdeki `SONUCLAR.md` dosyalarındadır; burada yalnızca özet ve kaynak gösterilir.
 
-Son güncelleme: 17 Ekim 2026.
+Son güncelleme 2 Aralık 2026.
 
 ---
 
@@ -68,6 +68,15 @@ model kullanıldı.
 | 7D (7B'den ince ayar) | 4.06 | **1.31** | 1.57 | 13.17 |
 | 7E (D + sabit paylar, son epoch) | 3.57 | **1.31** | 1.50 | 13.84 |
 | 8F (7E + UBFC-Phys, son epoch) | 3.64 | 1.60 | 1.39 | 13.53 |
+
+### Kasım 2026 eğitim kayıtları
+
+| Tarih | Deney | Durum ve sonuç |
+|---|---|---|
+| 11 Kasım | PURE → UBFC, MMRPhys S1, seed 42 | 30 epoch tamamlandı. PURE doğrulamasında seçilen epoch 2, UBFC'nin 42 kişisinde 0,69 BPM pencere MAE ve 0,89 BPM video MAE verdi. [PURE sonuçları](06_pure_sonraki_adimlar.md) |
+| 12 Kasım | Telefon uyarlama B, seed 42 | 20 epoch tamamlandı. Aynı 48 MCD test kaydında tur5 ve doğrulamada seçilen başlangıç ağırlıkları 1,2704 BPM, son epoch 1,5030 BPM pencere MAE verdi. [B koşusunun raporu](../results/derin_ogrenme/telefon_uyarlama_B_seed42/SONUCLAR.md) |
+| 26 Kasım | PhysDrive, PURE ağırlıklarından FactorizePhys ince ayarı | 3 epoch tamamlandı. Doğrulama MAE başlangıçta **18,84 BPM**, sonraki epoch'larda sırasıyla 26,26, 24,68 ve 22,45 BPM oldu. Doğrulamada başlangıç ağırlıkları seçildi. Bu ağırlıklarla 45 test kaydının değerlendirilebilen 38'inde oturum başına ortalama MAE **12,02 BPM** oldu. Kaynak, indirilen Kaggle çıktısındaki `physdrive_full/rapor.json`. [Eğitim defteri](../kaggle/rppg_physdrive_cpu_pilot.ipynb) |
+| 30 Kasım | PhysDrive ve PhysDrive + EMPD karşılaştırması, Kaggle sürüm 1 | Girdi kontrolünde beklenen 283 PhysDrive oturumundan 0'ı bulundu. Koşu ilk eğitim adımından önce durdu. Bu sürüm için ağırlık veya test sonucu oluşmadı. [A/B deney defteri](../kaggle/rppg_empd_karsilastirma.ipynb) |
 
 ---
 
