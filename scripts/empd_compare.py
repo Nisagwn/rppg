@@ -15,10 +15,10 @@ from empd_cache import CACHE, save
 from physdrive_full import atomic_save
 
 SEED = 42
-EPOCHS = 3
+EPOCHS = 5
 STEPS = 160
 BATCH = 2
-LR = 5e-5
+LR = 1e-5
 
 
 def load_records(cache):
@@ -137,7 +137,11 @@ def run_arm(arm, records, out, device):
             best_epoch, best = epoch, selection
             atomic_save({"model": model.state_dict(), "arch": "factorizephys", "epoch": epoch},
                         checkpoint, torch.save)
-        print(f"{arm} epoch {epoch}: val MAE {selection:.2f} BPM, seçilen epoch {best_epoch}", flush=True)
+        physdrive_mae = scores["physdrive"]["mae_bpm"]
+        empd_mae = scores["empd"]["mae_bpm"]
+        print(f"{arm} epoch {epoch}: PhysDrive val {physdrive_mae:.2f} BPM, "
+              f"EMPD val {empd_mae:.2f} BPM, dengeli val {selection:.2f} BPM, "
+              f"seçilen epoch {best_epoch}", flush=True)
         save(history, out / f"{arm}_validation.json")
     model.load_state_dict(torch.load(checkpoint, map_location=device, weights_only=True)["model"])
     rows = measure(model, [r for r in records if r["split"] == "test"], device)
