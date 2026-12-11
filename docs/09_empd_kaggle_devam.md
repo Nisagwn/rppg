@@ -1,6 +1,6 @@
 # EMPD Kaggle koşusu — devam notu
 
-Son güncelleme: 10 Aralık 2026
+Son güncelleme: 11 Aralık 2026
 
 ## Amaç
 
@@ -28,6 +28,17 @@ Yerel `Downloads/results (20).zip` arşivinin içindekiler 10 Aralık'ta kontrol
 
 Önceki kullanıcı ekran görüntüsünde yeni Kaggle sürümü GPU T4 x2 ile çalışıyor görünüyordu. Logun son görünen satırları kod depolarının klonlanmasıydı. Bu, veri hazırlığının veya eğitimin başladığını doğrulamaz. Bu not yazılırken daha yeni bir Kaggle logu, yeni Notebook Output ya da sonuç ZIP'i incelenmedi.
 
+## 11 Aralık — düşük öğrenme oranlı A/B koşusu ve karar
+
+Yerel `Downloads/comparison.json` dosyası, Kaggle'daki son `LR=1e-5` koşusunun raporudur. Eğitim 5 epoch ve 160 adım/epoch ile tamamlandı. A ve B'de seçim ölçütü her iki veri kümesinin dengeli doğrulama MAE ortalamasıdır.
+
+- Her iki koşuda da epoch 0, yani başlangıç ağırlıkları seçildi.
+- Başlangıç PhysDrive doğrulama MAE'si 13,93 BPM. A'nın epoch 1–5 PhysDrive doğrulama MAE'si 14,88–15,87 BPM; B'ninki 15,27–16,41 BPM oldu.
+- Eğitim kaybı epoch'lar boyunca düştü, fakat PhysDrive doğrulama hatası başlangıç değerinin altına inmedi.
+- Seçilen A ve B ağırlıkları başlangıç checkpoint'i olduğundan test tahminleri birebir aynı. PhysDrive test MAE'si 10,95 BPM, EMPD test MAE'si 4,19 BPM. Raporlanan A/B test farkı bütün gruplarda 0 BPM.
+- Bu koşu EMPD eklemesinin iyileşme sağladığını göstermiyor. Düşük öğrenme oranlı bir eğitim daha başlatılmayacak; şimdilik başlangıç modeli en iyi aday olarak korunacak.
+- Sonraki araştırma adımı yeni eğitim değil, PhysDrive eğitim/validasyon kayıtlarının sinyal kalitesi, zaman hizası ve kişi bazında hata dağılımını incelemek.
+
 ## Devam kontrolü
 
 1. Kaggle'da `notebooke86d43c5be` son sürümünün **Logs** sekmesinde koşunun durumunu ve en yeni satırları kontrol et.
@@ -40,4 +51,5 @@ Yerel `Downloads/results (20).zip` arşivinin içindekiler 10 Aralık'ta kontrol
 
 - 30 Kasım: İlk deneme `/kaggle/input` içinde PhysDrive oturumlarını bulamadı (0/283) ve eğitim başlamadan sonlandı.
 - 2 Aralık: Sonraki çıktı 133 EMPD kaydını işledi. Yerel `results (20).zip` içinde 112 kullanılabilir kesit ve 21 dışlama kaydı doğrulandı.
-- 10 Aralık: Yeni Kaggle sürümünün T4 x2'de çalışmaya başladığına dair ekran görüntüsü alındı. Görünen logda yalnızca kod klonlama vardı. Hazırlık ve eğitim sonucu henüz teyit edilmedi.
+- 10 Aralık: İlk EMPD ve PhysDrive A/B koşusu tamamlandı. İki model de epoch 0 checkpoint'ini seçti; A/B test tahminleri birebir aynıydı.
+- 11 Aralık: `LR=1e-5`, 5 epoch koşusu tamamlandı. Doğrulamada başlangıç checkpoint'i seçildi. Yeni eğitim durduruldu, başlangıç modeli mevcut en iyi aday olarak tutuluyor.
