@@ -38,7 +38,9 @@ Yerel Windows Python ortamında OpenCV (`cv2`) kurulu olmadığı için ZIP'teki
 
 ## Önerilen sonraki adım
 
-Yeni eğitim yerine Kaggle'da eğitim hücrelerini çalıştırmadan yalnızca tanı çıktısı üret:
+Yeni eğitim yerine [eğitim çalıştırmayan Kaggle tanı defterini](../kaggle/rppg_physdrive_diagnostic.ipynb) kullan. Son 5 epoch'luk Notebook Output'u Input olarak bağla; defter CPU'da doğrulama tahminlerini kişi/oturum bazında çıkarıp örneklenmiş RGB/BVP kesitlerinde POS uyumunu ölçer. Eğitim ağırlıklarını değiştirmez.
+
+Tanıda şunları üret:
 
 1. PhysDrive eğitim/doğrulama/test her oturum için yüz oranı, geçerli blok sayısı ve dışlama nedenini yazdır.
 2. Doğrulama için kişi ve oturum bazında MAE/bias üret; özellikle düşük yüz oranlı oturumları yüksek oranlılarla karşılaştır.
