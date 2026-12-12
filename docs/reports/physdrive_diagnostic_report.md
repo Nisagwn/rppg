@@ -65,3 +65,17 @@ Aynı A ağırlıkları ve aynı 12 CFW2 doğrulama bloğu korunarak dört oturu
 - Oturumlar karışık: AS 24,82→24,66; AT 41,45→48,79; BT 32,71→21,87; CT 11,64→15,50 BPM. BT'deki iyileşme tüm gruba genellenmiyor.
 
 Modelin eğitimi Haar ön işlemeyle yapıldığı için YuNet kareleri modelin gördüğü dağılımdan farklı olabilir. Bu yüzden bu sonuç “YuNet daha iyi/kötü” kararı değildir; yalnızca kırpıcıyı değiştirmenin tek başına sorunu çözmediğini gösterir. CSV'de blok bazındaki tüm tahminler var: `physdrive_yunet_crop_compare.csv`.
+
+## Örtüşmeli çıkarım (TTA) — CPU, yeniden eğitim yok
+
+Model ağırlıkları ve görüntü kırpımları değiştirilmeden 160 karelik parçalar %50 örtüştürülerek birleştirildi. Aynı değerlendirme koduyla varsayılan ve örtüşmeli çıkarım karşılaştırıldı; ayrıca yatay çevirme TTA'sı da doğrulama kümesinde ölçüldü.
+
+| PhysDrive bölümü | Varsayılan kişi dengeli MAE | Örtüşmeli kişi dengeli MAE | Fark |
+|---|---:|---:|---:|
+| Doğrulama (5 kişi, 69 blok) | 13,933 | 12,979 | −0,953 BPM |
+| Test (8 kişi, 114 blok) | 10,948 | 10,863 | −0,086 BPM |
+
+Doğrulamadaki farkın büyük kısmı CFW2 oturumlarından geldi; test kümesinde aynı kazanım görülmedi. Dolayısıyla örtüşme doğrulama sonucunu iyileştiriyor gibi görünse de bağımsız testte fark çok küçük ve kişi bazında karışık. Bunu gerçek genelleme artışı veya yeni en iyi model olarak sunmuyorum; ana rapordaki model ve ölçüm değişmeden kalmalı. Yatay çevirme tek başına doğrulama MAE'sini **13,829**, örtüşme+çevirme **13,537 BPM** yaptı; ikisi de örtüşmenin tek başına sonucundan daha zayıf.
+
+- `validation_tta_all.csv` — PhysDrive doğrulamasındaki 69 blok, dört çıkarım çeşidi
+- `physdrive_test_tta.csv` — PhysDrive testindeki 114 blok, varsayılan ve örtüşmeli çıkarım
