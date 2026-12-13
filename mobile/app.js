@@ -42,7 +42,7 @@ const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
 const state = {
-  mode: "face", running: false, stream: null, track: null, torch: false, camLock: "", lumaHist: [], maskProb: {}, raw: [], wakeLock: null,
+  mode: "face", running: false, starting: false, stream: null, track: null, torch: false, camLock: "", lumaHist: [], maskProb: {}, raw: [], wakeLock: null,
   samples: [], tracker: new OnlineHRTracker(), motionHist: [],
   bbox: null, lastDet: 0, frameNo: 0, prevGray: null, frameTimes: [], log: [], t0: 0, timer: null, lastBvp: null,
   // teşhis: saniyelik kayıt (kare sayısı, yüz kutusu olan kare, tespit denemesi/başarısı, analizin durduğu yer)
@@ -781,6 +781,22 @@ function quickEnd() {
 const meanLuma = () => state.lumaHist.reduce((a, b) => a + b, 0) / (state.lumaHist.length || 1);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+function cameraErrorMessage(error) {
+  const messages = {
+    NotAllowedError: "kamera izni verilmedi. Tarayıcı adres çubuğundaki kilit simgesinden kamera iznini açın.",
+    PermissionDeniedError: "kamera izni verilmedi. Tarayıcı ayarlarından bu siteye kamera izni verin.",
+    NotFoundError: "kullanılabilir kamera bulunamadı.",
+    DevicesNotFoundError: "kullanılabilir kamera bulunamadı.",
+    NotReadableError: "kamera başka bir uygulama tarafından kullanılıyor olabilir. Diğer kamera uygulamalarını kapatıp yeniden deneyin.",
+    TrackStartError: "kamera başlatılamadı. Kamerayı kullanan diğer uygulamaları kapatıp yeniden deneyin.",
+    OverconstrainedError: "seçilen kamera bu görüntü ayarlarını desteklemiyor. Diğer kamerayı deneyin.",
+    ConstraintNotSatisfiedError: "seçilen kamera bu görüntü ayarlarını desteklemiyor. Diğer kamerayı deneyin.",
+    SecurityError: "kamera erişimi güvenli bağlantı gerektiriyor. Sayfayı HTTPS üzerinden açın.",
+    AbortError: "kamera başlatma işlemi kesildi. Biraz bekleyip yeniden deneyin.",
+  };
+  return messages[error?.name] || error?.message || "beklenmeyen bir tarayıcı hatası oluştu.";
+}
+
 async function lockCamera(track) {
   const caps = track.getCapabilities?.() || {}, cur = track.getSettings?.() || {};
   const want = [
@@ -810,86 +826,113 @@ async function lockCamera(track) {
 }
 
 async function start() {
+  if (state.running || state.starting) return;
   if (!navigator.mediaDevices?.getUserMedia) {
     setStatus("Bu tarayıcı kameraya erişemiyor (HTTPS gerekli)", "bad");
     return;
   }
+  state.starting = true;
   const facingMode = state.mode === "face" ? state.facing : "environment";
   try {
+    setStatus("Kamera başlatılıyor…", "fair");
     state.stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } },
       audio: false,
     });
-  } catch (e) {
-    setStatus(`Kamera açılamadı: ${e.name === "NotAllowedError" ? "izin verilmedi" : e.message}`, "bad");
-    return;
-  }
-  state.track = state.stream.getVideoTracks()[0];
-  els.video.srcObject = state.stream;
-  await els.video.play().catch(() => {});
-  await new Promise((r) => (els.video.videoWidth ? r() : els.video.addEventListener("loadedmetadata", r, { once: true })));
+    state.track = state.stream.getVideoTracks()[0];
+    if (!state.track) throw new Error("kamera akışı görüntü içermiyor.");
+    els.video.srcObject = state.stream;
+    await els.video.play();
+    if (!els.video.videoWidth) await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => finish(new Error("kameradan görüntü alınamadı. Kamera iznini ve bağlantısını kontrol edip yeniden deneyin.")), 12000);
+      const finish = (error) => {
+        clearTimeout(timeout);
+        els.video.removeEventListener("loadedmetadata", onReady);
+        els.video.removeEventListener("error", onError);
+        error ? reject(error) : resolve();
+      };
+      const onReady = () => finish();
+      const onError = () => finish(new Error("kameradan görüntü alınamadı. Kamerayı kapatıp yeniden deneyin."));
+      els.video.addEventListener("loadedmetadata", onReady, { once: true });
+      els.video.addEventListener("error", onError, { once: true });
+      if (els.video.videoWidth) finish();
+    });
 
-  const vw = els.video.videoWidth, vh = els.video.videoHeight, s = WORK_MAX / Math.max(vw, vh);
-  els.work.width = Math.round(vw * s);
-  els.work.height = Math.round(vh * s);
-  els.stage.style.aspectRatio = `${vw} / ${vh}`;
+    const vw = els.video.videoWidth, vh = els.video.videoHeight, s = WORK_MAX / Math.max(vw, vh);
+    els.work.width = Math.round(vw * s);
+    els.work.height = Math.round(vh * s);
+    els.stage.style.aspectRatio = `${vw} / ${vh}`;
 
-  state.torch = false;
-  if (state.mode === "finger") {
-    try {
-      const caps = state.track.getCapabilities?.() || {};
-      if (caps.torch) {
-        await state.track.applyConstraints({ advanced: [{ torch: true }] });
-        state.torch = true;
-      }
-    } catch { /* flaş desteklenmiyor */ }
-  }
-
-  if (state.mode === "face") {
-    if (state.method === "ai") dlInit();
-    try {
-      await loadFaceDetector();
-    } catch {
-      setStatus("Yüz dedektörü yüklenemedi — internet bağlantısını kontrol edin", "bad");
-      stop();
-      return;
+    state.torch = false;
+    if (state.mode === "finger") {
+      try {
+        const caps = state.track.getCapabilities?.() || {};
+        if (caps.torch) {
+          await state.track.applyConstraints({ advanced: [{ torch: true }] });
+          state.torch = true;
+        }
+      } catch { /* flaş desteklenmiyor */ }
     }
-  }
-  resetMeasurement();
-  state.camLock = "";
-  state.lumaHist = [];
-  state.raw = [];
-  navigator.wakeLock?.request("screen").then((w) => (state.wakeLock = w)).catch(() => {});   // ekran kararmasın
-  const track = state.track;
-  setTimeout(async () => {          // pozlama önce sahneye otursun, sonra kilitle ve baştan ölç
-    if (!state.running || state.track !== track) return;
-    state.camLock = await lockCamera(track);
-    if (state.running && state.track === track) resetMeasurement();
-  }, LOCK_AFTER_MS);
-  state.running = true;
-  state.t0 = null;
-  state.clock = null;
-  els.placeholder.hidden = true;
-  els.stage.classList.add("running");
-  els.start.textContent = "Durdur";
-  els.start.classList.add("stop");
-  setStatus(state.mode === "finger" && !state.torch ? "Flaş açılamadı — aydınlık ortamda deneyin" : "Başlıyor…", "fair");
 
-  const onFrame = (now, meta) => {
-    if (!state.running) return;
-    // tek bir saat kullan: varsa karenin kendi zamanı (mediaTime), yoksa çağrı zamanı
-    if (state.clock === null) state.clock = meta?.mediaTime > 0 ? "media" : "now";
-    const t = state.clock === "media" ? meta.mediaTime : now / 1000;
-    if (state.t0 === null) state.t0 = t;
-    processFrame(t);
+    if (state.mode === "face") {
+      if (state.method === "ai") dlInit();
+      try {
+        await loadFaceDetector();
+      } catch {
+        throw new Error("yüz dedektörü yüklenemedi. İnternet bağlantısını kontrol edip yeniden deneyin.");
+      }
+    }
+    resetMeasurement();
+    state.camLock = "";
+    state.lumaHist = [];
+    state.raw = [];
+    navigator.wakeLock?.request("screen").then((w) => (state.wakeLock = w)).catch(() => {});   // ekran kararmasın
+    const track = state.track;
+    setTimeout(async () => {          // pozlama önce sahneye otursun, sonra kilitle ve baştan ölç
+      if (!state.running || state.track !== track) return;
+      state.camLock = await lockCamera(track);
+      if (state.running && state.track === track) resetMeasurement();
+    }, LOCK_AFTER_MS);
+    state.running = true;
+    state.t0 = null;
+    state.clock = null;
+    els.placeholder.hidden = true;
+    els.stage.classList.add("running");
+    els.start.textContent = "Durdur";
+    els.start.classList.add("stop");
+    setStatus(state.mode === "finger" && !state.torch ? "Flaş açılamadı — aydınlık ortamda deneyin" : "Başlıyor…", "fair");
+
+    const onFrame = (now, meta) => {
+      if (!state.running) return;
+      // tek bir saat kullan: varsa karenin kendi zamanı (mediaTime), yoksa çağrı zamanı
+      if (state.clock === null) state.clock = meta?.mediaTime > 0 ? "media" : "now";
+      const t = state.clock === "media" ? meta.mediaTime : now / 1000;
+      if (state.t0 === null) state.t0 = t;
+      processFrame(t);
+      schedule();
+    };
+    const schedule = () => {
+      if (els.video.requestVideoFrameCallback) els.video.requestVideoFrameCallback(onFrame);
+      else requestAnimationFrame((now) => onFrame(now));
+    };
     schedule();
-  };
-  const schedule = () => {
-    if (els.video.requestVideoFrameCallback) els.video.requestVideoFrameCallback(onFrame);
-    else requestAnimationFrame((now) => onFrame(now));
-  };
-  schedule();
-  state.timer = setInterval(analyze, 1000);
+    state.timer = setInterval(analyze, 1000);
+  } catch (error) {
+    state.running = false;
+    state.wakeLock?.release().catch(() => {});
+    state.wakeLock = null;
+    state.stream?.getTracks().forEach((track) => track.stop());
+    state.stream = null;
+    state.track = null;
+    els.video.srcObject = null;
+    els.placeholder.hidden = false;
+    els.stage.classList.remove("running");
+    els.start.textContent = "Canlı ölçüm";
+    els.start.classList.remove("stop");
+    setStatus(`Kamera başlatılamadı: ${cameraErrorMessage(error)}`, "bad");
+  } finally {
+    state.starting = false;
+  }
 }
 
 function stop(keepStatus = false) {
@@ -900,6 +943,8 @@ function stop(keepStatus = false) {
   clearInterval(state.timer);
   state.stream?.getTracks().forEach((t) => t.stop());
   state.stream = null;
+  state.track = null;
+  state.camLock = "";
   els.video.srcObject = null;
   els.placeholder.hidden = false;
   els.stage.classList.remove("running");
