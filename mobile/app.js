@@ -43,7 +43,7 @@ document.getElementById("version").textContent = VERSION + (selectedModel.key ==
 
 const state = {
   mode: "face", running: false, starting: false, stream: null, track: null, torch: false, camLock: "", lumaHist: [], maskProb: {}, raw: [], wakeLock: null,
-  samples: [], tracker: new OnlineHRTracker(), motionHist: [],
+  samples: [], tracker: new OnlineHRTracker(), motionHist: [], sessionStartLogIndex: 0,
   bbox: null, lastDet: 0, frameNo: 0, prevGray: null, frameTimes: [], log: [], t0: 0, timer: null, lastBvp: null,
   // teşhis: saniyelik kayıt (kare sayısı, yüz kutusu olan kare, tespit denemesi/başarısı, analizin durduğu yer)
   diag: [], dc: { frames: 0, face: 0, tries: 0, hits: 0, qmax: 0, pico: 0, yunet: 0 }, refs: [],
@@ -390,9 +390,10 @@ function analyzeStep() {
   const hr = state.tracker.update(res.spec, 1, conf);
   const snr = windowSnr(BPM_GRID, res.spec, hr);
   const level = snr > 3 ? "good" : snr > -1 ? "fair" : "bad";
+  const reliable = level !== "bad" && conf >= 0.4;
   const label = { good: "Sinyal iyi", fair: "Sinyal orta — hareketsiz kalın", bad: "Sinyal zayıf — ışığı artırın, kıpırdamayın" }[level];
 
-  els.hr.textContent = hr.toFixed(0);
+  els.hr.textContent = reliable ? hr.toFixed(0) : "--";
   els.snr.textContent = `${snr.toFixed(1)} dB`;
   els.conf.textContent = state.mode === "face" ? conf.toFixed(2) : "—";
   const fallback = state.mode === "face" && state.method === "ai" && dl.failed ? " · model açılamadı, yedek yöntem (POS)" : "";
@@ -400,7 +401,7 @@ function analyzeStep() {
   setStatus((conf < 0.4 ? "Hareket algılandı — sabit durun" : hint ? `${label} · ${hint}` : label) + fallback,
     conf < 0.4 ? "fair" : level);
 
-  state.log.push({ t: tEnd - state.t0, hr, snr, conf, mode: state.mode, method: methodName(), cam: camName(), lock: state.camLock || "-" });
+  state.log.push({ t: tEnd - state.t0, hr, snr, conf, reliable, mode: state.mode, method: methodName(), cam: camName(), lock: state.camLock || "-" });
   state.lastBvp = res.bvp;
   els.csv.disabled = els.raw.disabled = false;
   els.reset.disabled = false;
@@ -894,6 +895,7 @@ async function start() {
       state.camLock = await lockCamera(track);
       if (state.running && state.track === track) resetMeasurement();
     }, LOCK_AFTER_MS);
+    state.sessionStartLogIndex = state.log.length;
     state.running = true;
     state.t0 = null;
     state.clock = null;
@@ -956,10 +958,19 @@ function stop(keepStatus = false) {
   els.progressWrap.hidden = true;
   drawOverlay(null);
   if (quick.on && !keepStatus) quickEnd();           // kullanıcı kaydı yarıda durdurdu
-  if (!keepStatus) setStatus(state.log.length ? `Durduruldu — ortalama ${avgHr().toFixed(0)} BPM` : "Hazır");
+  const avg = avgHr();
+  if (!keepStatus) setStatus(state.log.length ? avg === null ? "Durduruldu — güvenilir sonuç yok" : `Durduruldu — ortalama ${avg.toFixed(0)} BPM` : "Hazır");
   if (!keepStatus && state.log.length) showRef();
-  const live = state.log.filter((r) => !/^model \(/.test(r.method)).length;
-  if (!keepStatus && live >= 10 && !quick.on) addHistory({ hr: avgHr(), kind: "canlı", cam: state.log.at(-1).cam });
+  const session = state.log.slice(state.sessionStartLogIndex).filter((r) => !/^model \(/.test(r.method));
+  const live = session.length;
+  if (!keepStatus && live >= 10 && !quick.on) {
+    const recent = session.slice(-20);
+    const reliable = recent.filter((r) => r.reliable !== false);
+    if (reliable.length >= 10) {
+      const hr = reliable.reduce((sum, r) => sum + r.hr, 0) / reliable.length;
+      addHistory({ hr, kind: "canlı", cam: recent.at(-1).cam, reliable: reliable.length === recent.length });
+    }
+  }
 }
 
 // ------------------------------------------------------------------ ölçüm sırasında yönlendirme
@@ -1030,8 +1041,10 @@ function saveRef() {
   const v = Number(els.refIn.value);
   if (!(v >= 30 && v <= 220) || !state.log.length) return;
   const last = state.log[state.log.length - 1];
+  if (last.reliable === false) { setStatus("Son ölçüm güvenilir değil; cihazla karşılaştırmaya eklenmedi", "bad"); return; }
   const isQuick = last.method === "model (hızlı)" || last.method === "model (kayıt)";
   const app = isQuick ? last.hr : avgHr();
+  if (app === null) { setStatus("Bu oturumda güvenilir canlı ölçüm yok", "bad"); return; }
   state.refs.push({ at: new Date().toISOString(), ref: v, app, kind: isQuick ? "hızlı" : "canlı", cam: last.cam,
     reliable: last.reliable !== false, snr: last.snr });
   last.ref = v;
@@ -1067,8 +1080,8 @@ function resetMeasurement() {
 }
 
 function avgHr() {
-  const last = state.log.slice(-20);
-  return last.reduce((a, r) => a + r.hr, 0) / (last.length || 1);
+  const last = state.log.slice(state.sessionStartLogIndex).filter((r) => r.reliable !== false).slice(-20);
+  return last.length ? last.reduce((a, r) => a + r.hr, 0) / last.length : null;
 }
 
 function setMode(mode) {
