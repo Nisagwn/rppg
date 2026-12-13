@@ -1,7 +1,7 @@
 # Dönem Projesi Önerisi
 
 **Ders:** Sayısal Görüntü İşleme
-**Öğrenci:** Hayrunnisa Güven — Yazılım Mühendisliği, Fırat Üniversitesi
+**Öğrenci:** Yazılım Mühendisliği, Fırat Üniversitesi
 **Proje adı:** *Kamerayla Temassız Nabız ve Solunum Ölçümü: Klasik Görüntü İşleme ile Çoklu Bölge Füzyonu ve Hareket Farkında Spektral Takip*
 
 ---

@@ -36,7 +36,7 @@ Kaynak: https://github.com/McJackTang/MMPD_rPPG_dataset
 > Türkiye ([department web page]). I would like to request access to the MMPD dataset for academic research and
 > teaching. The signed release agreement is attached.
 >
-> The dataset will be used in an undergraduate research project I supervise (student: Hayrunnisa Güven) on
+> The dataset will be used in an undergraduate research project I supervise (student: the project applicant) on
 > camera-based remote photoplethysmography for smartphones. We have fine-tuned FactorizePhys (rPPG-Toolbox) on
 > MCD-rPPG, UBFC-rPPG and PURE. These datasets are recorded with webcams, while our application runs in a mobile
 > browser. We would use MMPD to:

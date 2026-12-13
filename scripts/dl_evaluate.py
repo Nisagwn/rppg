@@ -230,7 +230,7 @@ def write_report(a, t, info, w, t_clean=None, ref_q=None):
     hours = sum(int(m["n"]) for m in used) / 30 / 3600
 
     import torch
-    ck = torch.load(a.model, map_location="cpu")
+    ck = torch.load(a.model, map_location="cpu", weights_only=True)
     arch = ck.get("arch", "factorizephys") if isinstance(ck, dict) else "factorizephys"
     init = ck.get("init") if isinstance(ck, dict) else None  # dl_train kaydeder; eski kontrol noktalarında yok
     if arch == "mmrphys":

@@ -525,7 +525,7 @@ def main():
               f"yeniden ölçüldü: {state['best']['val_mae']:.2f} BPM", flush=True)
 
     if os.path.exists(last):
-        ck = torch.load(last, map_location=device)
+        ck = torch.load(last, map_location=device, weights_only=True)
         model.load_state_dict(ck["model"], strict=False)
         if ema is not None:
             if "ema" in ck:
@@ -604,7 +604,8 @@ def main():
         if not all(torch.isfinite(q).all() for q in model.parameters()):  # ağırlıklar bozulduysa en iyiye dön
             print(f"  UYARI: ağırlıklar NaN oldu; en iyi modele dönülüyor, optimizer sıfırlanıyor "
                   f"[{datetime.now():%H:%M:%S}]", flush=True)
-            model.load_state_dict(torch.load(os.path.join(a.out, "best.pth"), map_location=device)["model"])
+            model.load_state_dict(torch.load(os.path.join(a.out, "best.pth"), map_location=device,
+                                              weights_only=True)["model"])
             opt = torch.optim.AdamW(model.parameters(), lr=sched.get_last_lr()[0], weight_decay=1e-4)
             sched.optimizer = opt
             if ema is not None:

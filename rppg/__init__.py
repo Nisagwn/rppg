@@ -2,7 +2,7 @@
 rppg — Klasik görüntü işleme tabanlı temassız nabız (rPPG), solunum ve
 Eulerian Video Magnification (EVM) araç seti.
 
-Sayısal Görüntü İşleme dönem projesi — Hayrunnisa Güven, Fırat Üniversitesi.
+Sayısal Görüntü İşleme dönem projesi — Fırat Üniversitesi.
 
 Modüller
 --------

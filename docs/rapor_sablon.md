@@ -1,6 +1,6 @@
 ---
 title: "Kamerayla Temassız Nabız ve Solunum Ölçümü: Klasik Görüntü İşleme ile Çoklu Bölge Füzyonu, Hareket Farkında Spektral Takip ve Zamanda Yumuşatılmış Cilt Maskesi"
-author: "Hayrunnisa Güven — Fırat Üniversitesi, Yazılım Mühendisliği"
+author: "Fırat Üniversitesi, Yazılım Mühendisliği"
 subtitle: "Sayısal Görüntü İşleme Dersi Dönem Projesi Raporu"
 lang: tr
 ---

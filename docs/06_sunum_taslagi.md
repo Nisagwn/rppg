@@ -6,7 +6,7 @@ Her slayt için başlık, içerik ve konuşma notu verilmiştir. Şekiller `resu
 
 ### 1. Başlık
 **Kamerayla Temassız Nabız Ölçümü** — Klasik görüntü işleme ile
-Hayrunnisa Güven · Sayısal Görüntü İşleme
+Fırat Üniversitesi · Sayısal Görüntü İşleme
 > *Not:* Sunuma canlı demo ile başla. Kamera açık, ekranda kendi nabzın görünsün. "Şu an nabzımı hiçbir şey takmadan ölçüyoruz."
 
 ### 2. Problem

@@ -49,7 +49,7 @@ pause
 goto menu
 
 :maske
-set /p img="Yuz fotografi yolu (or. C:\Users\nisa\Pictures\selfie.jpg): "
+set /p img="Yuz fotografi yolu (or. C:\Users\Kullanici\Pictures\selfie.jpg): "
 python scripts\mask_experiment.py --image "%img%" --trials 4
 pause
 goto menu

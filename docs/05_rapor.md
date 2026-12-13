@@ -1,6 +1,6 @@
 ---
 title: "Kamerayla Temassız Nabız Ölçümü: Klasik Görüntü İşlemeden Derin Öğrenmeye — Hareket Farkında Spektral Takip, Açık Veri Setlerinde Etiket Senkronu Düzeltmesi ve Telefonda Gerçek Zamanlı Uygulama"
-author: "Hayrunnisa Güven — Fırat Üniversitesi, Yazılım Mühendisliği"
+author: "Fırat Üniversitesi, Yazılım Mühendisliği"
 subtitle: "Sayısal Görüntü İşleme Dersi Dönem Projesi Raporu"
 lang: tr
 ---

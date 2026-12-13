@@ -49,7 +49,7 @@ def build_model(device, weights=PRETRAINED, dropout=0.1, arch=None, md_config=No
     import torch
     sd = None
     if weights:
-        ck = torch.load(weights, map_location=device)
+        ck = torch.load(weights, map_location=device, weights_only=True)
         arch = arch or (ck.get("arch") if isinstance(ck, dict) else None)
         sd = ck.get("model", ck)
         sd = {k.removeprefix("module."): v for k, v in sd.items()}
