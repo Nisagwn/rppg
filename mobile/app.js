@@ -828,6 +828,7 @@ async function lockCamera(track) {
 async function start() {
   if (state.running || state.starting) return;
   if (!navigator.mediaDevices?.getUserMedia) {
+    if (quick.on) quickEnd();
     setStatus("Bu tarayıcı kameraya erişemiyor (HTTPS gerekli)", "bad");
     return;
   }
@@ -929,6 +930,8 @@ async function start() {
     els.stage.classList.remove("running");
     els.start.textContent = "Canlı ölçüm";
     els.start.classList.remove("stop");
+    if (quick.on) quickEnd();
+    els.progressWrap.hidden = true;
     setStatus(`Kamera başlatılamadı: ${cameraErrorMessage(error)}`, "bad");
   } finally {
     state.starting = false;
@@ -1069,6 +1072,7 @@ function avgHr() {
 }
 
 function setMode(mode) {
+  if (state.starting) return;
   if (mode === state.mode) return;
   const wasRunning = state.running;
   if (wasRunning) stop();
@@ -1094,6 +1098,7 @@ function applyFacing() {
 }
 
 async function flipCamera() {
+  if (state.starting) return;
   state.facing = state.facing === "user" ? "environment" : "user";
   try { localStorage.setItem(FACING_KEY, state.facing); } catch { /* gizli sekme vb. */ }
   applyFacing();
