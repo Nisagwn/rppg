@@ -14,7 +14,7 @@ sinyal işlemeyle başlayıp derin öğrenmeye uzanıyor; sonunda telefonun tara
 
 ---
 
-## Güncel durum — 11 Aralık 2026
+## Güncel durum — 14 Aralık 2026
 
 **PhysDrive ince ayarı 26 Kasım'da tamamlandı.** Üç epoch boyunca en düşük doğrulama hatası
 başlangıç ağırlıklarında kaldı (18,84 BPM). Bu ağırlıkların test hatası, değerlendirilebilen 38 oturumda
@@ -41,8 +41,9 @@ Son modelin hatası yaklaşık %18.3 arttı. Hiçbir epoch başlangıç doğrula
 değişti, fakat uygulama modeli değiştirilmedi. Hazırlanan 60 test kaydının 12'si yüz kalitesi filtresinde
 elendi; bu küme aşağıdaki eski 28 kayıtlık testlerle aynı değildir.
 
-**Sıradaki kontrol:** aynı kişi ayrımı, seed ve ayarlarla telefon artırması kapalı A koşusu. A ve C için
-tamamlanmış sonuç henüz yok; B'deki kötüleşme yalnız artırmaya bağlanamaz.
+**A kontrol koşusu 14 Aralık'ta Kaggle'da başlatıldı; sonuç henüz doğrulanmadı.** C koşusu tamamlanmadı.
+B'deki kötüleşme yalnız artırmaya bağlanamaz; A/B ayar ve kişi ayrımı eşleşmesi sonuç arşivi geldikten sonra
+denetlenmeli. [A koşusu takip notu](docs/11_kaggle_tur5_a_kosusu.md).
 [Ayrıntılı B raporu, günlükler ve ağırlıklar](results/derin_ogrenme/telefon_uyarlama_B_seed42/SONUCLAR.md) ·
 [A/B/C Kaggle defteri](kaggle/rppg_telefon_uyarlama.ipynb) (varsayılan B/42; A kontrolü için `DENEY="A"`).
 

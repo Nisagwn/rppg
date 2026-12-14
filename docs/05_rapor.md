@@ -5,6 +5,12 @@ subtitle: "Sayısal Görüntü İşleme Dersi Dönem Projesi Raporu"
 lang: tr
 ---
 
+> **Kapsam notu (14 Aralık 2026):** Bu raporun sonuç bölümü 8F turuna kadarki ana değerlendirmeleri kapsar.
+> Daha sonraki PURE S1, telefon uyarlama B ve PhysDrive/EMPD koşuları henüz rapor tablolarına eklenmemiştir;
+> güncel durum ve bu deneylerin sınırları için [araştırma günlüğüne](07_arastirma_gunlugu.md),
+> [EMPD koşu notuna](09_empd_kaggle_devam.md), [PhysDrive denetimine](10_physdrive_veri_kalite_deneti.md)
+> ve [A koşusu notuna](11_kaggle_tur5_a_kosusu.md) bakın.
+
 # Özet
 
 Bu çalışmada sıradan bir kameradan nabzı temassız olarak ölçen bir sistem iki aşamada geliştirilmiştir. Birinci aşama tamamen klasik görüntü ve sinyal işlemeye dayanır; ikinci aşama, klasik hattın yetersiz kaldığı telefon ve yan kamera koşulları için derin öğrenme ekler. Birinci aşamanın adımları şunlardır:

@@ -7,11 +7,12 @@ Bu klasör, proje anlatımını ve araştırma sürecini destekleyen belgeleri i
 - `01_proje_onerisi.md` – proje amacı ve kapsamı.
 - `02_veri_toplama_protokolu.md`, `03_veri_seti_indirme.md`, `08_veri_toplama_yol_haritasi.md` – veri toplama ve veri kümelerine ilişkin süreç belgeleri.
 - `04_is_plani.md` – iş planı.
-- `05_rapor.md` ve `05_rapor.docx` – dönem raporunun düzenlenebilir ve paylaşılabilir sürümleri.
+- `05_rapor.md` – klasik ve derin öğrenme aşamalarını birleştiren rapor taslağı; 8F turu sonrası sonuçlar henüz içine işlenmedi.
+- `05_rapor_klasik_eski.docx` – eski, yalnız klasik yöntemleri anlatan Word raporu; Markdown dosyasıyla eş sürüm değildir.
 - `06_pure_sonraki_adimlar.md` – PURE deneyleri ve devam planı.
 - `07_arastirma_gunlugu.md` – deney kararları, koşular ve bulguların tarihçesi.
 - `09_empd_kaggle_devam.md`, `10_physdrive_veri_kalite_deneti.md`, `11_kaggle_tur5_a_kosusu.md` – veri kümesi ve eğitim koşusu notları.
-- `rapor_sablon.md`, `06_sunum_taslagi.md` – rapor ve sunum hazırlama kaynakları.
+- `rapor_sablon.md`, `06_sunum_taslagi.md` – klasik yöntem aşamasına ait eski taslaklar; güncel tam proje özeti değiller.
 - `mimari_guncel.svg` – uygulamanın güncel tarayıcı içi çıkarım akışı; `sistem_akisi.png` klasik rPPG yöntem hattını gösterir.
 - `basvurular/` – veri kümesi erişim başvurularına ilişkin proje notları.
 - `reports/` – belirli analizlere ait rapor ve tablolar.

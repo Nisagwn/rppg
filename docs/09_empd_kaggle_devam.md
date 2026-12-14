@@ -1,6 +1,6 @@
 # EMPD Kaggle koşusu — devam notu
 
-Son güncelleme: 11 Aralık 2026
+Son güncelleme: 14 Aralık 2026
 
 ## Amaç
 

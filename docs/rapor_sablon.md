@@ -5,6 +5,10 @@ subtitle: "Sayısal Görüntü İşleme Dersi Dönem Projesi Raporu"
 lang: tr
 ---
 
+> **Arşiv notu:** Bu, klasik görüntü işleme aşamasına ait eski rapor taslağıdır; 6. bölüm tamamlanmamış
+> yer tutucular içerir ve derin öğrenme deneylerinin güncel sonuçlarını yansıtmaz. Güncel deney geçmişi için
+> [araştırma günlüğüne](07_arastirma_gunlugu.md) bakın.
+
 # Özet
 
 Bu çalışmada sıradan bir webcam videosundan nabız ve solunum hızını temassız olarak ölçen, tamamen klasik görüntü ve sinyal işleme tekniklerine dayanan bir sistem geliştirilmiştir. Sistemin aşamaları şunlardır:

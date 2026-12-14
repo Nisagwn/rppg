@@ -2,6 +2,9 @@
 
 Her slayt için başlık, içerik ve konuşma notu verilmiştir. Şekiller `results/` ve `docs/` klasörlerindedir.
 
+> Bu taslak yalnızca klasik görüntü işleme aşamasını sunar; güncel derin öğrenme ve mobil çıkarım akışının
+> tamamını anlatmaz.
+
 ---
 
 ### 1. Başlık
