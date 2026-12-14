@@ -103,7 +103,7 @@ anlamlılık testleri için: [`docs/07_arastirma_gunlugu.md`](docs/07_arastirma_
    - **Klasik:** cilt bölgelerinden RGB izleri → POS / CHROM / ICA / LGI → detrend + Butterworth.
    - **Derin öğrenme:** 160 karelik pencereden doğrudan dalga tahmini. Modeller: FactorizePhys (NeurIPS 2024),
      MMRPhys (2025). İkisi de küçük: MMRPhys ~37.5 bin, FactorizePhys ~52 bin parametre.
-3. **Nabız:** spektrogram → hareket farkında **Viterbi** takibi (projenin klasik aşamadaki katkısı).
+3. **Nabız:** spektrogram → çevrimdışı analizlerde hareket farkında **Viterbi**; canlı tarayıcı ölçümünde çevrimiçi ileri-Bayes takibi.
 4. **Telefon:** model ONNX'e çevrilip tarayıcıda (onnxruntime-web, ayrı iş parçacığında) çalışıyor. Model 163–250 KB.
 
 ### Eğitim verisi
@@ -121,8 +121,9 @@ anlamlılık testleri için: [`docs/07_arastirma_gunlugu.md`](docs/07_arastirma_
 durumu Git deposunda kayıtlı değil; yeni kullanım veya yayından önce proje kayıtlarından doğrulanmalı. Bu not,
 önceki erişimin izinli ya da izinsiz olduğuna dair bir hüküm değildir. [Resmî koşullar](https://github.com/dalaoplan/DLCN/blob/main/LICENSE).
 
-Her yeni veri setinde etiket kalitesi (SNR), işaret ve zaman kayması eğitimden önce ölçülüyor; etiketi videoyla
-örtüşmeyen videolar eğitime girmiyor.
+Yeni veri için etiket kalitesi (SNR), işaret ve zaman hizası kontrolleri gerekir; bu kontrollerin tüm kaynaklarda
+tamamlandığı varsayılmamalı. Örneğin PhysDrive denetiminde RGB–BVP zaman kayması doğrulanmadı; mevcut hazırlama
+30 fps ve video/etiket uzunluğu varsayımına dayanıyor ([denetim raporu](docs/10_physdrive_veri_kalite_deneti.md)).
 
 ---
 
@@ -131,7 +132,7 @@ Her yeni veri setinde etiket kalitesi (SNR), işaret ve zaman kayması eğitimde
 **https://nisagwn.github.io/rppg/** adresini telefonun tarayıcısında açın. Android ve iPhone'da çalışır;
 "Ana ekrana ekle" ile uygulama gibi kullanılır ve sonra internetsiz açılır.
 
-- **Yüz modu (ön ya da arka kamera):** eğitilmiş model (5. tur FactorizePhys) + Viterbi takibi. Yüz bulma: pico, bulamazsa YuNet.
+- **Yüz modu (ön ya da arka kamera):** eğitilmiş model (5. tur FactorizePhys) + canlı ileri-Bayes nabız takibi. Yüz bulma: pico, bulamazsa YuNet.
 - **Veri kaydı (60 s):** modelin gördüğü yüz kırpıntılarını oksimetre değeriyle birlikte indirir (`.rppgrec`, ~25 MB); `scripts/import_own.py` eğitim/test verisine çevirir. Görüntünün kendisi değil, yalnızca 72×72 yüz kırpıntısı saklanır.
 - **Arka uç seçimi:** ilk açılışta işlemci (wasm) ve ekran kartı (WebGPU) kısa bir denemeyle karşılaştırılır, en az 1.5 kat hızlıysa WebGPU kullanılır ve seçim hatırlanır (iki arka ucun çıktısı aynı: `mobile/test/webgpu_check.mjs`).
 - **Ölçüm geçmişi** (yalnızca bu tarayıcıda) ve ölçüm sırasında yönlendirme (yaklaşın / uzaklaşın / ortalayın / ışık).
