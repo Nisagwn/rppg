@@ -84,6 +84,19 @@ Kaggle çıktısı `results (20).zip` içinde 193 EMPD kaydından 133'ü için i
 112 kaydın RGB ve nabız kesitleri hazır, 21 kayda dışlama nedeni yazılmış. Kalan 60 EMPD kaydı ve PhysDrive kesitleri sonraki koşuya kalmış.
 Arşivde model ağırlığı veya `comparison.json` bulunmuyor. Sonraki koşu, bu sürümün **Notebook Output** girdisini kullanarak hazırlığı sürdürebilir. [Kaggle defteri](../kaggle/rppg_empd_karsilastirma.ipynb)
 
+### 10–11 Aralık 2026 — PhysDrive + EMPD A/B koşusu
+
+10 Aralık'taki koşuda A (yalnız PhysDrive) ve B (eğitim kesitlerinin %25'i EMPD) kolları aynı PURE başlangıç
+ağırlıklarından ve aynı eğitim ayarlarından başlatıldı. Her ikisi de doğrulamada epoch 0 ağırlıklarını korudu;
+test tahminleri bu nedenle birebir aynıydı. 11 Aralık'ta `LR=1e-5`, 5 epoch ve 160 adım/epoch ile yapılan tekrar da
+başlangıç ağırlıklarını seçti. İnce ayar epoch'larında PhysDrive doğrulama MAE'si başlangıç değerinin üstüne çıktı.
+
+Son raporda başlangıç modelinin PhysDrive test MAE'si 10,95 BPM (114 blok, 38 oturum), EMPD test MAE'si 4,19 BPM
+(96 blok, 32 oturum). 26 Kasım'da raporlanan 12,02 BPM PhysDrive değeri oturum düzeyinde ortalamadır; blok ve
+oturum düzeyindeki değerler doğrudan karşılaştırılamaz. Sıfır A/B farkı, EMPD eklemesinin yararını doğrulamaz; iki kol da aynı başlangıç modelini seçmiştir.
+Bu ağırlıklar uygulamadaki tur5 modelinin yerine geçirilmedi. Ayrıntılar: [PhysDrive kalite denetimi](../docs/10_physdrive_veri_kalite_deneti.md)
+ve [EMPD koşu notu](../docs/09_empd_kaggle_devam.md).
+
 ---
 
 ## 3. Bulgular (makale için katkı adayları)

@@ -39,13 +39,15 @@ Yerel `Downloads/comparison.json` dosyası, Kaggle'daki son `LR=1e-5` koşusunun
 - Bu koşu EMPD eklemesinin iyileşme sağladığını göstermiyor. Düşük öğrenme oranlı bir eğitim daha başlatılmayacak; şimdilik başlangıç modeli en iyi aday olarak korunacak.
 - Sonraki araştırma adımı yeni eğitim değil, PhysDrive eğitim/validasyon kayıtlarının sinyal kalitesi, zaman hizası ve kişi bazında hata dağılımını incelemek.
 
-## Devam kontrolü
+## Sonraki adım
 
-1. Kaggle'da `notebooke86d43c5be` son sürümünün **Logs** sekmesinde koşunun durumunu ve en yeni satırları kontrol et.
-2. Girdilerde `physdrive` ve önceki başarılı EMPD Notebook Output çıktısının göründüğünü doğrula.
-3. Güncel logda `PhysDrive` oturum sayısı, EMPD hazırlığının ilerlemesi, `A epoch` ve `B epoch` satırları ara.
-4. Koşu tamamlanınca **Output → empd_ab/comparison.json** ve `coverage.json` dosyalarını incele. `comparison.json` içindeki `delta_B_minus_A_bpm` A/B test farklarını verir. Rapor ve kullanılan ağırlıkları indirip proje sonuç klasörüne arşivle, sonuçları bu notta güncelle.
-5. Koşu hazırlıkta kalırsa son özel Notebook Output sürümünü sonraki Kaggle koşusuna bağla. Hazırlanmış kayıtların kesitleri aktarılmışsa betik bunları atlar.
+Bu A/B eğitimi tamamlandı ve iyileşme göstermedi; aynı deneyi yeniden başlatmak şu an önerilmiyor. Sonraki adım,
+eğitimden bağımsız [PhysDrive tanı defterini](../kaggle/rppg_physdrive_diagnostic.ipynb) kullanarak mevcut
+Notebook Output'taki doğrulama kayıtlarını, kişi/oturum hata dağılımını ve RGB–BVP zaman uyumunu incelemek.
+Tanı sonucuna göre yeni bir eğitim deneyi gerekip gerekmediğine karar verilmeli.
+
+Deney tekrarlanacaksa önce Kaggle girdilerinde `nisagwn/physdrive` ve başarılı EMPD hazırlık Notebook Output'unun
+bağlı olduğu, ardından `comparison.json` ve `coverage.json` dosyalarının doğru koşuya ait olduğu doğrulanmalı.
 
 ## Geçmiş
 

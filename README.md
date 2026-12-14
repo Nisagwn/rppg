@@ -14,7 +14,7 @@ sinyal işlemeyle başlayıp derin öğrenmeye uzanıyor; sonunda telefonun tara
 
 ---
 
-## Güncel durum — 2 Aralık 2026
+## Güncel durum — 11 Aralık 2026
 
 **PhysDrive ince ayarı 26 Kasım'da tamamlandı.** Üç epoch boyunca en düşük doğrulama hatası
 başlangıç ağırlıklarında kaldı (18,84 BPM). Bu ağırlıkların test hatası, değerlendirilebilen 38 oturumda
@@ -56,9 +56,13 @@ tamamlanmış sonuç henüz yok; B'deki kötüleşme yalnız artırmaya bağlana
 - **Hazır iBVP-FactorizePhys sınandı:** resmî ağ profili ve dikkat modülü açık ek kontrol, mevcut test
   hattında tur5'i geçemedi. Yeni aday çıkarımları CPU'da yapıldı; eski tur5 sonuçları doğrulanmış
   önbellekten kullanıldı. [CPU karşılaştırması ve protokol sınırları](results/derin_ogrenme/ibvp_pretrained/SONUCLAR.md).
-- **EMPD karşılaştırması veri hazırlığında.** 2 Aralık çıktısında 193 EMPD kaydından 133'ü işlendi.
-  112 kaydın kesitleri hazır, 21 kayıt elendi. A/B eğitim sonuçları henüz oluşmadı.
-  [Koşu günlüğü](docs/07_arastirma_gunlugu.md#2-aralık-2026--empd-veri-hazırlığı) · [Kaggle defteri](kaggle/rppg_empd_karsilastirma.ipynb).
+- **PhysDrive + EMPD A/B karşılaştırması tamamlandı.** 11 Aralık'taki düşük öğrenme oranlı koşuda iki kol da
+  başlangıç checkpoint'ini seçti; ince ayar doğrulama hatasını düşürmedi. Seçilen ağırlıklar aynı olduğu için
+  A/B test farkı sıfır çıktı (PhysDrive 10,95 BPM, 114 blok; EMPD 4,19 BPM, 96 blok). 26 Kasım'daki 12,02 BPM
+  PhysDrive sonucu oturum düzeyinde özetlenmişti; farklı birimlerden gelen bu iki değer doğrudan karşılaştırılamaz.
+  Bu sonuçlar EMPD eklemesinin iyileştirdiğini
+  göstermiyor ve yeni ağırlık uygulamadaki modelin yerine alınmadı. [Kalite denetimi](docs/10_physdrive_veri_kalite_deneti.md) ·
+  [A/B koşu notu](docs/09_empd_kaggle_devam.md) · [Kaggle defteri](kaggle/rppg_empd_karsilastirma.ipynb).
 
 ---
 
