@@ -487,7 +487,7 @@ Uygulamanın sonuç verdiği 40 kesitte hata, aynı kesitlerdeki klasik Python h
 
 - Derin öğrenme deneylerinin her biri tek çalıştırmadır (tek tohum); ±0.1 BPM düzeyindeki farklar anlamlı değildir. Ana test 28 videodur.
 - Test kümeleri bu çalışmanın tanımıdır; literatürdeki standart çapraz veri seti protokolleriyle (ör. PURE → UBFC) doğrudan karşılaştırma henüz yapılmamıştır.
-- "Kazanç mimariden mi veriden mi" sorusu için gereken iki kontrol deneyi (FactorizePhys yeni veriyle; FactorizePhys sıfırdan) henüz yapılmamıştır.
+- Eğitim verisinin katkısını ayıran kontroller tamamlanmamıştır. PhysDrive ve EMPD ile yapılan 11 Aralık A/B deneyi iki kolda da başlangıç ağırlıklarını seçmiş, ince ayar kazanımı göstermemiştir. MCD telefon artırması kapalı A kontrolü 14 Aralık'ta başlatılmıştır; sonucu henüz doğrulanmamıştır. FactorizePhys'i sıfırdan eğitme kontrolü yapılmamıştır.
 - Telefon/USB testindeki kişiler MCD-rPPG'nin 10 kişisidir; kendi veri setimiz toplanmamıştır.
 - Haar kaskadı profil yüzleri bulamaz; büyük baş dönüşlerinde takip kaybolabilir.
 - Cilt tonu çeşitliliği test edilmemiştir; literatür koyu tonlarda SNR'ın düştüğünü göstermektedir (Nowara vd., 2020).
@@ -510,7 +510,8 @@ Gerçek veride klasik hattın telefon ve yan kamerada yetersiz kalması üzerine
 
 **Gelecek çalışmalar:**
 
-- Kontrol deneyleri (FactorizePhys yeni veriyle ve sıfırdan) ve birden fazla tohumla tekrar
+- MCD telefon artırması kapalı A kontrolünün sonucunu incelemek; PhysDrive/EMPD koşusunun başlangıç checkpoint'inde kalmasını dikkate alarak veri ve mimari katkısını ayıran deneyleri tamamlamak; FactorizePhys'i sıfırdan eğitmek
+- Birden fazla tohumla tekrar
 - Literatürdeki standart çapraz veri seti protokolleriyle karşılaştırma
 - Kendi veri setinin toplanması
 - Bölgeler arası tutarlılığı hesaba katan füzyon

@@ -369,8 +369,7 @@ verisinde (3.19).
 
 - [x] **7E sonucu** (3.5, 3.8). [x] Uygulamadaki model: 5. tur (3.12).
 - [x] **Mobil kapsama:** yan açı ve telefon görüntüsünde yüz bulunamıyordu (3.9); karma pico + YuNet ile çözüldü (3.10).
-- [ ] **A ve C deneyleri** (FactorizePhys yeni veriyle; FactorizePhys sıfırdan): "kazanç mimariden mi veriden mi"
-      ve "ön-eğitim gerekli mi" sorularını kesinleştirir. Şu an 3.4'teki genelleme iddiası bunlar olmadan zayıf.
+- [~] **A/C kontrolleri:** MCD telefon artırması kapalı A koşusu 14 Aralık'ta başlatıldı; sonuç bekleniyor ([takip notu](11_kaggle_tur5_a_kosusu.md)). C, FactorizePhys'i sıfırdan eğitme kontrolü henüz yapılmadı. Ayrı PhysDrive/EMPD A/B koşusunda iki kol da epoch 0 başlangıç ağırlıklarını seçti; bu, yeni veride ince ayar kazanımı göstermedi ([koşu notu](09_empd_kaggle_devam.md)). Mimari ve veri katkısını ayıran sonuç hâlâ eksik.
 - [~] **Tekrar (seed) sayısı:** `dl_train.py --seed` eklendi (0 = önceki turlar gibi); henüz koşulmadı. Her deney tek çalıştırma. En azından ana modeli 2–3 farklı tohumla eğitip ±
       aralık vermek.
 - [~] **Literatürle karşılaştırılabilir protokol:** PURE → UBFC yapıldı (3.15); video düzeyi MAE ve UBFC → PURE (S2) kaldı. standart çapraz veri seti tabloları (ör. PURE → UBFC,
