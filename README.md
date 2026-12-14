@@ -106,7 +106,12 @@ anlamlılık testleri için: [`docs/07_arastirma_gunlugu.md`](docs/07_arastirma_
 3. **Nabız:** spektrogram → çevrimdışı analizlerde hareket farkında **Viterbi**; canlı tarayıcı ölçümünde çevrimiçi ileri-Bayes takibi.
 4. **Telefon:** model ONNX'e çevrilip tarayıcıda (onnxruntime-web, ayrı iş parçacığında) çalışıyor. Model 163–250 KB.
 
-### Eğitim verisi
+### Proje deneylerinde kullanılan eğitim verileri
+
+Aşağıdaki tablo farklı deney turlarında kullanılan kaynakların envanteridir; tek bir modelin eğitim karışımını
+göstermez. Örneğin uygulamadaki tur5, PURE'da ön-eğitimli FactorizePhys'in MCD-rPPG ve UBFC ile ince ayarıdır;
+DLCN sonraki 7. tur deneylerinde kullanılmıştır ([tur5 sonuçları](results/derin_ogrenme/kaggle_tur5/SONUCLAR.md),
+[tur geçmişi](docs/07_arastirma_gunlugu.md)).
 
 | Veri seti | Kişi | Özellik |
 |---|---:|---|
