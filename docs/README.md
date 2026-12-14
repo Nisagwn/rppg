@@ -21,4 +21,6 @@ Bu klasör, proje anlatımını ve araştırma sürecini destekleyen belgeleri i
 
 Deney çıktıları `../results/` altında, veri kümelerine ilişkin literatür incelemeleri `../research_notes/` altında tutulur. Bu klasörler birbirinin yerine geçmez: araştırma notları yöntem ve kaynakları, sonuç klasörleri ise çalıştırılmış deneylerin kayıtlarını içerir.
 
+`04_is_plani.md` ve `08_veri_toplama_yol_haritasi.md` Ekim 2026 tarihli plan belgeleridir; güncel yapılacaklar ve koşu durumu için kök [README](../README.md) ile [araştırma günlüğünü](07_arastirma_gunlugu.md) esas alın.
+
 Yeni bir makale hazırlanırken örnek makalenin bölüm yapısı izlenecek; sonuç iddiaları ilgili deney raporuna ve araştırma günlüğüne bağlanacaktır. Ham veri, özel erişim bağlantıları, tokenlar ve yerel eğitim ortamı Git'e eklenmemelidir.
