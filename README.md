@@ -116,6 +116,11 @@ anlamlılık testleri için: [`docs/07_arastirma_gunlugu.md`](docs/07_arastirma_
 | COHFACE | 40 | yoğun sıkıştırılmış video |
 | UBFC-rPPG, PURE | 42 + 10 | laboratuvar, hareket senaryoları |
 
+**DLCN erişim kaydı:** DLCN, tarihsel 7. tur D/E ve sonraki eğitim deneylerinde kullanılmıştır. Resmî DLCN deposu
+özel erişim anlaşması ve ticari olmayan akademik kullanım şartı belirtiyor. İmzalı izin belgesinin tamamlanma
+durumu Git deposunda kayıtlı değil; yeni kullanım veya yayından önce proje kayıtlarından doğrulanmalı. Bu not,
+önceki erişimin izinli ya da izinsiz olduğuna dair bir hüküm değildir. [Resmî koşullar](https://github.com/dalaoplan/DLCN/blob/main/LICENSE).
+
 Her yeni veri setinde etiket kalitesi (SNR), işaret ve zaman kayması eğitimden önce ölçülüyor; etiketi videoyla
 örtüşmeyen videolar eğitime girmiyor.
 

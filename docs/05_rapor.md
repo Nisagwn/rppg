@@ -10,6 +10,11 @@ lang: tr
 > güncel durum ve bu deneylerin sınırları için [araştırma günlüğüne](07_arastirma_gunlugu.md),
 > [EMPD koşu notuna](09_empd_kaggle_devam.md), [PhysDrive denetimine](10_physdrive_veri_kalite_deneti.md)
 > ve [A koşusu notuna](11_kaggle_tur5_a_kosusu.md) bakın.
+>
+> **DLCN erişim kaydı:** DLCN, 7. tur D/E ve sonraki deneylerde eğitim verisi olarak kullanılmıştır. Resmî
+> depo erişim anlaşması ve ticari olmayan akademik kullanım şartı belirtiyor. İmzalı anlaşmanın durumu bu
+> depoda belgelenmediğinden, yeni kullanım veya yayından önce proje kayıtlarından doğrulanmalıdır. Bu not,
+> geçmiş kullanımın izin durumuna dair bir hüküm vermez.
 
 # Özet
 

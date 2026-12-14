@@ -26,7 +26,7 @@ Aşağıdaki sıralama dört önceliğinizi bu sırayla tartıyor: imzasız eri�
 
 Kaynaklar: DLCN için ayrıca [GitHub](https://github.com/dalaoplan/DLCN); EMPD için [arXiv 2603.26699](https://arxiv.org/abs/2603.26699); MR-NIRP teknik ayrıntıları için [MERL TR2018-067](https://www.merl.com/publications/docs/TR2018-067.pdf); M³PD için [arXiv 2511.02349](https://arxiv.org/html/2511.02349); BUT PPG kalite oranı için [CinC 2024](https://www.cinc.org/archives/2024/pdf/CinC2024-055.pdf); rPPG-10 için [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12311941/).
 
-## İmzasız katman: Kaggle'daki iki set bant genişliği harcamıyor
+## Kaggle'da dosyaları hazır olan adaylar
 
 **DLCN** dosyaları Kaggle'da indirilebilir ve gece/dinamik aydınlatma koşullarını kapsar; ancak erişim anlaşması gereklidir. Kaggle kartındaki CC BY-NC-SA 4.0, yükleyicinin beyanıdır. Resmî lisans ticari olmayan akademik araştırmayı sınırlar ve yeniden dağıtımı yasaklar; veri kullanımından önce resmî anlaşma koşulları yerine getirilmelidir ([Kaggle](https://www.kaggle.com/datasets/dalaoplan/rppg-dlcn), [resmî depo](https://github.com/dalaoplan/DLCN), [lisans](https://github.com/dalaoplan/DLCN/blob/main/LICENSE)). Ham videolar ayrıca yazarların paylaştığı özel bağlantı üzerinden sağlanıyor. Bu araştırmada H5 içeriği açılmadı. Kırpma çözünürlüğü, kare hızı ve PPG örnekleme hızı bilinmiyor. h5 içinde önceden kırpılmış yüzler varsa bunlar projenin ~1 s sabit kutu kırpma mantığıyla birebir örtüşmeyecek. İlk iş, tek bir h5 dosyasını açıp anahtarlarını ve boyutlarını incelemek olmalı.
 
