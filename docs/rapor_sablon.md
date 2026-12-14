@@ -83,7 +83,7 @@ Kısa pencerelerde $h = S_1 + (\sigma_1 / \sigma_2) S_2$ hesaplanıp örtüşmel
 
 # 3. Yöntem
 
-![Sistem akışı](sistem_akisi.png)
+![Klasik rPPG yöntem hattı](sistem_akisi.png)
 
 Sistem sırasıyla şu adımlardan oluşur:
 

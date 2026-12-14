@@ -12,6 +12,7 @@ Bu klasör, proje anlatımını ve araştırma sürecini destekleyen belgeleri i
 - `07_arastirma_gunlugu.md` – deney kararları, koşular ve bulguların tarihçesi.
 - `09_empd_kaggle_devam.md`, `10_physdrive_veri_kalite_deneti.md`, `11_kaggle_tur5_a_kosusu.md` – veri kümesi ve eğitim koşusu notları.
 - `rapor_sablon.md`, `06_sunum_taslagi.md` – rapor ve sunum hazırlama kaynakları.
+- `mimari_guncel.svg` – uygulamanın güncel tarayıcı içi çıkarım akışı; `sistem_akisi.png` klasik rPPG yöntem hattını gösterir.
 - `basvurular/` – veri kümesi erişim başvurularına ilişkin proje notları.
 - `reports/` – belirli analizlere ait rapor ve tablolar.
 

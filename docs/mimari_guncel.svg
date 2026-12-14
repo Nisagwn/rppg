@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650" role="img" aria-labelledby="title desc">
+  <title id="title">Güncel mobil rPPG sistemi</title>
+  <desc id="desc">Kamera görüntüsü cihazda yüz tespiti, klasik veya derin öğrenme kolu ve nabız çıkarımından geçerek BPM sonucuna ulaşır.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526174"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 18; }
+      .classic { stroke: #f59e0b; }
+      .learned { stroke: #7c3aed; }
+      .result { stroke: #0f766e; }
+      .title { font: 700 30px system-ui, sans-serif; fill: #172033; }
+      .subtitle { font: 16px system-ui, sans-serif; fill: #526174; }
+      .heading { font: 700 19px system-ui, sans-serif; fill: #172033; }
+      .body { font: 15px system-ui, sans-serif; fill: #465366; }
+      .small { font: 14px system-ui, sans-serif; fill: #526174; }
+      .arrow { fill: none; stroke: #526174; stroke-width: 3; marker-end: url(#arrow); }
+      .branch { fill: none; stroke: #94a3b8; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="650" rx="22"/>
+  <text class="title" x="48" y="58">Güncel mobil rPPG sistemi</text>
+  <text class="subtitle" x="48" y="88">Tarayıcı kamerasından BPM tahminine — görüntü işleme cihaz üzerinde gerçekleşir.</text>
+
+  <!-- Main input -->
+  <rect class="card" x="48" y="230" width="190" height="170"/>
+  <text class="heading" x="143" y="278" text-anchor="middle">Kamera</text>
+  <text class="body" x="143" y="312" text-anchor="middle">Ön veya arka kamera</text>
+  <text class="body" x="143" y="338" text-anchor="middle">Canlı video kareleri</text>
+  <text class="small" x="143" y="370" text-anchor="middle">PWA • telefon / bilgisayar</text>
+
+  <rect class="card" x="278" y="230" width="210" height="170"/>
+  <text class="heading" x="383" y="278" text-anchor="middle">Yüz ve kırpıntı</text>
+  <text class="body" x="383" y="312" text-anchor="middle">pico + YuNet yedeği</text>
+  <text class="body" x="383" y="338" text-anchor="middle">Yüz takibi ve ROI'ler</text>
+  <text class="small" x="383" y="370" text-anchor="middle">72×72 RGB • 30 fps</text>
+
+  <!-- Two processing branches -->
+  <rect class="card classic" x="550" y="125" width="225" height="150"/>
+  <text class="heading" x="662" y="166" text-anchor="middle">Klasik yedek • POS</text>
+  <text class="body" x="662" y="198" text-anchor="middle">Cilt maskesi • ROI renk izleri</text>
+  <text class="body" x="662" y="224" text-anchor="middle">POS ve sinyal filtreleme</text>
+  <text class="small" x="662" y="250" text-anchor="middle">Seçilebilir; model açılamazsa devreye girer</text>
+
+  <rect class="card learned" x="550" y="355" width="225" height="170"/>
+  <text class="heading" x="662" y="396" text-anchor="middle">Varsayılan • derin model</text>
+  <text class="body" x="662" y="428" text-anchor="middle">FactorizePhys varsayılan</text>
+  <text class="body" x="662" y="454" text-anchor="middle">MMRPhys PURE S1 seçilebilir</text>
+  <text class="small" x="662" y="480" text-anchor="middle">ONNX Worker • 161 kare → BVP</text>
+
+  <rect class="card" x="835" y="230" width="190" height="170"/>
+  <text class="heading" x="930" y="278" text-anchor="middle">Nabız çıkarımı</text>
+  <text class="body" x="930" y="312" text-anchor="middle">BVP → spektrum</text>
+  <text class="body" x="930" y="338" text-anchor="middle">Hareket güveni</text>
+  <text class="small" x="930" y="370" text-anchor="middle">Viterbi / çevrimiçi takip</text>
+
+  <rect class="card result" x="1065" y="230" width="170" height="170"/>
+  <text class="heading" x="1150" y="278" text-anchor="middle">Sonuç</text>
+  <text class="body" x="1150" y="312" text-anchor="middle">Canlı BPM</text>
+  <text class="body" x="1150" y="338" text-anchor="middle">Grafik ve geçmiş</text>
+  <text class="small" x="1150" y="370" text-anchor="middle">Tarayıcı arayüzü</text>
+
+  <path class="arrow" d="M238 315 H268"/>
+  <path class="branch" d="M488 280 C515 280 520 200 540 200"/>
+  <path class="branch" d="M488 350 C515 350 520 440 540 440"/>
+  <path class="branch" d="M775 200 C805 200 805 285 825 300"/>
+  <path class="branch" d="M775 440 C805 440 805 355 825 340"/>
+  <path class="arrow" d="M1025 315 H1055"/>
+
+  <rect x="48" y="565" width="1187" height="52" rx="12" fill="#eaf0f7"/>
+  <text class="small" x="68" y="588">Model çıkarımı: WebGPU hızlıysa kullanılır; değilse WASM/CPU. Kamera kareleri sunucuya gönderilmez.</text>
+  <text class="small" x="68" y="608">FactorizePhys varsayılan, MMRPhys PURE S1 seçilebilir. Parmak modu temaslı PPG'dir; kayıt seçilirse 72×72 kırpıntı dışa aktarılır.</text>
+</svg>

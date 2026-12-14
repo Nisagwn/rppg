@@ -10,7 +10,7 @@ sinyal işlemeyle başlayıp derin öğrenmeye uzanıyor; sonunda telefonun tara
 
 📱 **Telefonda dene:** **https://nisagwn.github.io/rppg/** (kurulum yok, görüntü telefondan çıkmaz)
 
-![Sistem akışı](docs/sistem_akisi.png)
+![Güncel mobil uygulama mimarisi](docs/mimari_guncel.svg)
 
 ---
 

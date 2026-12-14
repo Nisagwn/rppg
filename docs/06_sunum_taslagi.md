@@ -19,7 +19,7 @@ Fırat Üniversitesi · Sayısal Görüntü İşleme
 Tablo: Haar, NCC, YCrCb, morfoloji, uzamsal ortalama, renk projeksiyonu, FFT, Butterworth, piramit, optik akış.
 > *Not:* "Derin öğrenme yok; her adım derste gördüğümüz bir teknik."
 
-### 4. Sistem akışı
+### 4. Klasik yöntemin akışı
 `docs/sistem_akisi.png`. Turuncu kutular özgün katkılar.
 
 ### 5. Yüz ve cilt
