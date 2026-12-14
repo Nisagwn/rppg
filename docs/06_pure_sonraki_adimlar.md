@@ -35,9 +35,9 @@ Arka uç seçimi her model için ayrı saklanır. Eşit koşullu WASM testi içi
 Bu adım fiziksel telefon ve referans cihazla kullanıcı tarafından uygulanmalıdır; henüz tamamlanmış sayılmaz.
 
 1. Aynı telefon, aynı kamera, aynı mesafe ve sabit ışıkla başlayın. Telefon/tarayıcı adı, tarih ve kullanılan bağlantıyı kaydedin.
-2. Her iki model için ayrı oturumda “Veri kaydı (60 s)” kullanın. Önce sabit duruş; sonra hafif baş hareketi; sonra farklı ışıkta tekrarlayın. Model sırasını tekrarlar arasında değiştirin; her koşulu en az iki kez ölçün.
-3. Oksimetre nabzını ölçümle eş zamanlı kaydedin; cihaz dalga/zaman serisi verebiliyorsa onu da saklayın. Tek bir son nabız değeri zaman içinde değişen gerçek dalga referansının yerini tutmaz.
-4. Uygulamada oksimetre değerini girip Kaydet'e basın. Her oturumun CSV, teşhis JSON ve `.rppgrec` dosyalarını indirin. Güvenilmez/sonuç üretmeyen denemeleri de kaydedin; yalnızca iyi sonuçları seçmeyin.
+2. Her iki model için ayrı oturumda “Araştırma kaydı (60 s)” kullanın. Açık onay verin. Önce sabit duruş; sonra hafif baş hareketi; sonra farklı ışıkta tekrarlayın. Model sırasını tekrarlar arasında değiştirin; her koşulu en az iki kez ölçün.
+3. Kayıt sürerken oksimetrede görünen nabzı birkaç kez girin. Uygulama bu girişlerin zamanını kaydeder; bu zaman sensör dalgasıyla donanımsal olarak eşzamanlı değildir ve kullanıcının giriş gecikmesini içerir. Cihaz dalga/zaman serisi verebiliyorsa onu ayrıca saklayın. Seyrek BPM değerleri gerçek PPG/BVP dalgasının yerini tutmaz.
+4. Her oturumun CSV, teşhis JSON ve `.rppgrec` dosyalarını indirin. Güvenilmez/sonuç üretmeyen denemeleri de kaydedin; yalnızca iyi sonuçları seçmeyin. `.rppgrec` hassas yüz kırpıntıları içerir; erişimi kısıtlı saklayın ve izinsiz paylaşmayın.
 5. CSV karşılaştırması `scripts/eval_app_csv.py` ile model bazında yapılır. Teşhis JSON'daki `model_ms`, arka uç, thread sayısı ve üretilen pencere sayısı birlikte değerlendirilir.
 
 ```powershell
@@ -45,7 +45,7 @@ Bu adım fiziksel telefon ve referans cihazla kullanıcı tarafından uygulanmal
 .venv/Scripts/python.exe scripts/import_own.py kayit.rppgrec --out data/dl/test_telefon --person p01
 ```
 
-Yalnız oksimetre sayısıyla içe aktarılan kaydın etiketi `sabit_nabiz` olur ve eğitimde kullanılmaz. Gerçek PPG dalgası varsa `import_own.py --ppg ...` seçeneği zaman hizalamasıyla kullanılabilir. Kişisel kayıtlar `data/` altında kalır; Git'e eklenmez.
+Zaman damgalı BPM örnekleri `own_reference_samples.csv` dosyasına aktarılır; uygulama ölçümleri `own_record_summaries.csv` dosyasına yazılır. Bu örneklerden PPG dalgası veya eğitim etiketi üretilmez. Gerçek, görüntüyle senkron PPG dalgası varsa `import_own.py --ppg ...` seçeneğiyle içe aktarılabilir. Eski tek `ref_bpm` alanı test amaçlı sabit sinüs üretir ve eğitim etiketi olarak kullanılmamalıdır. Kişisel kayıtlar `data/` altında kalır; Git'e eklenmez.
 
 ## S2 ve tohum tekrarları
 

@@ -12,7 +12,7 @@ Güncelleme: 14 Aralık 2026
 ## Hedef akış
 
 1. Normal yüz ölçümü aynı kalsın: kareleri diske yazmasın, sadece kullanıcı istediğinde ölçüm CSV'si indirsin.
-2. 60 saniyelik araştırma kaydı ayrı ve açık bir kullanıcı eylemi olsun. Başlamadan önce neyin (tam video değil, 72×72 yüz kırpıntıları) bellekte tutulduğu ve dosyanın yalnız indirilince dışa çıktığı açıkça söylensin ve onay alınsın.
+2. 60 saniyelik araştırma kaydı ayrı ve açık bir kullanıcı eylemi olsun. Başlamadan önce neyin (tam video değil, 72×72 yüz kırpıntıları, zaman/kutu bilgileri ve teknik metadata) bellekte tutulduğu ve dosyanın yalnız indirilince dışa çıktığı açıkça söylensin ve onay alınsın. Geçici kırpıntılar indirme veya sıfırlama sonrasında bellekten silinsin.
 3. Kayıt sürerken kullanıcı, oksimetrede gördüğü nabız değerini birden fazla kez zaman damgasıyla ekleyebilsin. Bu seyrek BPM örnekleri `.rppgrec` başlığına yazılsın; mevcut `ref_bpm` alanı geriye dönük uyumluluk için korunsun.
 4. `scripts/import_own.py`, zaman damgalı BPM örneklerini ayrı bir CSV olarak dışa aktarsın. Tek başına bu örneklerden yapay dalga üretip eğitim etiketine çevirmesin. Dalga biçimi eğitimi için senkron ham PPG/BVP kaydı gerekir.
 5. Eski `.rppgrec` dosyaları içe aktarılmaya devam etsin. Eski tek değerli kayıtların davranışı açıkça test amaçlı olarak belgeli kalsın.
@@ -26,10 +26,18 @@ Güncelleme: 14 Aralık 2026
 ## Uygulama adımları
 
 - [x] Eski akış, veri sınırları ve hedef tasarım bu belgede kaydedildi.
-- [ ] Araştırma kaydına açıklamalı onay ve kayıt sırasında referans BPM ekleme arayüzü ekle.
-- [ ] `.rppgrec` dışa aktarımına zaman damgalı referans örnekleri ekle.
-- [ ] İçe aktarıcıda örnekleri CSV olarak koru; örnek serisi varsa uydurma sinüs etiketi üretme.
-- [ ] README ve uygulama yardımını yeni davranışla eşitle; statik diff/biçim kontrolü yap.
+- [x] Araştırma kaydına açıklamalı onay ve kayıt sırasında referans BPM ekleme arayüzü ekle.
+- [x] `.rppgrec` dışa aktarımına zaman damgalı referans örnekleri ekle.
+- [x] İçe aktarıcıda örnekleri CSV olarak koru; örnek serisi varsa uydurma sinüs etiketi üretme.
+- [x] README ve uygulama yardımını yeni davranışla eşitle; statik diff/biçim kontrolü yap.
+
+## Uygulanan değişiklikler
+
+- Araştırma kaydı butonu artık açık onay ister; onay metni kırpıntıların türünü, indirme davranışını ve hassas veri niteliğini açıklar.
+- Araştırma dosyası kullanıcı indirince geçici kareler bellekten temizlenir; indirilmemiş kayıtlar `Sıfırla` ile temizlenebilir. Kısa ölçüm/araştırma işlemi bittiğinde inference kare tamponları da bırakılır.
+- Kayıt sırasında girilen her BPM değeri kullanıcının giriş anına göre yaklaşık saniye ve UTC zaman damgasıyla `.rppgrec` başlığına eklenir. Bu, sensörle donanımsal senkron değildir; ekran yenileme ve elle giriş gecikmesi ölçüme yansır.
+- `scripts/import_own.py`, bu BPM örneklerini `own_reference_samples.csv` ve uygulama tahminini `own_record_summaries.csv` olarak saklar. PPG dalgası verilmediyse örnek serisinden sahte eğitim/test dalgası üretmez. Eski tek değerli dosyalar geriye dönük içe aktarılabilir.
+- Kullanıcıya normal ölçüm ile araştırma kaydının ayrı olduğu; tek BPM örneklerinin dalga biçimi eğitimine yetmediği açıklanır.
 
 ## Gerekçe
 
