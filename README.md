@@ -160,6 +160,7 @@ sonuç göstermez; hata, sonuç verdiği saniyelerde ölçülür.
 | Ne | Nerede |
 |---|---|
 | **Araştırma günlüğü:** bütün deneyler, bulgular, anlamlılık testleri, olumsuz sonuçlar | [`docs/07_arastirma_gunlugu.md`](docs/07_arastirma_gunlugu.md) |
+| Deney sonuçları klasör haritası ve saklama ilkeleri | [`results/README.md`](results/README.md) |
 | Eğitim turlarının ayrıntılı sonuçları | [`results/derin_ogrenme/`](results/derin_ogrenme/) (`kaggle_tur*/SONUCLAR.md`) |
 | Telefon uyarlama B/42, başlangıç ve son model kontrolü | [`B deney raporu`](results/derin_ogrenme/telefon_uyarlama_B_seed42/SONUCLAR.md) |
 | PURE S1, mobil aday ve S1/S2 tekrar planı | [`PURE sonrası adımlar`](docs/06_pure_sonraki_adimlar.md) |
