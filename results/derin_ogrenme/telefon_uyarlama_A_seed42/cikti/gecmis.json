@@ -1,0 +1,180 @@
+{
+ "epoch": 20,
+ "best": {
+  "epoch": 5,
+  "val_mae": 1.7725089453692544
+ },
+ "history": [
+  {
+   "epoch": 0,
+   "val_mae": 1.9475072502225828,
+   "loss": null
+  },
+  {
+   "epoch": 1,
+   "val_mae": 1.995246272847624,
+   "loss": 0.39744208365678785
+  },
+  {
+   "epoch": 2,
+   "val_mae": 1.9327294879957928,
+   "loss": 0.3856151640911897
+  },
+  {
+   "epoch": 3,
+   "val_mae": 1.870517846258598,
+   "loss": 0.39441052079200745
+  },
+  {
+   "epoch": 4,
+   "val_mae": 1.8390648274432295,
+   "loss": 0.39696053475141524
+  },
+  {
+   "epoch": 5,
+   "val_mae": 1.7725089453692544,
+   "loss": 0.3899693973362446
+  },
+  {
+   "epoch": 6,
+   "val_mae": 1.9435066683712647,
+   "loss": 0.3947561673323313
+  },
+  {
+   "epoch": 7,
+   "val_mae": 1.8027264097723048,
+   "loss": 0.39808480729659396
+  },
+  {
+   "epoch": 8,
+   "val_mae": 1.8259094621292662,
+   "loss": 0.392815031905969
+  },
+  {
+   "epoch": 9,
+   "val_mae": 1.9230147294278015,
+   "loss": 0.3883813792963823
+  },
+  {
+   "epoch": 10,
+   "val_mae": 1.911911828698415,
+   "loss": 0.38841852138439814
+  },
+  {
+   "epoch": 11,
+   "val_mae": 1.9158398573013333,
+   "loss": 0.3895190919438998
+  },
+  {
+   "epoch": 12,
+   "val_mae": 1.7827050437876868,
+   "loss": 0.3868487159907818
+  },
+  {
+   "epoch": 13,
+   "val_mae": 1.9035183807327338,
+   "loss": 0.3870933544635773
+  },
+  {
+   "epoch": 14,
+   "val_mae": 1.901123151968899,
+   "loss": 0.3881754921376705
+  },
+  {
+   "epoch": 15,
+   "val_mae": 1.864472128307354,
+   "loss": 0.38450044850508375
+  },
+  {
+   "epoch": 16,
+   "val_mae": 1.8742677644515175,
+   "loss": 0.38380909552176795
+  },
+  {
+   "epoch": 17,
+   "val_mae": 1.8578170797207303,
+   "loss": 0.381779642055432
+  },
+  {
+   "epoch": 18,
+   "val_mae": 1.8748094385318541,
+   "loss": 0.3859625122944514
+  },
+  {
+   "epoch": 19,
+   "val_mae": 1.8760935556119314,
+   "loss": 0.38799430857102074
+  },
+  {
+   "epoch": 20,
+   "val_mae": 1.8756223261428424,
+   "loss": 0.38502398659785586
+  }
+ ],
+ "val_set": [
+  "/tmp/dl/mcd/1213_FullHDwebcam_after.npz",
+  "/tmp/dl/mcd/1213_FullHDwebcam_before.npz",
+  "/tmp/dl/mcd/1213_IriunWebcam_after.npz",
+  "/tmp/dl/mcd/1213_IriunWebcam_before.npz",
+  "/tmp/dl/mcd/1213_USBVideo_after.npz",
+  "/tmp/dl/mcd/1213_USBVideo_before.npz",
+  "/tmp/dl/mcd/1298_FullHDwebcam_before.npz",
+  "/tmp/dl/mcd/1298_IriunWebcam_before.npz",
+  "/tmp/dl/mcd/1298_USBVideo_after.npz",
+  "/tmp/dl/mcd/1298_USBVideo_before.npz",
+  "/tmp/dl/mcd/1314_FullHDwebcam_after.npz",
+  "/tmp/dl/mcd/1314_IriunWebcam_after.npz",
+  "/tmp/dl/mcd/1314_USBVideo_after.npz",
+  "/tmp/dl/mcd/1314_USBVideo_before.npz",
+  "/tmp/dl/mcd/1581_FullHDwebcam_after.npz",
+  "/tmp/dl/mcd/1581_FullHDwebcam_before.npz",
+  "/tmp/dl/mcd/1581_IriunWebcam_after.npz",
+  "/tmp/dl/mcd/1581_IriunWebcam_before.npz",
+  "/tmp/dl/mcd/1715_FullHDwebcam_before.npz",
+  "/tmp/dl/mcd/1715_IriunWebcam_before.npz",
+  "/tmp/dl/mcd/2091_FullHDwebcam_before.npz",
+  "/tmp/dl/mcd/2091_IriunWebcam_after.npz",
+  "/tmp/dl/mcd/2161_FullHDwebcam_after.npz",
+  "/tmp/dl/mcd/2161_IriunWebcam_after.npz",
+  "/tmp/dl/mcd/2161_IriunWebcam_before.npz",
+  "/tmp/dl/mcd/2161_USBVideo_after.npz",
+  "/tmp/dl/mcd/2161_USBVideo_before.npz",
+  "/tmp/dl/mcd/2246_FullHDwebcam_after.npz",
+  "/tmp/dl/mcd/2246_FullHDwebcam_before.npz",
+  "/tmp/dl/mcd/2246_USBVideo_before.npz",
+  "/tmp/dl/mcd/2375_FullHDwebcam_before.npz",
+  "/tmp/dl/mcd/2375_IriunWebcam_after.npz",
+  "/tmp/dl/mcd/2375_IriunWebcam_before.npz",
+  "/tmp/dl/mcd/2375_USBVideo_after.npz",
+  "/tmp/dl/mcd/2375_USBVideo_before.npz",
+  "/tmp/dl/mcd/2638_FullHDwebcam_before.npz",
+  "/tmp/dl/mcd/2638_IriunWebcam_before.npz",
+  "/tmp/dl/mcd/2638_USBVideo_after.npz",
+  "/tmp/dl/mcd/2638_USBVideo_before.npz"
+ ],
+ "ayarlar": {
+  "epochs": 20,
+  "steps": 300,
+  "bs": 8,
+  "lr": 5e-05,
+  "val_max": 40,
+  "init": "results/derin_ogrenme/kaggle_tur5/last.pth",
+  "no_clean": false,
+  "phone_aug": false,
+  "arch": "factorizephys",
+  "scratch": false,
+  "source_weights": "mcd=1",
+  "loss": "",
+  "spec_loss": 0.0,
+  "seed": 42,
+  "ema": 0.0,
+  "val_viterbi": false,
+  "amp": false,
+  "speed": [
+   0.8,
+   1.25
+  ],
+  "box_jitter": 0.0,
+  "hr_balance": 0.0
+ }
+}

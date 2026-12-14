@@ -1,0 +1,107 @@
+eğitim 442 video (89 kişi), doğrulama 39 video, cihaz cuda
+  eğitim nabız dağılımı: 40-70: 88, 70-90: 224, 90-110: 110, 110-130: 18, 130-250: 2
+mimari factorizephys (52168 parametre), başlangıç ağırlıkları: results/derin_ogrenme/kaggle_tur5/last.pth, kayıp neg_pearson
+başlangıç modeli doğrulama MAE: 1.95 BPM
+  doğrulama: mcd/FullHDwebcam 1.57 (13), mcd/IriunWebcam 3.50 (13), mcd/USBVideo 0.77 (13)
+  örnekleme payı: mcd %100
+  epoch 1 adım 100/300 kayıp 0.4005
+  epoch 1 adım 200/300 kayıp 0.4030
+  epoch 1 adım 300/300 kayıp 0.3889
+epoch 1: kayıp 0.3974, doğrulama MAE 2.00 BPM, en iyi 1.95 (epoch 0), 140 s [13:20:28]
+  doğrulama: mcd/FullHDwebcam 1.53 (13), mcd/IriunWebcam 3.61 (13), mcd/USBVideo 0.84 (13)
+  epoch 2 adım 100/300 kayıp 0.3788
+  epoch 2 adım 200/300 kayıp 0.3888
+  epoch 2 adım 300/300 kayıp 0.3893
+epoch 2: kayıp 0.3856, doğrulama MAE 1.93 BPM, en iyi 1.93 (epoch 2), 140 s [13:22:48]
+  doğrulama: mcd/FullHDwebcam 1.62 (13), mcd/IriunWebcam 3.35 (13), mcd/USBVideo 0.83 (13)
+  epoch 3 adım 100/300 kayıp 0.4073
+  epoch 3 adım 200/300 kayıp 0.3884
+  epoch 3 adım 300/300 kayıp 0.3876
+epoch 3: kayıp 0.3944, doğrulama MAE 1.87 BPM, en iyi 1.87 (epoch 3), 140 s [13:25:09]
+  doğrulama: mcd/FullHDwebcam 1.42 (13), mcd/IriunWebcam 3.31 (13), mcd/USBVideo 0.89 (13)
+  epoch 4 adım 100/300 kayıp 0.4014
+  epoch 4 adım 200/300 kayıp 0.3944
+  epoch 4 adım 300/300 kayıp 0.3951
+epoch 4: kayıp 0.3970, doğrulama MAE 1.84 BPM, en iyi 1.84 (epoch 4), 141 s [13:27:29]
+  doğrulama: mcd/FullHDwebcam 1.36 (13), mcd/IriunWebcam 3.27 (13), mcd/USBVideo 0.89 (13)
+  epoch 5 adım 100/300 kayıp 0.4006
+  epoch 5 adım 200/300 kayıp 0.3862
+  epoch 5 adım 300/300 kayıp 0.3831
+epoch 5: kayıp 0.3900, doğrulama MAE 1.77 BPM, en iyi 1.77 (epoch 5), 140 s [13:29:50]
+  doğrulama: mcd/FullHDwebcam 1.28 (13), mcd/IriunWebcam 3.05 (13), mcd/USBVideo 0.99 (13)
+  epoch 6 adım 100/300 kayıp 0.3983
+  epoch 6 adım 200/300 kayıp 0.3945
+  epoch 6 adım 300/300 kayıp 0.3915
+epoch 6: kayıp 0.3948, doğrulama MAE 1.94 BPM, en iyi 1.77 (epoch 5), 140 s [13:32:10]
+  doğrulama: mcd/FullHDwebcam 1.38 (13), mcd/IriunWebcam 3.42 (13), mcd/USBVideo 1.02 (13)
+  epoch 7 adım 100/300 kayıp 0.3997
+  epoch 7 adım 200/300 kayıp 0.3957
+  epoch 7 adım 300/300 kayıp 0.3988
+epoch 7: kayıp 0.3981, doğrulama MAE 1.80 BPM, en iyi 1.77 (epoch 5), 140 s [13:34:30]
+  doğrulama: mcd/FullHDwebcam 1.48 (13), mcd/IriunWebcam 2.98 (13), mcd/USBVideo 0.95 (13)
+  epoch 8 adım 100/300 kayıp 0.3970
+  epoch 8 adım 200/300 kayıp 0.3938
+  epoch 8 adım 300/300 kayıp 0.3877
+epoch 8: kayıp 0.3928, doğrulama MAE 1.83 BPM, en iyi 1.77 (epoch 5), 140 s [13:36:51]
+  doğrulama: mcd/FullHDwebcam 1.31 (13), mcd/IriunWebcam 3.23 (13), mcd/USBVideo 0.94 (13)
+  epoch 9 adım 100/300 kayıp 0.3817
+  epoch 9 adım 200/300 kayıp 0.3883
+  epoch 9 adım 300/300 kayıp 0.3951
+epoch 9: kayıp 0.3884, doğrulama MAE 1.92 BPM, en iyi 1.77 (epoch 5), 141 s [13:39:11]
+  doğrulama: mcd/FullHDwebcam 1.30 (13), mcd/IriunWebcam 3.55 (13), mcd/USBVideo 0.92 (13)
+  epoch 10 adım 100/300 kayıp 0.3900
+  epoch 10 adım 200/300 kayıp 0.3863
+  epoch 10 adım 300/300 kayıp 0.3889
+epoch 10: kayıp 0.3884, doğrulama MAE 1.91 BPM, en iyi 1.77 (epoch 5), 140 s [13:41:32]
+  doğrulama: mcd/FullHDwebcam 1.39 (13), mcd/IriunWebcam 3.38 (13), mcd/USBVideo 0.96 (13)
+  epoch 11 adım 100/300 kayıp 0.3742
+  epoch 11 adım 200/300 kayıp 0.3999
+  epoch 11 adım 300/300 kayıp 0.3944
+epoch 11: kayıp 0.3895, doğrulama MAE 1.92 BPM, en iyi 1.77 (epoch 5), 140 s [13:43:52]
+  doğrulama: mcd/FullHDwebcam 1.50 (13), mcd/IriunWebcam 3.31 (13), mcd/USBVideo 0.94 (13)
+  epoch 12 adım 100/300 kayıp 0.3958
+  epoch 12 adım 200/300 kayıp 0.3791
+  epoch 12 adım 300/300 kayıp 0.3857
+epoch 12: kayıp 0.3868, doğrulama MAE 1.78 BPM, en iyi 1.77 (epoch 5), 141 s [13:46:13]
+  doğrulama: mcd/FullHDwebcam 1.27 (13), mcd/IriunWebcam 3.12 (13), mcd/USBVideo 0.95 (13)
+  epoch 13 adım 100/300 kayıp 0.3879
+  epoch 13 adım 200/300 kayıp 0.3951
+  epoch 13 adım 300/300 kayıp 0.3783
+epoch 13: kayıp 0.3871, doğrulama MAE 1.90 BPM, en iyi 1.77 (epoch 5), 141 s [13:48:33]
+  doğrulama: mcd/FullHDwebcam 1.32 (13), mcd/IriunWebcam 3.38 (13), mcd/USBVideo 1.02 (13)
+  epoch 14 adım 100/300 kayıp 0.3846
+  epoch 14 adım 200/300 kayıp 0.3945
+  epoch 14 adım 300/300 kayıp 0.3854
+epoch 14: kayıp 0.3882, doğrulama MAE 1.90 BPM, en iyi 1.77 (epoch 5), 140 s [13:50:54]
+  doğrulama: mcd/FullHDwebcam 1.32 (13), mcd/IriunWebcam 3.38 (13), mcd/USBVideo 1.00 (13)
+  epoch 15 adım 100/300 kayıp 0.3768
+  epoch 15 adım 200/300 kayıp 0.3885
+  epoch 15 adım 300/300 kayıp 0.3883
+epoch 15: kayıp 0.3845, doğrulama MAE 1.86 BPM, en iyi 1.77 (epoch 5), 141 s [13:53:14]
+  doğrulama: mcd/FullHDwebcam 1.31 (13), mcd/IriunWebcam 3.38 (13), mcd/USBVideo 0.90 (13)
+  epoch 16 adım 100/300 kayıp 0.3815
+  epoch 16 adım 200/300 kayıp 0.3823
+  epoch 16 adım 300/300 kayıp 0.3877
+epoch 16: kayıp 0.3838, doğrulama MAE 1.87 BPM, en iyi 1.77 (epoch 5), 141 s [13:55:35]
+  doğrulama: mcd/FullHDwebcam 1.33 (13), mcd/IriunWebcam 3.35 (13), mcd/USBVideo 0.94 (13)
+  epoch 17 adım 100/300 kayıp 0.3814
+  epoch 17 adım 200/300 kayıp 0.3764
+  epoch 17 adım 300/300 kayıp 0.3875
+epoch 17: kayıp 0.3818, doğrulama MAE 1.86 BPM, en iyi 1.77 (epoch 5), 140 s [13:57:55]
+  doğrulama: mcd/FullHDwebcam 1.33 (13), mcd/IriunWebcam 3.34 (13), mcd/USBVideo 0.90 (13)
+  epoch 18 adım 100/300 kayıp 0.3890
+  epoch 18 adım 200/300 kayıp 0.3792
+  epoch 18 adım 300/300 kayıp 0.3896
+epoch 18: kayıp 0.3860, doğrulama MAE 1.87 BPM, en iyi 1.77 (epoch 5), 140 s [14:00:16]
+  doğrulama: mcd/FullHDwebcam 1.33 (13), mcd/IriunWebcam 3.35 (13), mcd/USBVideo 0.94 (13)
+  epoch 19 adım 100/300 kayıp 0.3948
+  epoch 19 adım 200/300 kayıp 0.3864
+  epoch 19 adım 300/300 kayıp 0.3828
+epoch 19: kayıp 0.3880, doğrulama MAE 1.88 BPM, en iyi 1.77 (epoch 5), 141 s [14:02:37]
+  doğrulama: mcd/FullHDwebcam 1.34 (13), mcd/IriunWebcam 3.35 (13), mcd/USBVideo 0.95 (13)
+  epoch 20 adım 100/300 kayıp 0.3780
+  epoch 20 adım 200/300 kayıp 0.3883
+  epoch 20 adım 300/300 kayıp 0.3888
+epoch 20: kayıp 0.3850, doğrulama MAE 1.88 BPM, en iyi 1.77 (epoch 5), 141 s [14:04:57]
+  doğrulama: mcd/FullHDwebcam 1.33 (13), mcd/IriunWebcam 3.35 (13), mcd/USBVideo 0.94 (13)
+bitti

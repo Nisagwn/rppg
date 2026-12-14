@@ -1,0 +1,85 @@
+{
+  "reviewed_at_utc": "2026-12-14T15:22:50.822921+00:00",
+  "archive_name": "results (22).zip",
+  "archive_bytes": 975033,
+  "archive_sha256": "4c642f30fc05857285626ee2cf0a64482e002e5a67d8e8988a544122e6154f39",
+  "source_model": "FactorizePhys, fine-tuned from results/derin_ogrenme/kaggle_tur5/last.pth",
+  "baseline_path": "results/derin_ogrenme/kaggle_tur5/last.pth",
+  "baseline_sha256": "0d545d62af0597b1f3bfe5225f5bac83e7348752d9bd865067cf545781e9c8ef",
+  "local_review_device": "cpu",
+  "local_gpu_used": false,
+  "archive_training_device": "cuda",
+  "experiment": "A",
+  "seed": 42,
+  "requested_epochs": 20,
+  "completed_epochs": 20,
+  "best": {
+    "epoch": 5,
+    "val_mae": 1.7725089453692544
+  },
+  "last_validation_mae_bpm": 1.8756223261428424,
+  "validation_recordings": 39,
+  "manifest_people_counts": {
+    "train": 90,
+    "validation": 10,
+    "test": 10
+  },
+  "manifest_person_overlaps": {
+    "train_validation": [],
+    "train_test": [],
+    "validation_test": []
+  },
+  "input_training_validation_recordings": 600,
+  "input_test_recordings": 60,
+  "evaluated_test_recordings": 48,
+  "test_people_evaluated": 10,
+  "checkpoint_checks": {
+    "best": {
+      "sha256": "f85b8b90f7930ea4632b773ed57b46564918619e54b7bdde6419df1cf30b3e8d",
+      "tensor_count": 16,
+      "changed_tensor_names": [
+        "rppg_feature_extractor.FeatureExtractor.0.conv_block_3d.0.weight",
+        "rppg_feature_extractor.FeatureExtractor.1.conv_block_3d.0.weight",
+        "rppg_feature_extractor.FeatureExtractor.2.conv_block_3d.0.weight",
+        "rppg_feature_extractor.FeatureExtractor.4.conv_block_3d.0.weight",
+        "rppg_feature_extractor.FeatureExtractor.5.conv_block_3d.0.weight",
+        "rppg_feature_extractor.FeatureExtractor.6.conv_block_3d.0.weight",
+        "rppg_head.conv_block.0.conv_block_3d.0.weight",
+        "rppg_head.conv_block.1.conv_block_3d.0.weight",
+        "rppg_head.conv_block.2.conv_block_3d.0.weight",
+        "rppg_head.fsam.pre_conv_block.0.weight",
+        "rppg_head.fsam.pre_conv_block.0.bias",
+        "rppg_head.fsam.post_conv_block.0.conv.weight",
+        "rppg_head.fsam.post_conv_block.1.weight",
+        "rppg_head.final_layer.0.conv_block_3d.0.weight",
+        "rppg_head.final_layer.1.conv_block_3d.0.weight",
+        "rppg_head.final_layer.2.weight"
+      ],
+      "all_tensors_equal_to_init": false
+    },
+    "last": {
+      "sha256": "6881a0b29b04325fdbbfcf75bde73d21de2e040098e1c093db2429b5420b827e",
+      "tensor_count": 16,
+      "changed_tensor_names": [
+        "rppg_feature_extractor.FeatureExtractor.0.conv_block_3d.0.weight",
+        "rppg_feature_extractor.FeatureExtractor.1.conv_block_3d.0.weight",
+        "rppg_feature_extractor.FeatureExtractor.2.conv_block_3d.0.weight",
+        "rppg_feature_extractor.FeatureExtractor.4.conv_block_3d.0.weight",
+        "rppg_feature_extractor.FeatureExtractor.5.conv_block_3d.0.weight",
+        "rppg_feature_extractor.FeatureExtractor.6.conv_block_3d.0.weight",
+        "rppg_head.conv_block.0.conv_block_3d.0.weight",
+        "rppg_head.conv_block.1.conv_block_3d.0.weight",
+        "rppg_head.conv_block.2.conv_block_3d.0.weight",
+        "rppg_head.fsam.pre_conv_block.0.weight",
+        "rppg_head.fsam.pre_conv_block.0.bias",
+        "rppg_head.fsam.post_conv_block.0.conv.weight",
+        "rppg_head.fsam.post_conv_block.1.weight",
+        "rppg_head.final_layer.0.conv_block_3d.0.weight",
+        "rppg_head.final_layer.1.conv_block_3d.0.weight",
+        "rppg_head.final_layer.2.weight"
+      ],
+      "all_tensors_equal_to_init": false
+    }
+  },
+  "assessment": "No reliable improvement over tur5 in the primary overlapping-window/Viterbi metric; keep tur5 as the application default."
+}
