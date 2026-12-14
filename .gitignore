@@ -1,6 +1,14 @@
 .venv/
 __pycache__/
 .pytest_cache/
+
+# Yerel erişim anahtarları ve kimlik bilgileri
+.env
+.env.*
+!.env.example
+.kaggle/
+kaggle.json
+
 data/
 results/*/cache/
 results/run/
