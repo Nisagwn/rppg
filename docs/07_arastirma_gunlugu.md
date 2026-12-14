@@ -401,3 +401,7 @@ verisinde (3.19).
 
 Kaggle `notebook2f710fe8cc` defterinde kuyrukta kalan Version #3 iptal edildi ve GPU T4 x2 seçili Version #4, `Save & Run All` ile yeniden gönderildi. Arayüz önce `Fetching worker time` gösterdi; kullanıcı daha sonra eğitimin başladığını bildirdi. Bu aşamada epoch çıktısı veya yeni sonuç arşivi henüz incelenmedi; dolayısıyla sonuç/başarı metriği kaydedilmedi. Deney ayarları, takip bağlantısı ve sonuçları doğrulama adımları [`docs/11_kaggle_tur5_a_kosusu.md`](11_kaggle_tur5_a_kosusu.md) dosyasında tutuluyor.
 
+### 3.21 Kaggle 5. tur A kontrol koşusunun sonucu (14 Aralık 2026)
+
+İndirilen `results (22).zip` tamamlanmış 20 epoch × 300 adımlık A/42 koşusunu içeriyor; eğitim CUDA'da yapılmış. En iyi doğrulama MAE'si epoch 5'te 1,7725 BPM, son epoch'ta 1,8756 BPM. Aynı 48 MCD test videosunda A `best` + Viterbi, hop=80 için 1,3295 BPM pencere MAE verdi; tur5 1,2704 BPM ile daha iyi kaldı. Hop=160'taki A lehine fark yalnızca 0,0114 BPM. Model uygulamanın varsayılanına alınmadı. Kişi bölmelerinin kesişmediği, checkpointlerin başlangıçtan farklı olduğu CPU'da doğrulandı. [A sonuçları, loglar ve checkpointler](../results/derin_ogrenme/telefon_uyarlama_A_seed42/SONUCLAR.md).
+

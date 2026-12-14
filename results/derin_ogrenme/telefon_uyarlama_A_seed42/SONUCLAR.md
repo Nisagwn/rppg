@@ -26,7 +26,7 @@ A'nın `best` hatası tur5'ten 0,0591 BPM (yaklaşık %4,6) daha yüksek; ±5 BP
 
 ## Yorum sınırı
 
-A, B koşusuyla birlikte kontrollü A/B değerlendirmesine yardımcı olur; tek seed ve tek test kümesi nedeniyle genelleme iddiası kurmaya yetmez. B ile karşılaştırma sonuçları aşağıdaki raporda bulunur. Nihai model seçimi, yeni ve dokunulmamış kişilerde ve mümkünse gerçek telefon kayıtlarında doğrulanmalıdır. `best.pth` ve `last.pth` uygulamanın ONNX dosyası değildir; mevcut uygulama modeli olarak kullanılmadılar.
+A, B koşusuyla birlikte kontrollü A/B değerlendirmesine yardımcı olur; tek seed ve tek test kümesi nedeniyle genelleme iddiası kurmaya yetmez. Ayrıntılar [B koşusu raporunda](../telefon_uyarlama_B_seed42/SONUCLAR.md). Nihai model seçimi, yeni ve dokunulmamış kişilerde ve mümkünse gerçek telefon kayıtlarında doğrulanmalıdır. `best.pth` ve `last.pth` uygulamanın ONNX dosyası değildir; mevcut uygulama modeli olarak kullanılmadılar.
 
 ## Arşiv ve dosyalar
 

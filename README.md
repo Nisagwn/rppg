@@ -25,7 +25,11 @@ geçecek bir iyileşme göstermedi. [Mevcut model](https://nisagwn.github.io/rpp
 [PURE S1 adayı](https://nisagwn.github.io/rppg/?model=pure) ayrı bağlantılardan denenebilir. Yalnız işlemciyle
 çalıştırmak için bağlantıya `&ep=wasm` ekleyin.
 
-### Telefon uyarlama B: tamamlandı, iyileşme yok
+### Telefon uyarlama A/B: uygulama modelini geçmedi
+
+14 Aralık'ta tamamlanan A kontrol koşusunda tur5'ten başlayan MCD ince ayarı, en iyi doğrulama MAE'sini epoch 5'te
+1,77 BPM verdi. Aynı 48 MCD test videosunda hop=80 + Viterbi pencere MAE'si A için **1,3295**, tur5 için
+**1,2704 BPM** oldu; model uygulamaya alınmadı. [A koşusu, ağırlıkları ve tam raporu](results/derin_ogrenme/telefon_uyarlama_A_seed42/SONUCLAR.md).
 
 12 Kasım'da arşivlenen B/42 koşusu, tur5'ten başlayarak MCD'nin üç kamerasında `--phone-aug` ile
 **20 epoch × 300 adım** ince ayar yaptı. Aynı 48 test kaydında (10 kişi), hop=80 ve Viterbi ile:
@@ -41,10 +45,8 @@ Son modelin hatası yaklaşık %18.3 arttı. Hiçbir epoch başlangıç doğrula
 değişti, fakat uygulama modeli değiştirilmedi. Hazırlanan 60 test kaydının 12'si yüz kalitesi filtresinde
 elendi; bu küme aşağıdaki eski 28 kayıtlık testlerle aynı değildir.
 
-**A kontrol koşusu 14 Aralık'ta Kaggle'da başlatıldı; sonuç henüz doğrulanmadı.** C koşusu tamamlanmadı.
-B'deki kötüleşme yalnız artırmaya bağlanamaz; A/B ayar ve kişi ayrımı eşleşmesi sonuç arşivi geldikten sonra
-denetlenmeli. [A koşusu takip notu](docs/11_kaggle_tur5_a_kosusu.md).
-[Ayrıntılı B raporu, günlükler ve ağırlıklar](results/derin_ogrenme/telefon_uyarlama_B_seed42/SONUCLAR.md) ·
+**A koşusu da tamamlandı ve kişi ayrımı kontrol edildi.** Tek seed ve tek test kümesi genelleme iddiası için yeterli değil;
+tur5 varsayılan model olarak kaldı. [Ayrıntılı B raporu, günlükler ve ağırlıklar](results/derin_ogrenme/telefon_uyarlama_B_seed42/SONUCLAR.md) ·
 [A/B/C Kaggle defteri](kaggle/rppg_telefon_uyarlama.ipynb) (varsayılan B/42; A kontrolü için `DENEY="A"`).
 
 ### Diğer son çalışmalar
