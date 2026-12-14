@@ -53,7 +53,7 @@
     <div class="starts">
       <button id="start" class="primary">Canlı ölçüm</button>
       <button id="quick" class="primary quick">Hızlı ölçüm (20 s)</button>
-      <button id="rec" class="primary rec">Veri kaydı (60 s)</button>
+      <button id="rec" class="primary rec">Araştırma kaydı (60 s)</button>
     </div>
 
     <section class="plots">
@@ -107,11 +107,13 @@
           İlk açılışta ONNX çalışma motoru (~14 MB) ve model ağırlıkları (toplam ~0,4 MB) bir kez indirilir;
           sonra çevrimdışı da çalışır.</li>
       </ul>
-      <h3>Veri kaydı (60 s)</h3>
+      <h3>Araştırma kaydı (60 s)</h3>
       <ul>
         <li>Hızlı ölçüm gibi çalışır, ama 60 saniye kaydeder ve modelin gördüğü yüz kırpıntılarını saklar.</li>
-        <li>Kayıt bitince oksimetredeki değeri yazıp <b>Kaydet</b>'e, sonra <b>Kaydı indir</b>'e basın. Dosya (kare sayısına bağlı olarak yaklaşık 25–30 MB)
-          modelin telefon görüntüsüyle yeniden eğitilmesi için kullanılır; yalnızca 72x72 piksellik yüz kırpıntısı içerir.</li>
+        <li>Araştırma kaydı açık onayla başlar. Tam video değil, modelin gördüğü 72×72 yüz kırpıntıları geçici olarak bellekte tutulur. İndirilen dosya bunlara ek olarak zamanları, yüz kutularını, BPM sonucunu ve temel kamera/tarayıcı bilgilerini içerir. Başkasının yüzünü kaydetmeden önce açık onayını alın.</li>
+        <li>Kayıt sürerken oksimetrede görünen BPM değerini birkaç kez girip <b>Kaydet</b>'e basın; her örnek zamanı ile saklanır. Dosya (kare sayısına bağlı olarak yaklaşık 25–30 MB) yerelde kalır.</li>
+        <li>Bu seyrek nabız değerleri BPM düzeyinde değerlendirmeye yarar; dalga biçimi eğitim etiketi değildir. Dalga eğitimi için görüntüyle senkron PPG/BVP kaydı gerekir.</li>
+        <li><b>Sıfırla</b>, indirilmemiş araştırma kırpıntılarını uygulama belleğinden siler. İndirilen dosyayı siz yönetirsiniz; paylaşmadan önce izin alın.</li>
       </ul>
       <h3>Parmak modu (arka kamera + flaş)</h3>
       <ul>
@@ -119,7 +121,7 @@
         <li>Temaslı ölçüm olduğu için yüz modundan çok daha güvenilirdir; yüz ölçümünü doğrulamak için kullanabilirsiniz.</li>
         <li>iPhone'da tarayıcı flaşı açamaz; aydınlık ortamda deneyin.</li>
       </ul>
-      <p class="note">Tıbbi cihaz değildir. Ölçüm tamamen telefonunuzda yapılır; görüntü hiçbir yere gönderilmez.</p>
+      <p class="note">Tıbbi cihaz değildir. Ölçüm tamamen telefonunuzda yapılır; görüntü hiçbir yere gönderilmez. Araştırma kaydı indirilirse dosya hassas yüz verisi içerir ve paylaşılmamalıdır.</p>
     </details>
   </main>
 

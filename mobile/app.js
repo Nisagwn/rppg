@@ -475,10 +475,10 @@ const DL_SIZE = 72, DL_T = 160, DL_HOP = 80, DL_FS = 30, DL_BOX = 1.5, DL_KEEP_S
 const DL_BOX_SEC = 1.0, DL_BOX_MOVE = 0.2;
 // Hızlı ölçüm: kayıt sırasında yalnızca kırpıntı toplanır (model çalışmaz, yavaş telefonda kare düşmez); kayıt
 // bitince bütün klip örtüşen pencerelerle bir kez modelden geçer, nabız kayan 10 s pencerelerdeki takibin medyanı.
-// Veri kaydı: hızlı ölçümün 60 s'lik hâli; kırpıntılar (modelin gördüğü 72x72 girdi), kutular ve zaman damgaları
-// oksimetre değeriyle birlikte indirilir (scripts/import_own.py eğitim verisine çevirir).
+// Araştırma kaydı: hızlı ölçümün 60 s'lik hâli; açık onayla kırpıntılar, kutular ve zamanlar bellekte tutulur.
+// Kullanıcı indirirse dosya dışa çıkar; elle girilen seyrek BPM'ler dalga biçimi eğitim etiketi değildir.
 const QUICK_SEC = 20, REC_SEC = 60, QUICK_KEEP_SEC = 75, QUICK_MIN_LUMA = 45, QUICK_MAX_LUMA = 235, QUICK_MIN_SNR = -1;
-const quick = { on: false, phase: "", queue: [], t0: null, total: 0, sec: QUICK_SEC, record: false, t0Epoch: 0 };
+const quick = { on: false, phase: "", queue: [], t0: null, total: 0, sec: QUICK_SEC, record: false, t0Epoch: 0, refSamples: [] };
 window.__rppgQuick = quick; // tarayıcı testleri için
 const dl = { model: selectedModel.key, worker: null, ready: false, failed: "", busy: false, gen: 0, frames: [], t0: null, nextK: null,
   acc: new Map(), ms: 0, canvas: null, box: null, boxT: 0, boxUpdates: 0 };
@@ -652,11 +652,24 @@ function dlSeries(winSec) {                    // son winSec saniyenin birleşik
 // ------------------------------------------------------------------ hızlı ölçüm
 function quickStart(record = false) {
   if (state.running || state.mode !== "face") return;
+  if (record && !params.has("autotest") && !window.confirm(
+    "Araştırma kaydı 60 saniye boyunca tam video yerine 72×72 yüz kırpıntılarını geçici olarak bellekte tutar. " +
+    "İndirdiğiniz dosya kırpıntıların yanında zamanları, yüz kutularını, BPM sonuçlarını ve temel kamera/tarayıcı bilgilerini içerir. " +
+    "Dosya yalnızca siz indirirseniz oluşturulur ve hassas yüz verisi sayılır. " +
+    "Kayıt sırasında oksimetrede gördüğünüz BPM değerlerini zaman damgasıyla ekleyebilirsiniz. " +
+    "Bu işlem veriyi yüklemez ve tek başına eğitim etiketi üretmez. Yalnız kendinizin veya açıkça izin veren kişinin kaydını alın. Devam edilsin mi?"
+  )) return;
   quick.on = true;
   quick.phase = "kayit";
   quick.t0 = null;
   quick.record = record;
   quick.sec = record ? REC_SEC : QUICK_SEC;
+  quick.refSamples = [];
+  if (record) {
+    els.refBox.hidden = false;
+    els.refIn.value = "";
+    els.refStats.textContent = "Kayıt başladıktan sonra oksimetrede görünen BPM değerlerini birkaç kez ekleyebilirsiniz; her örnek zaman damgasıyla saklanır.";
+  }
   els.quick.disabled = els.rec.disabled = true;
   start();
 }
@@ -747,7 +760,7 @@ function quickFinish() {
   addHistory({ hr, kind: quick.record ? "kayıt" : "hızlı", cam: entry.cam, reliable });
   if (quick.record) {                           // kırpıntılar indirilene kadar bellekte (yeni ölçüm silmez)
     state.rec = { frames: dl.frames.slice(), t0: quick.t0, t0Epoch: quick.t0Epoch, entry, cam: entry.cam, lock: entry.lock,
-      video: [els.video.videoWidth, els.video.videoHeight], at: entry.at };
+      video: [els.video.videoWidth, els.video.videoHeight], at: entry.at, refSamples: quick.refSamples.slice() };
     els.recDl.disabled = false;
   }
   showRef();
@@ -771,6 +784,10 @@ function quickEnd() {
   quick.phase = "";
   quick.queue = [];
   quick.record = false;
+  quick.refSamples = [];
+  dl.frames = [];
+  dl.acc.clear();
+  dl.t0 = null;
   els.quick.disabled = els.rec.disabled = state.mode !== "face";
 }
 
@@ -1014,7 +1031,7 @@ function renderHistory(h = loadHistory()) {
   if (!h.length) els.histList.innerHTML = "<li><span>Henüz ölçüm yok</span></li>";
 }
 
-// Veri kaydı dosyası (.rppgrec): "RPPGREC1" + başlık uzunluğu (uint32, little-endian) + JSON başlık + kırpıntılar
+// Araştırma kaydı (.rppgrec): "RPPGREC1" + başlık uzunluğu (uint32, little-endian) + JSON başlık + kırpıntılar
 // (n x 72 x 72 x 3 uint8, RGB). Okuyucu: scripts/import_own.py.
 function downloadRec() {
   const r = state.rec;
@@ -1022,11 +1039,15 @@ function downloadRec() {
   const F = r.frames, head = { model: selectedModel.key, format: "rppg-rec-1", version: VERSION, at: r.at, t0_epoch_ms: r.t0Epoch, ua: navigator.userAgent,
     cam: r.cam, lock: r.lock, video: r.video, size: DL_SIZE, box_coef: DL_BOX, detector: state.detector, ep: dl.ep, n: F.length,
     t: F.map((f) => +(f.t - r.t0).toFixed(4)), box: F.map((f) => f.b),
-    result: { hr: r.entry.hr, snr: r.entry.snr, reliable: r.entry.reliable }, ref_bpm: r.entry.ref ?? null };
+    result: { hr: r.entry.hr, snr: r.entry.snr, reliable: r.entry.reliable }, ref_bpm: r.entry.ref ?? null,
+    ref_samples: r.refSamples || [] };
   const hb = new TextEncoder().encode(JSON.stringify(head)), pre = new Uint8Array(12);
   pre.set(new TextEncoder().encode("RPPGREC1"));
   new DataView(pre.buffer).setUint32(8, hb.length, true);
   saveFile(`rppg_kayit_${stamp()}.rppgrec`, [pre, hb, ...F.map((f) => f.px)], "application/octet-stream");
+  state.rec = null;
+  els.recDl.disabled = true;
+  els.refStats.textContent = "İndirme başlatıldı; geçici yüz kırpıntıları uygulama belleğinden silindi.";
 }
 
 // ------------------------------------------------------------------ referans cihazla karşılaştırma (oksimetre / saat)
@@ -1039,7 +1060,24 @@ function showRef() {
 
 function saveRef() {
   const v = Number(els.refIn.value);
-  if (!(v >= 30 && v <= 220) || !state.log.length) return;
+  if (!(v >= 30 && v <= 220)) return;
+  if (quick.on && quick.record && quick.phase === "kayit") {
+    if (quick.t0Epoch <= 0 || quick.t0 === null) {
+      els.refStats.textContent = "Önce yüz bulunup 60 saniyelik kayıt başlamalı; sonra BPM örneği ekleyin.";
+      return;
+    }
+    const tSec = (Date.now() - quick.t0Epoch) / 1000;
+    if (tSec < 0 || tSec > quick.sec) {
+      els.refStats.textContent = "Bu BPM örneği 60 saniyelik kayıt aralığının dışında.";
+      return;
+    }
+    quick.refSamples.push({ t_sec: Number(tSec.toFixed(3)), at: new Date().toISOString(), bpm: v });
+    els.refIn.value = "";
+    els.refIn.blur();
+    els.refStats.textContent = `${quick.refSamples.length} zaman damgalı BPM örneği eklendi. Her girişte oksimetrede o anda görünen değeri kullanın.`;
+    return;
+  }
+  if (!state.log.length) return;
   const last = state.log[state.log.length - 1];
   if (last.reliable === false) { setStatus("Son ölçüm güvenilir değil; cihazla karşılaştırmaya eklenmedi", "bad"); return; }
   const isQuick = last.method === "model (hızlı)" || last.method === "model (kayıt)";
@@ -1057,11 +1095,18 @@ function saveRef() {
 
 function refStats() {
   const R = state.refs;
-  if (!R.length) { els.refStats.textContent = "Ölçüm bitince cihazdaki değeri yazıp Kaydet'e basın."; return; }
+  const samples = state.rec?.refSamples || [];
+  if (!R.length) {
+    els.refStats.textContent = samples.length
+      ? `${samples.length} zaman damgalı BPM örneği kayıt dosyasına eklendi. Bunlar PPG dalgası/eğitim etiketi değildir.`
+      : "Ölçüm bitince cihazdaki değeri yazıp Kaydet'e basın.";
+    return;
+  }
   const e = R.map((r) => Math.abs(r.app - r.ref)), last = R[R.length - 1];
   const mae = e.reduce((a, b) => a + b, 0) / e.length, p5 = (100 * e.filter((x) => x <= 5).length) / e.length;
   els.refStats.textContent = `Son: uygulama ${last.app.toFixed(0)} / cihaz ${last.ref} (fark ${(last.app - last.ref).toFixed(1)}) · ` +
-    `${R.length} ölçüm, ortalama fark ${mae.toFixed(1)} BPM, %${p5.toFixed(0)}'i ±5 içinde`;
+    `${R.length} ölçüm, ortalama fark ${mae.toFixed(1)} BPM, %${p5.toFixed(0)}'i ±5 içinde` +
+    (samples.length ? ` · ayrıca ${samples.length} zaman damgalı kayıt örneği` : "");
 }
 
 function resetMeasurement() {
@@ -1182,7 +1227,14 @@ els.csv.addEventListener("click", downloadCsv);
 els.raw.addEventListener("click", downloadRaw);
 els.reset.addEventListener("click", () => {
   state.log = [];
+  state.refs = [];
+  state.rec = null;
+  dl.frames = [];
+  dl.acc.clear();
   resetMeasurement();
+  els.recDl.disabled = true;
+  els.refBox.hidden = true;
+  els.refIn.value = "";
   [els.plotBvp, els.plotSpec, els.plotHist].forEach((c) => fitCanvas(c));
   state.raw = [];
   els.csv.disabled = els.raw.disabled = els.reset.disabled = true;
