@@ -98,7 +98,7 @@ anlamlılık testleri için: [`docs/07_arastirma_gunlugu.md`](docs/07_arastirma_
 
 ## Nasıl çalışıyor
 
-1. **Yüz:** Haar kaskadı ile tespit, takip, 72×72 kırpıntı (telefonda pico, bulamazsa YuNet).
+1. **Yüz:** Tarayıcı uygulamasında pico tespiti ve kaçırılan karelerde YuNet yedeği, kutu takibi ve 72×72 kırpıntı. Klasik Python değerlendirme hattı Haar kaskadı kullanır.
 2. **Nabız dalgası:** iki yol var.
    - **Klasik:** cilt bölgelerinden RGB izleri → POS / CHROM / ICA / LGI → detrend + Butterworth.
    - **Derin öğrenme:** 160 karelik pencereden doğrudan dalga tahmini. Modeller: FactorizePhys (NeurIPS 2024),
@@ -262,7 +262,7 @@ tests/         pytest testleri (mobil node testleri: mobile/test/)
 | Sorun | Çözüm |
 |---|---|
 | "Kamera açılamadı" | Kamerayı kullanan başka uygulamayı (Teams, Zoom) kapatın ya da `--camera 1` deneyin. |
-| "YÜZ BULUNAMADI" | Yüz önden ve iyi aydınlatılmış olmalı; Haar kaskadı profil yüz bulmaz. |
+| "YÜZ BULUNAMADI" | Tarayıcı uygulamasında pico önden yüzlerde çalışır, kaçırılan karelerde YuNet devreye girer; yüzü kadraja alın ve ışığı artırın. Haar kaskadı yalnız klasik Python hattındadır. |
 | Nabız saçma değerlerde | 10 s ısınmayı bekleyin, hareketsiz durun, arkadan gelen ışıktan kaçının. |
 | `cv2 ... CascadeClassifier` hatası | OpenCV 5 kurulmuş: `pip install "opencv-python>=4.8,<5"`. |
 | `pip install` hatası | Python 3.11 ya da 3.12 önerilir. |
