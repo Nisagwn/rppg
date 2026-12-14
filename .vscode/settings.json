@@ -1,0 +1,7 @@
+﻿{
+  // Büyük veri klasörleri (data/ ~16 GB, sonuçlardaki ağırlıklar) aramada ve dosya izlemede taranmasın:
+  // arama işlemleri (rg) bu klasörleri tararken işlemciyi dakikalarca dolduruyordu.
+  "search.exclude": { "data/**": true, "external/**": true, "**/*.y4m": true, "**/*.npy": true, "**/*.pth": true },
+  "files.watcherExclude": { "data/**": true, "external/**": true, "results/**/*.pth": true },
+  "search.followSymlinks": false
+}
