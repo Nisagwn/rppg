@@ -4,7 +4,7 @@ Bu belge, proje bittikten sonra yazılacak makalenin ham malzemesidir. Hangi den
 hangi kararın alındığı ve neyin başarısız olduğu kronolojik olarak burada toplanır. Ayrıntılı tablolar ilgili
 klasörlerdeki `SONUCLAR.md` dosyalarındadır; burada yalnızca özet ve kaynak gösterilir.
 
-Son güncelleme 2 Aralık 2026.
+Son güncelleme 14 Aralık 2026.
 
 ---
 
@@ -384,3 +384,8 @@ verisinde (3.19).
 | Kaggle defterleri | `kaggle/rppg_hazirla.ipynb` (veri), `kaggle/rppg_egitim_7.ipynb` (eğitim) |
 | İş planı | `docs/04_is_plani.md` |
 | Kronoloji (ayrıntı) | `git log` (her commit mesajı sonuçları içeriyor) |
+
+### 3.20 Kaggle 5. tur A koşusunun yeniden başlatılması (14 Aralık 2026)
+
+Kaggle `notebook2f710fe8cc` defterinde kuyrukta kalan Version #3 iptal edildi ve GPU T4 x2 seçili Version #4, `Save & Run All` ile yeniden gönderildi. Arayüz önce `Fetching worker time` gösterdi; kullanıcı daha sonra eğitimin başladığını bildirdi. Bu aşamada epoch çıktısı veya yeni sonuç arşivi henüz incelenmedi; dolayısıyla sonuç/başarı metriği kaydedilmedi. Deney ayarları, takip bağlantısı ve sonuçları doğrulama adımları [`docs/11_kaggle_tur5_a_kosusu.md`](11_kaggle_tur5_a_kosusu.md) dosyasında tutuluyor.
+
