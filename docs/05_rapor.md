@@ -542,8 +542,8 @@ Gerçek veride klasik hattın telefon ve yan kamerada yetersiz kalması üzerine
 20. X. Niu, H. Han, S. Shan, X. Chen, "VIPL-HR: A multi-modal database for pulse estimation from less-constrained face video," *ACCV*, 2018.
 21. G. Heusch, A. Anjos, S. Marcel, "A reproducible study on remote heart rate measurement," arXiv:1709.00962, 2017. (COHFACE)
 22. J. Tang, K. Chen, Y. Wang, Y. Shi, S. Patel, D. McDuff, X. Liu, "MMPD: Multi-domain mobile video physiology dataset," *IEEE EMBC*, 2023.
-23. MCD-rPPG veri seti, https://huggingface.co/datasets/kyegorov/mcd_rppg (CC BY 4.0). *[Yazarlar ve yayın künyesi tamamlanacak.]*
-24. DLCN: rPPG veri seti, gece ve değişen ışık koşulları, arXiv:2507.04306, 2025; https://github.com/dalaoplan/DLCN (CC BY-NC-SA 4.0). *[Yazarlar tamamlanacak.]*
+23. K. Egorov, S. Botman, P. Blinov, G. Zubkova, A. Ivaschenko, A. Kolsanov, A. Savchenko, “Gaze into the Heart: A Multi-View Video Dataset for rPPG and Health Biomarkers Estimation,” arXiv:2508.17924, 2025. [Makale](https://arxiv.org/abs/2508.17924). Veri kartı lisansı: [CC BY 4.0](https://huggingface.co/datasets/kyegorov/mcd_rppg).
+24. Z. Li, K. Wang, H. Xiao, X. Liu, F. Zhou, J. Jiang, T. Liu, “Exploring Remote Physiological Signal Measurement under Dynamic Lighting Conditions at Night: Dataset, Experiment, and Analysis,” arXiv:2507.04306, 2025. [Makale](https://arxiv.org/abs/2507.04306); [resmî veri deposu ve lisans koşulları](https://github.com/dalaoplan/DLCN).
 25. F. Wilcoxon, "Individual comparisons by ranking methods," *Biometrics Bulletin*, 1(6), 80–83, 1945.
 26. W. Wu, H. Peng, S. Yu, "YuNet: A Tiny Millisecond-level Face Detector," *Machine Intelligence Research*, 20(5), 656–665, 2023.
 

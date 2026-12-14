@@ -246,8 +246,9 @@ tests/         pytest testleri (mobil node testleri: mobile/test/)
   **yalnızca araştırma amaçlı RAIL lisansı**). Mimariler bu çalışmalardan. Uygulamadaki tur5, hazır PURE
   ağırlıklarından ince ayarlandı; PURE S1 adayı sıfırdan eğitildi. Hazır iBVP ağırlıkları ayrıca karşılaştırıldı,
   uygulamaya alınmadı; kaynakları ve kullanım koşulları ilgili deney raporlarında belirtilir.
-- **Veri setleri:** UBFC-rPPG, PURE, MCD-rPPG, VIPL-HR, MMPD, COHFACE, DLCN (CC BY-NC-SA 4.0), UBFC-Phys. Her biri
-  kendi lisansı ve kullanım koşuluyla; çoğu yalnızca ticari olmayan araştırmaya izin verir. Veri setleri depoda yok.
+- **Veri setleri:** UBFC-rPPG, PURE, MCD-rPPG, VIPL-HR, MMPD, COHFACE, DLCN ve UBFC-Phys. Her biri kendi
+  kullanım koşuluna tabidir; DLCN'in resmî deposu özel lisans sözleşmesiyle yalnızca ticari olmayan akademik
+  kullanıma izin verir ve yeniden dağıtımı yasaklar. Veri setleri depoda yok.
 - **Temel yöntemler:** Verkruysse vd. 2008; Poh vd. 2010; de Haan ve Jeanne 2013 (CHROM); Wang vd. 2017 (POS);
   Pilz vd. 2018 (LGI); Wu vd. 2012 (EVM). Tam kaynakça: [`docs/05_rapor.md`](docs/05_rapor.md).
 
