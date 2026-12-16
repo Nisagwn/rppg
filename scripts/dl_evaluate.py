@@ -32,6 +32,8 @@ def group_of(meta):
         return "UBFC"
     if src == "pure":
         return "PURE"
+    if src == "physdrive":
+        return "PhysDrive " + str(meta["step"])
     if src == "mmpd":
         return "MMPD (telefon)"
     if src == "vipl":
