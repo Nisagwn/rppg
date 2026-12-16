@@ -233,8 +233,8 @@ def process(key, session, split, out, max_frames):
 
 def copy_previous(previous, cache):
     """Önceki Notebook Output'tan devam: önce veri dosyaları, en son oturum JSON'ları (tamamlandı işareti)."""
-    if previous.name != CACHE or not previous.is_dir():
-        raise ValueError(f"Önceki çıktıda {CACHE} klasörü bulunamadı: {previous}")
+    if previous.name != cache.name or not previous.is_dir():
+        raise ValueError(f"Önceki çıktıda {cache.name} klasörü bulunamadı: {previous}")
     for src in sorted((p for p in previous.rglob("*") if p.is_file()), key=lambda p: p.parent.name == "oturumlar"):
         if src.name.endswith(".part") or ".part." in src.name or src.name in ("ready.json",):
             continue

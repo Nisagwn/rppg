@@ -1,0 +1,339 @@
+283 oturum, 0 tamamlanmış, 283 kaldı; 3 işçi
+[1/283] AFH1/BT train: hizalı korelasyon 0.15 < 0.4 | işaret ters, kayma -29, r 0.15, HR.mat uyumu %88
+[2/283] AFH1/BS train: hizalı korelasyon 0.13 < 0.4 | işaret doğru, kayma +22, r 0.13, HR.mat uyumu %84
+[3/283] AFH1/AT train: hizalı korelasyon 0.14 < 0.4 | işaret ters, kayma -27, r 0.14, HR.mat uyumu %75
+[4/283] AFH1/CS train: hizalı korelasyon 0.13 < 0.4 | işaret ters, kayma +39, r 0.13, HR.mat uyumu %22
+[5/283] AFH2/AS train: hizalı korelasyon 0.18 < 0.4 | işaret doğru, kayma +36, r 0.18, HR.mat uyumu %100
+[6/283] AFH1/CT train: hizalı korelasyon 0.23 < 0.4 | işaret doğru, kayma +1, r 0.23, HR.mat uyumu %71
+[7/283] AFH2/BT train: eğitime alındı | işaret doğru, kayma +33, r 0.63, HR.mat uyumu %78
+[8/283] AFH2/AT train: hizalı korelasyon 0.16 < 0.4 | işaret doğru, kayma -33, r 0.16, HR.mat uyumu %78
+[9/283] AFH2/BS train: hizalı korelasyon 0.22 < 0.4 | işaret doğru, kayma +10, r 0.22, HR.mat uyumu %55
+[10/283] AFW1/AS train: yüz tespit oranı 0.483 < 0.50
+[11/283] AFW1/AT train: yüz tespit oranı 0.433 < 0.50
+[12/283] AFH2/CT train: hizalı korelasyon 0.34 < 0.4 | işaret doğru, kayma +35, r 0.34, HR.mat uyumu %71
+[13/283] AFH2/CS train: hizalı korelasyon 0.38 < 0.4 | işaret doğru, kayma +38, r 0.38, HR.mat uyumu %73
+[14/283] AFW1/BS train: yüz tespit oranı 0.167 < 0.50
+[15/283] AFW1/BT train: yüz tespit oranı 0.150 < 0.50
+[16/283] AFW1/CS train: yüz tespit oranı 0.267 < 0.50
+[17/283] AFW1/CT train: yüz tespit oranı 0.100 < 0.50
+[18/283] AFW2/AS val: yüz tespit oranı 0.167 < 0.50
+[19/283] AFW2/AT val: yüz tespit oranı 0.100 < 0.50
+[20/283] AFW2/BS val: yüz tespit oranı 0.217 < 0.50
+[21/283] AFW2/BT val: BVP sonlu değil ya da düz
+[22/283] AFW2/CS val: yüz tespit oranı 0.200 < 0.50
+[23/283] AFW2/CT val: yüz tespit oranı 0.117 < 0.50
+[24/283] AFY1/AS val: hizalı korelasyon 0.15 < 0.4 | işaret ters, kayma -29, r 0.15, HR.mat uyumu %33
+[25/283] AFY1/AT val: hizalı korelasyon 0.12 < 0.4 | işaret doğru, kayma +34, r 0.12, HR.mat uyumu %25
+[26/283] AFY1/BS val: hizalı korelasyon 0.26 < 0.4 | işaret ters, kayma +33, r 0.26, HR.mat uyumu %41
+[27/283] AFY1/CT val: yüz tespit oranı 0.400 < 0.50
+[28/283] AFY1/BT val: hizalı korelasyon 0.09 < 0.4 | işaret doğru, kayma +27, r 0.09, HR.mat uyumu %10
+[29/283] AFY1/CS val: hizalı korelasyon 0.15 < 0.4 | işaret ters, kayma +43, r 0.15, HR.mat uyumu %0
+[30/283] AFY2/AS train: BVP sonlu değil ya da düz
+[31/283] AFY2/AT train: BVP sonlu değil ya da düz
+[32/283] AFY2/BS train: BVP sonlu değil ya da düz
+[33/283] AFY2/BT train: BVP sonlu değil ya da düz
+[34/283] AFY2/CS train: BVP sonlu değil ya da düz
+[35/283] AFY2/CT train: BVP sonlu değil ya da düz
+[36/283] AFZ2/AS train: hizalı korelasyon 0.21 < 0.4 | işaret ters, kayma -41, r 0.21, HR.mat uyumu %100
+[37/283] AFZ2/AT train: hizalı korelasyon 0.24 < 0.4 | işaret doğru, kayma +45, r 0.24, HR.mat uyumu %86
+[38/283] AFZ2/BS train: eğitime alındı | işaret doğru, kayma +21, r 0.57, HR.mat uyumu %90
+[39/283] AFZ2/BT train: eğitime alındı | işaret doğru, kayma +28, r 0.53, HR.mat uyumu %84
+[40/283] AFZ2/CS train: hizalı korelasyon 0.17 < 0.4 | işaret ters, kayma +43, r 0.17, HR.mat uyumu %73
+[41/283] AFZ2/CT train: eğitime alındı | işaret doğru, kayma -37, r 0.41, HR.mat uyumu %86
+[42/283] AFZ3/AS train: hizalı korelasyon 0.32 < 0.4 | işaret doğru, kayma -17, r 0.32, HR.mat uyumu %94
+[43/283] AFZ3/AT train: hizalı korelasyon 0.14 < 0.4 | işaret ters, kayma +42, r 0.14, HR.mat uyumu %100
+[44/283] AFZ3/BS train: hizalı korelasyon 0.29 < 0.4 | işaret ters, kayma +25, r 0.29, HR.mat uyumu %98
+[45/283] AFZ3/BT train: hizalı korelasyon 0.37 < 0.4 | işaret doğru, kayma -5, r 0.37, HR.mat uyumu %100
+[46/283] AFZ3/CS train: hizalı korelasyon 0.21 < 0.4 | işaret doğru, kayma +19, r 0.21, HR.mat uyumu %92
+[47/283] AFZ3/CT train: hizalı korelasyon 0.38 < 0.4 | işaret doğru, kayma +45, r 0.38, HR.mat uyumu %88
+[48/283] AMH1/AS train: hizalı korelasyon 0.15 < 0.4 | işaret doğru, kayma -18, r 0.15, HR.mat uyumu %53
+[49/283] AMH1/AT train: hizalı korelasyon 0.09 < 0.4 | işaret doğru, kayma -23, r 0.09, HR.mat uyumu %22
+[50/283] AMH1/BS train: BVP ile HR.mat uyumu %41 < %50 | işaret doğru, kayma +40, r 0.46, HR.mat uyumu %41
+[51/283] AMH1/BT train: hizalı korelasyon 0.31 < 0.4 | işaret doğru, kayma +40, r 0.31, HR.mat uyumu %33
+[52/283] AMH1/CS train: hizalı korelasyon 0.20 < 0.4 | işaret doğru, kayma +39, r 0.20, HR.mat uyumu %43
+[53/283] AMH1/CT train: hizalı korelasyon 0.40 < 0.4 | işaret doğru, kayma +17, r 0.40, HR.mat uyumu %57
+[54/283] AMH2/BS test: yüz tespit oranı 0.450 < 0.50
+[55/283] AMH2/CT test: yüz tespit oranı 0.433 < 0.50
+[56/283] AMW3/AS test: yüz tespit oranı 0.333 < 0.50
+[57/283] AMH2/BT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +39, r 0.26, HR.mat uyumu %6
+[58/283] AMW3/BS test: yüz tespit oranı 0.233 < 0.50
+[59/283] AMW3/AT test: yüz tespit oranı 0.417 < 0.50
+[60/283] AMW3/CS test: yüz tespit oranı 0.267 < 0.50
+[61/283] AMW3/CT test: yüz tespit oranı 0.100 < 0.50
+[62/283] AMW3/BT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma -15, r 0.17, HR.mat uyumu %65
+[63/283] AMW4/AS val: yüz tespit oranı 0.333 < 0.50
+[64/283] AMW4/BS val: yüz tespit oranı 0.300 < 0.50
+[65/283] AMW4/AT val: yüz tespit oranı 0.017 < 0.50
+[66/283] AMW4/BT val: yüz tespit oranı 0.000 < 0.50
+[67/283] AMW4/CT val: yüz tespit oranı 0.000 < 0.50
+[68/283] AMW4/CS val: yüz tespit oranı 0.100 < 0.50
+[69/283] AMY1/AS val: yüz tespit oranı 0.433 < 0.50
+[70/283] AMY1/AT val: hizalı korelasyon 0.16 < 0.4 | işaret doğru, kayma +9, r 0.16, HR.mat uyumu %57
+[71/283] AMY1/BS val: hizalı korelasyon 0.12 < 0.4 | işaret doğru, kayma +44, r 0.12, HR.mat uyumu %59
+[72/283] AMY1/BT val: hizalı korelasyon 0.15 < 0.4 | işaret doğru, kayma +32, r 0.15, HR.mat uyumu %76
+[73/283] AMY1/CS val: yüz tespit oranı 0.233 < 0.50
+[74/283] AMY1/CT val: hizalı korelasyon 0.13 < 0.4 | işaret ters, kayma +32, r 0.13, HR.mat uyumu %57
+[75/283] AMY3/AS train: hizalı korelasyon 0.20 < 0.4 | işaret ters, kayma +36, r 0.20, HR.mat uyumu %94
+[76/283] AMY3/AT train: hizalı korelasyon 0.21 < 0.4 | işaret ters, kayma -5, r 0.21, HR.mat uyumu %88
+[77/283] AMY3/BS train: hizalı korelasyon 0.30 < 0.4 | işaret doğru, kayma +19, r 0.30, HR.mat uyumu %61
+[78/283] AMY3/BT train: hizalı korelasyon 0.24 < 0.4 | işaret doğru, kayma +26, r 0.24, HR.mat uyumu %80
+[79/283] AMY3/CS train: hizalı korelasyon 0.26 < 0.4 | işaret doğru, kayma +43, r 0.26, HR.mat uyumu %22
+[80/283] AMY3/CT train: eğitime alındı | işaret doğru, kayma +28, r 0.53, HR.mat uyumu %76
+[81/283] AMZ3/AS train: hizalı korelasyon 0.20 < 0.4 | işaret doğru, kayma +37, r 0.20, HR.mat uyumu %43
+[82/283] AMZ3/AT train: hizalı korelasyon 0.30 < 0.4 | işaret ters, kayma +43, r 0.30, HR.mat uyumu %86
+[83/283] AMZ3/BS train: eğitime alındı | işaret doğru, kayma +2, r 0.58, HR.mat uyumu %100
+[84/283] AMZ3/BT train: eğitime alındı | işaret doğru, kayma +28, r 0.60, HR.mat uyumu %94
+[85/283] AMZ3/CS train: BVP ile HR.mat uyumu %35 < %50 | işaret doğru, kayma +12, r 0.52, HR.mat uyumu %35
+[86/283] AMZ4/AS train: yüz tespit oranı 0.400 < 0.50
+[87/283] AMZ4/AT train: yüz tespit oranı 0.400 < 0.50
+[88/283] AMZ3/CT train: BVP ile HR.mat uyumu %49 < %50 | işaret doğru, kayma +0, r 0.44, HR.mat uyumu %49
+[89/283] AMZ4/BS train: hizalı korelasyon 0.17 < 0.4 | işaret ters, kayma +21, r 0.17, HR.mat uyumu %29
+[90/283] AMZ4/BT train: hizalı korelasyon 0.15 < 0.4 | işaret ters, kayma +45, r 0.15, HR.mat uyumu %51
+[91/283] AMZ4/CS train: hizalı korelasyon 0.21 < 0.4 | işaret ters, kayma +8, r 0.21, HR.mat uyumu %69
+[92/283] AMZ4/CT train: yüz tespit oranı 0.333 < 0.50
+[93/283] BFH1/BS train: yüz tespit oranı 0.467 < 0.50
+[94/283] BFH1/AS train: hizalı korelasyon 0.18 < 0.4 | işaret ters, kayma -37, r 0.18, HR.mat uyumu %100
+[95/283] BFH1/AT train: hizalı korelasyon 0.27 < 0.4 | işaret doğru, kayma +1, r 0.27, HR.mat uyumu %67
+[96/283] BFH1/BT train: hizalı korelasyon 0.31 < 0.4 | işaret doğru, kayma -2, r 0.31, HR.mat uyumu %100
+[97/283] BFH1/CS train: hizalı korelasyon 0.20 < 0.4 | işaret doğru, kayma +38, r 0.20, HR.mat uyumu %67
+[98/283] BFH1/CT train: hizalı korelasyon 0.10 < 0.4 | işaret ters, kayma -14, r 0.10, HR.mat uyumu %37
+[99/283] BFH2/AS train: hizalı korelasyon 0.15 < 0.4 | işaret ters, kayma -7, r 0.15, HR.mat uyumu %0
+[100/283] BFH2/AT train: hizalı korelasyon 0.19 < 0.4 | işaret doğru, kayma +28, r 0.19, HR.mat uyumu %100
+[101/283] BFH2/BS train: hizalı korelasyon 0.10 < 0.4 | işaret ters, kayma -45, r 0.10, HR.mat uyumu %65
+[102/283] BFH2/BT train: hizalı korelasyon 0.20 < 0.4 | işaret ters, kayma +28, r 0.20, HR.mat uyumu %63
+[103/283] BFH2/CS train: hizalı korelasyon 0.25 < 0.4 | işaret doğru, kayma +44, r 0.25, HR.mat uyumu %69
+[104/283] BFH2/CT train: hizalı korelasyon 0.17 < 0.4 | işaret ters, kayma +21, r 0.17, HR.mat uyumu %100
+[105/283] BFW1/AS train: hizalı korelasyon 0.20 < 0.4 | işaret ters, kayma -11, r 0.20, HR.mat uyumu %57
+[106/283] BFW1/AT train: hizalı korelasyon 0.14 < 0.4 | işaret ters, kayma -44, r 0.14, HR.mat uyumu %80
+[107/283] BFW1/BS train: hizalı korelasyon 0.14 < 0.4 | işaret doğru, kayma -45, r 0.14, HR.mat uyumu %100
+[108/283] BFW1/CS train: yüz tespit oranı 0.300 < 0.50
+[109/283] BFW1/BT train: hizalı korelasyon 0.11 < 0.4 | işaret doğru, kayma -9, r 0.11, HR.mat uyumu %35
+[110/283] BFW2/AS train: yüz tespit oranı 0.283 < 0.50
+[111/283] BFW2/AT train: yüz tespit oranı 0.267 < 0.50
+[112/283] BFW1/CT train: hizalı korelasyon 0.17 < 0.4 | işaret doğru, kayma -18, r 0.17, HR.mat uyumu %61
+[113/283] BFW2/BS train: yüz tespit oranı 0.233 < 0.50
+[114/283] BFW2/CS train: yüz tespit oranı 0.300 < 0.50
+[115/283] BFW2/BT train: yüz tespit oranı 0.217 < 0.50
+[116/283] BFW2/CT train: yüz tespit oranı 0.217 < 0.50
+[117/283] BFY1/AS train: hizalı korelasyon 0.14 < 0.4 | işaret ters, kayma -37, r 0.14, HR.mat uyumu %0
+[118/283] BFY1/AT train: hizalı korelasyon 0.15 < 0.4 | işaret doğru, kayma +8, r 0.15, HR.mat uyumu %39
+[119/283] BFY1/BS train: hizalı korelasyon 0.30 < 0.4 | işaret doğru, kayma +44, r 0.30, HR.mat uyumu %65
+[120/283] BFY1/BT train: hizalı korelasyon 0.14 < 0.4 | işaret doğru, kayma +33, r 0.14, HR.mat uyumu %41
+[121/283] BFY1/CT train: hizalı korelasyon 0.13 < 0.4 | işaret ters, kayma +38, r 0.13, HR.mat uyumu %25
+[122/283] BFY1/CS train: hizalı korelasyon 0.27 < 0.4 | işaret doğru, kayma -30, r 0.27, HR.mat uyumu %92
+[123/283] BFY2/AS test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma -27, r 0.14, HR.mat uyumu %67
+[124/283] BFY2/BS test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma -16, r 0.06, HR.mat uyumu %94
+[125/283] BFY2/AT test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma +2, r 0.14, HR.mat uyumu %18
+[126/283] BFY2/BT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma -20, r 0.10, HR.mat uyumu %100
+[127/283] BFY2/CT test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma +31, r 0.23, HR.mat uyumu %94
+[128/283] BFY2/CS test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +18, r 0.26, HR.mat uyumu %98
+[129/283] BFZ3/AS train: hizalı korelasyon 0.21 < 0.4 | işaret ters, kayma -38, r 0.21, HR.mat uyumu %41
+[130/283] BFZ3/AT train: hizalı korelasyon 0.29 < 0.4 | işaret doğru, kayma +30, r 0.29, HR.mat uyumu %51
+[131/283] BFZ3/BS train: BVP ile HR.mat uyumu %25 < %50 | işaret doğru, kayma +9, r 0.48, HR.mat uyumu %25
+[132/283] BFZ3/BT train: BVP ile HR.mat uyumu %35 < %50 | işaret doğru, kayma +31, r 0.51, HR.mat uyumu %35
+[133/283] BFZ3/CT train: hizalı korelasyon 0.25 < 0.4 | işaret ters, kayma +32, r 0.25, HR.mat uyumu %51
+[134/283] BFZ3/CS train: hizalı korelasyon 0.37 < 0.4 | işaret doğru, kayma +40, r 0.37, HR.mat uyumu %96
+[135/283] BFZ4/AS test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma +45, r 0.23, HR.mat uyumu %94
+[136/283] BFZ4/AT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +24, r 0.36, HR.mat uyumu %27
+[137/283] BFZ4/BS test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma -14, r 0.23, HR.mat uyumu %78
+[138/283] BFZ4/BT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +37, r 0.17, HR.mat uyumu %75
+[139/283] BFZ4/CT test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma +45, r 0.37, HR.mat uyumu %78
+[140/283] BFZ4/CS test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +39, r 0.11, HR.mat uyumu %20
+[141/283] BMH1/AS test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma -36, r 0.15, HR.mat uyumu %61
+[142/283] BMH1/AT test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma +9, r 0.18, HR.mat uyumu %0
+[143/283] BMH1/BS test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma +45, r 0.49, HR.mat uyumu %73
+[144/283] BMH1/BT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +42, r 0.23, HR.mat uyumu %55
+[145/283] BMH1/CS test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma +36, r 0.14, HR.mat uyumu %84
+[146/283] BMH1/CT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +32, r 0.23, HR.mat uyumu %80
+[147/283] BMH2/AS train: hizalı korelasyon 0.12 < 0.4 | işaret doğru, kayma +45, r 0.12, HR.mat uyumu %22
+[148/283] BMH2/BS train: hizalı korelasyon 0.25 < 0.4 | işaret doğru, kayma +22, r 0.25, HR.mat uyumu %47
+[149/283] BMH2/AT train: hizalı korelasyon 0.13 < 0.4 | işaret doğru, kayma +33, r 0.13, HR.mat uyumu %57
+[150/283] BMH2/BT train: hizalı korelasyon 0.34 < 0.4 | işaret ters, kayma +26, r 0.34, HR.mat uyumu %55
+[151/283] BMH2/CS train: hizalı korelasyon 0.25 < 0.4 | işaret doğru, kayma +28, r 0.25, HR.mat uyumu %73
+[152/283] BMH2/CT train: hizalı korelasyon 0.25 < 0.4 | işaret ters, kayma +10, r 0.25, HR.mat uyumu %67
+[153/283] BMW1/AS val: yüz tespit oranı 0.350 < 0.50
+[154/283] BMW1/BS val: yüz tespit oranı 0.083 < 0.50
+[155/283] BMW1/BT val: yüz tespit oranı 0.183 < 0.50
+[156/283] BMW1/AT val: hizalı korelasyon 0.17 < 0.4 | işaret ters, kayma +30, r 0.17, HR.mat uyumu %73
+[157/283] BMW1/CS val: hizalı korelasyon 0.23 < 0.4 | işaret doğru, kayma +43, r 0.23, HR.mat uyumu %98
+[158/283] BMW2/AS train: yüz tespit oranı 0.450 < 0.50
+[159/283] BMW1/CT val: hizalı korelasyon 0.16 < 0.4 | işaret doğru, kayma +36, r 0.16, HR.mat uyumu %100
+[160/283] BMW2/AT train: yüz tespit oranı 0.350 < 0.50
+[161/283] BMW2/BT train: yüz tespit oranı 0.317 < 0.50
+[162/283] BMW2/BS train: yüz tespit oranı 0.433 < 0.50
+[163/283] BMW2/CS train: yüz tespit oranı 0.367 < 0.50
+[164/283] BMW2/CT train: yüz tespit oranı 0.300 < 0.50
+[165/283] BMY1/AS train: yüz tespit oranı 0.317 < 0.50
+[166/283] BMY1/AT train: hizalı korelasyon 0.07 < 0.4 | işaret ters, kayma +4, r 0.07, HR.mat uyumu %57
+[167/283] BMY1/BS train: eğitime alındı | işaret doğru, kayma +36, r 0.48, HR.mat uyumu %75
+[168/283] BMY1/BT train: hizalı korelasyon 0.12 < 0.4 | işaret doğru, kayma +30, r 0.12, HR.mat uyumu %43
+[169/283] BMY2/AS test: yüz tespit oranı 0.483 < 0.50
+[170/283] BMY1/CS train: hizalı korelasyon 0.08 < 0.4 | işaret ters, kayma +18, r 0.08, HR.mat uyumu %90
+[171/283] BMY1/CT train: hizalı korelasyon 0.12 < 0.4 | işaret ters, kayma -40, r 0.12, HR.mat uyumu %65
+[172/283] BMY2/AT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma -32, r 0.15, HR.mat uyumu %25
+[173/283] BMY2/BS test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma +45, r 0.27, HR.mat uyumu %61
+[174/283] BMY2/BT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma -11, r 0.30, HR.mat uyumu %24
+[175/283] BMY2/CS test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma -42, r 0.28, HR.mat uyumu %59
+[176/283] BMY2/CT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +40, r 0.36, HR.mat uyumu %39
+[177/283] BMZ1/AS test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +41, r 0.18, HR.mat uyumu %57
+[178/283] BMZ1/AT test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma +37, r 0.11, HR.mat uyumu %57
+[179/283] BMZ1/BS test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +30, r 0.45, HR.mat uyumu %84
+[180/283] BMZ1/BT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +41, r 0.41, HR.mat uyumu %69
+[181/283] BMZ2/AS train: yüz tespit oranı 0.100 < 0.50
+[182/283] BMZ1/CT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma -1, r 0.58, HR.mat uyumu %65
+[183/283] BMZ1/CS test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +39, r 0.07, HR.mat uyumu %98
+[184/283] BMZ2/BT train: zamanlama: fps=30.000, RGB=9139, BVP=10641, HR=10641
+[185/283] BMZ2/AT train: yüz tespit oranı 0.200 < 0.50
+[186/283] BMZ2/CS train: yüz tespit oranı 0.217 < 0.50
+[187/283] BMZ2/BS train: hizalı korelasyon 0.14 < 0.4 | işaret ters, kayma -42, r 0.14, HR.mat uyumu %47
+[188/283] CFH1/AS train: hizalı korelasyon 0.14 < 0.4 | işaret ters, kayma +44, r 0.14, HR.mat uyumu %76
+[189/283] CFH1/AT train: hizalı korelasyon 0.17 < 0.4 | işaret doğru, kayma +28, r 0.17, HR.mat uyumu %76
+[190/283] CFH1/BS train: hizalı korelasyon 0.21 < 0.4 | işaret ters, kayma -43, r 0.21, HR.mat uyumu %63
+[191/283] CFH1/BT train: hizalı korelasyon 0.10 < 0.4 | işaret ters, kayma +27, r 0.10, HR.mat uyumu %80
+[192/283] CFH1/CS train: hizalı korelasyon 0.21 < 0.4 | işaret doğru, kayma -8, r 0.21, HR.mat uyumu %25
+[193/283] CFH1/CT train: hizalı korelasyon 0.30 < 0.4 | işaret doğru, kayma +25, r 0.30, HR.mat uyumu %88
+[194/283] CFH2/AS val: hizalı korelasyon 0.16 < 0.4 | işaret doğru, kayma -42, r 0.16, HR.mat uyumu %76
+[195/283] CFH2/AT val: hizalı korelasyon 0.14 < 0.4 | işaret doğru, kayma -24, r 0.14, HR.mat uyumu %75
+[196/283] CFH2/BS val: hizalı korelasyon 0.09 < 0.4 | işaret doğru, kayma -45, r 0.09, HR.mat uyumu %41
+[197/283] CFH2/BT val: hizalı korelasyon 0.22 < 0.4 | işaret doğru, kayma -42, r 0.22, HR.mat uyumu %41
+[198/283] CFH2/CS val: hizalı korelasyon 0.07 < 0.4 | işaret ters, kayma -22, r 0.07, HR.mat uyumu %20
+[199/283] CFH2/CT val: hizalı korelasyon 0.11 < 0.4 | işaret doğru, kayma -25, r 0.11, HR.mat uyumu %86
+[200/283] CFW1/AS train: hizalı korelasyon 0.16 < 0.4 | işaret ters, kayma +1, r 0.16, HR.mat uyumu %6
+[201/283] CFW1/AT train: hizalı korelasyon 0.23 < 0.4 | işaret doğru, kayma -25, r 0.23, HR.mat uyumu %61
+[202/283] CFW1/BS train: hizalı korelasyon 0.13 < 0.4 | işaret ters, kayma +13, r 0.13, HR.mat uyumu %51
+[203/283] CFW1/BT train: hizalı korelasyon 0.10 < 0.4 | işaret ters, kayma +14, r 0.10, HR.mat uyumu %67
+[204/283] CFW1/CS train: hizalı korelasyon 0.10 < 0.4 | işaret doğru, kayma +0, r 0.10, HR.mat uyumu %100
+[205/283] CFW1/CT train: hizalı korelasyon 0.10 < 0.4 | işaret ters, kayma +31, r 0.10, HR.mat uyumu %61
+[206/283] CFW2/BS val: yüz tespit oranı 0.283 < 0.50
+[207/283] CFW2/AS val: hizalı korelasyon 0.20 < 0.4 | işaret doğru, kayma -36, r 0.20, HR.mat uyumu %90
+[208/283] CFW2/AT val: hizalı korelasyon 0.15 < 0.4 | işaret doğru, kayma -45, r 0.15, HR.mat uyumu %90
+[209/283] CFW2/BT val: yüz tespit oranı 0.433 < 0.50
+[210/283] CFW2/CT val: yüz tespit oranı 0.267 < 0.50
+[211/283] CFW2/CS val: hizalı korelasyon 0.22 < 0.4 | işaret doğru, kayma +14, r 0.22, HR.mat uyumu %100
+[212/283] CFY1/AS train: hizalı korelasyon 0.16 < 0.4 | işaret ters, kayma +0, r 0.16, HR.mat uyumu %90
+[213/283] CFY1/AT train: hizalı korelasyon 0.12 < 0.4 | işaret doğru, kayma -36, r 0.12, HR.mat uyumu %90
+[214/283] CFY1/BS train: hizalı korelasyon 0.15 < 0.4 | işaret ters, kayma -20, r 0.15, HR.mat uyumu %75
+[215/283] CFY1/BT train: hizalı korelasyon 0.17 < 0.4 | işaret doğru, kayma -34, r 0.17, HR.mat uyumu %88
+[216/283] CFY1/CS train: hizalı korelasyon 0.28 < 0.4 | işaret ters, kayma -35, r 0.28, HR.mat uyumu %98
+[217/283] CFY1/CT train: hizalı korelasyon 0.35 < 0.4 | işaret doğru, kayma +14, r 0.35, HR.mat uyumu %43
+[218/283] CFY2/AS train: BVP sonlu değil ya da düz
+[219/283] CFY2/AT train: BVP sonlu değil ya da düz
+[220/283] CFY2/CS train: BVP sonlu değil ya da düz
+[221/283] CFY2/BT train: BVP sonlu değil ya da düz
+[222/283] CFY2/BS train: hizalı korelasyon 0.10 < 0.4 | işaret doğru, kayma +36, r 0.10, HR.mat uyumu %67
+[223/283] CFY2/CT train: hizalı korelasyon 0.19 < 0.4 | işaret ters, kayma -33, r 0.19, HR.mat uyumu %51
+[224/283] CFZ1/AS train: hizalı korelasyon 0.13 < 0.4 | işaret doğru, kayma +38, r 0.13, HR.mat uyumu %100
+[225/283] CFZ1/AT train: hizalı korelasyon 0.10 < 0.4 | işaret doğru, kayma -39, r 0.10, HR.mat uyumu %100
+[226/283] CFZ1/BS train: hizalı korelasyon 0.15 < 0.4 | işaret ters, kayma +45, r 0.15, HR.mat uyumu %100
+[227/283] CFZ1/BT train: hizalı korelasyon 0.27 < 0.4 | işaret doğru, kayma +40, r 0.27, HR.mat uyumu %100
+[228/283] CFZ1/CS train: eğitime alındı | işaret doğru, kayma +29, r 0.40, HR.mat uyumu %98
+[229/283] CFZ2/AS test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma -27, r 0.22, HR.mat uyumu %67
+[230/283] CFZ1/CT train: eğitime alındı | işaret doğru, kayma -10, r 0.52, HR.mat uyumu %92
+[231/283] CFZ2/AT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +40, r 0.24, HR.mat uyumu %65
+[232/283] CFZ2/BS test: test kümesi (etiket değiştirilmedi) | işaret ters, kayma +9, r 0.15, HR.mat uyumu %75
+[233/283] CFZ2/BT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma +41, r 0.15, HR.mat uyumu %80
+[234/283] CFZ2/CS test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma -40, r 0.13, HR.mat uyumu %76
+[235/283] CFZ2/CT test: test kümesi (etiket değiştirilmedi) | işaret doğru, kayma -6, r 0.37, HR.mat uyumu %80
+[236/283] CMH1/AS train: hizalı korelasyon 0.27 < 0.4 | işaret doğru, kayma +24, r 0.27, HR.mat uyumu %59
+[237/283] CMH1/AT train: hizalı korelasyon 0.13 < 0.4 | işaret doğru, kayma +12, r 0.13, HR.mat uyumu %88
+[238/283] CMH1/BS train: yüz tespit oranı 0.467 < 0.50
+[239/283] CMH1/BT train: hizalı korelasyon 0.18 < 0.4 | işaret doğru, kayma -28, r 0.18, HR.mat uyumu %61
+[240/283] CMH1/CS train: hizalı korelasyon 0.13 < 0.4 | işaret ters, kayma -26, r 0.13, HR.mat uyumu %84
+[241/283] CMH1/CT train: hizalı korelasyon 0.37 < 0.4 | işaret ters, kayma -10, r 0.37, HR.mat uyumu %75
+[242/283] CMH2/AS train: yüz tespit oranı 0.217 < 0.50
+[243/283] CMH2/AT train: yüz tespit oranı 0.133 < 0.50
+[244/283] CMH2/BT train: yüz tespit oranı 0.017 < 0.50
+[245/283] CMH2/CS train: yüz tespit oranı 0.433 < 0.50
+[246/283] CMH2/BS train: hizalı korelasyon 0.20 < 0.4 | işaret ters, kayma -26, r 0.20, HR.mat uyumu %100
+[247/283] CMH2/CT train: eğitime alındı | işaret doğru, kayma +39, r 0.41, HR.mat uyumu %88
+[248/283] CMW1/AS train: hizalı korelasyon 0.17 < 0.4 | işaret doğru, kayma -38, r 0.17, HR.mat uyumu %47
+[249/283] CMW1/AT train: hizalı korelasyon 0.13 < 0.4 | işaret doğru, kayma +27, r 0.13, HR.mat uyumu %96
+[250/283] CMW1/CS train: yüz tespit oranı 0.217 < 0.50
+[251/283] CMW1/BS train: hizalı korelasyon 0.16 < 0.4 | işaret ters, kayma +29, r 0.16, HR.mat uyumu %86
+[252/283] CMW1/BT train: hizalı korelasyon 0.19 < 0.4 | işaret ters, kayma +0, r 0.19, HR.mat uyumu %82
+[253/283] CMW1/CT train: hizalı korelasyon 0.13 < 0.4 | işaret doğru, kayma +33, r 0.13, HR.mat uyumu %94
+[254/283] CMW2/AS val: hizalı korelasyon 0.10 < 0.4 | işaret ters, kayma +11, r 0.10, HR.mat uyumu %100
+[255/283] CMW2/AT val: hizalı korelasyon 0.11 < 0.4 | işaret doğru, kayma -45, r 0.11, HR.mat uyumu %88
+[256/283] CMW2/BS val: yüz tespit oranı 0.300 < 0.50
+[257/283] CMW2/BT val: yüz tespit oranı 0.250 < 0.50
+[258/283] CMW2/CT val: yüz tespit oranı 0.167 < 0.50
+[259/283] CMW2/CS val: hizalı korelasyon 0.16 < 0.4 | işaret ters, kayma +25, r 0.16, HR.mat uyumu %98
+[260/283] CMY1/AS train: hizalı korelasyon 0.16 < 0.4 | işaret doğru, kayma -19, r 0.16, HR.mat uyumu %65
+[261/283] CMY1/AT train: hizalı korelasyon 0.12 < 0.4 | işaret doğru, kayma -39, r 0.12, HR.mat uyumu %14
+[262/283] CMY1/BS train: hizalı korelasyon 0.10 < 0.4 | işaret ters, kayma -45, r 0.10, HR.mat uyumu %57
+[263/283] CMY1/BT train: hizalı korelasyon 0.09 < 0.4 | işaret ters, kayma +10, r 0.09, HR.mat uyumu %51
+[264/283] CMY1/CS train: hizalı korelasyon 0.18 < 0.4 | işaret doğru, kayma +38, r 0.18, HR.mat uyumu %65
+[265/283] CMY1/CT train: hizalı korelasyon 0.20 < 0.4 | işaret ters, kayma +25, r 0.20, HR.mat uyumu %76
+[266/283] CMY2/AS train: hizalı korelasyon 0.13 < 0.4 | işaret ters, kayma +22, r 0.13, HR.mat uyumu %90
+[267/283] CMY2/AT train: hizalı korelasyon 0.13 < 0.4 | işaret doğru, kayma +38, r 0.13, HR.mat uyumu %61
+[268/283] CMY2/BS train: hizalı korelasyon 0.27 < 0.4 | işaret doğru, kayma +43, r 0.27, HR.mat uyumu %84
+[269/283] CMY2/BT train: hizalı korelasyon 0.13 < 0.4 | işaret ters, kayma +38, r 0.13, HR.mat uyumu %82
+[270/283] CMY2/CS train: hizalı korelasyon 0.12 < 0.4 | işaret doğru, kayma +17, r 0.12, HR.mat uyumu %84
+[271/283] CMY2/CT train: hizalı korelasyon 0.28 < 0.4 | işaret ters, kayma +27, r 0.28, HR.mat uyumu %49
+[272/283] CMZ1/AS train: hizalı korelasyon 0.24 < 0.4 | işaret doğru, kayma +23, r 0.24, HR.mat uyumu %71
+[273/283] CMZ1/AT train: hizalı korelasyon 0.12 < 0.4 | işaret ters, kayma -45, r 0.12, HR.mat uyumu %57
+[274/283] CMZ1/BS train: hizalı korelasyon 0.13 < 0.4 | işaret ters, kayma -31, r 0.13, HR.mat uyumu %59
+[275/283] CMZ1/BT train: hizalı korelasyon 0.15 < 0.4 | işaret ters, kayma -6, r 0.15, HR.mat uyumu %0
+[276/283] CMZ1/CS train: hizalı korelasyon 0.08 < 0.4 | işaret ters, kayma -3, r 0.08, HR.mat uyumu %73
+[277/283] CMZ1/CT train: hizalı korelasyon 0.19 < 0.4 | işaret doğru, kayma -32, r 0.19, HR.mat uyumu %24
+[278/283] CMZ2/BS train: yüz tespit oranı 0.367 < 0.50
+[279/283] CMZ2/AS train: hizalı korelasyon 0.25 < 0.4 | işaret ters, kayma -16, r 0.25, HR.mat uyumu %76
+[280/283] CMZ2/AT train: hizalı korelasyon 0.09 < 0.4 | işaret ters, kayma +29, r 0.09, HR.mat uyumu %100
+[281/283] CMZ2/BT train: hizalı korelasyon 0.11 < 0.4 | işaret ters, kayma -20, r 0.11, HR.mat uyumu %67
+[282/283] CMZ2/CS train: hizalı korelasyon 0.08 < 0.4 | işaret doğru, kayma +0, r 0.08, HR.mat uyumu %88
+[283/283] CMZ2/CT train: hizalı korelasyon 0.27 < 0.4 | işaret ters, kayma +38, r 0.27, HR.mat uyumu %71
+{
+  "oturum": {
+    "toplam": 283,
+    "islenen": 283,
+    "kume": {
+      "train": 190,
+      "val": 48,
+      "test": 45
+    },
+    "kullanilan": {
+      "train": 11,
+      "test": 37
+    }
+  },
+  "karar_kodlari": {
+    "test": {
+      "yuz_orani": 8,
+      "test": 37
+    },
+    "train": {
+      "korelasyon": 129,
+      "alindi": 11,
+      "yuz_orani": 34,
+      "bvp_bozuk": 10,
+      "bvp_hrmat": 5,
+      "zamanlama": 1
+    },
+    "val": {
+      "yuz_orani": 23,
+      "bvp_bozuk": 1,
+      "korelasyon": 24
+    }
+  },
+  "hata": 0,
+  "egitim_dogrulama_olcum": {
+    "olculen": 169,
+    "ters_isaret": 70,
+    "r_pos_medyan": 0.1729294499829961,
+    "hizali_r_esik_ustu": 16,
+    "kayma_10_50_90": [
+      -5.0,
+      28.0,
+      37.5
+    ],
+    "bvp_hrmat_uyum_medyan": 0.7058823529411765
+  },
+  "esikler": {
+    "SYNC_R_MIN": 0.4,
+    "MAX_LAG": 45,
+    "REF_AGREE_MIN": 0.5,
+    "LABEL_OK_MIN": 0.5,
+    "MIN_SYNC_FRAMES": 900
+  }
+}
+Tamamlandı.
