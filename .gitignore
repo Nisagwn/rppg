@@ -19,3 +19,6 @@ results/synthetic_quick/
 external/
 results/derin_ogrenme/egitim/last.pth
 results/**/kismi_sonuclar.csv
+
+# Claude Code yerel ayarları
+.claude/
