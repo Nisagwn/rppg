@@ -1,7 +1,8 @@
 # PhysDrive: hizalama, temizlik ve kontrollü ince ayar
 
 **Tarih:** 16 Aralık 2026  
-**Durum:** Kod ve Kaggle defterleri hazır; koşular henüz çalıştırılmadı.
+**Durum:** 1. adım tamamlandı (16 Aralık): eğitime yalnız 11/238 oturum kaldı, 2. adım kurala göre çalıştırılmadı
+([sonuç](../results/derin_ogrenme/physdrive_hizalama/SONUCLAR.md)). Sıradaki: ±5 s kayma taraması (1b adımı, aşağıda).
 
 ## Neden
 
@@ -47,6 +48,22 @@ etiketle yapılır. Çıktılar: `oturumlar.csv` (her oturumun ölçümleri ve k
 
 Bu adımın kendisi bir bulgu üretir: PhysDrive'da işaret, kayma ve referans tutarlılığı ilk kez oturum düzeyinde
 ölçülür. Eğitime alınan oturum sayısı çok düşük çıkarsa 2. adım çalıştırılmadan durulur.
+
+## 1b adımı — ±5 s kayma taraması (CPU, eğitim yok)
+
+Defter: [`kaggle/rppg_physdrive_kayma_tarama.ipynb`](../kaggle/rppg_physdrive_kayma_tarama.ipynb) ·
+Betik: [`scripts/physdrive_kayma_tarama.py`](../scripts/physdrive_kayma_tarama.py)
+
+1. adımda model–etiket korelasyonu medyanı 0,17 çıktı ve bulunan kaymalar +30..+45 kare sınırına yığıldı.
+Tarama her oturumda kayma eğrisini ±150 kare için hem tur5 dalgasıyla hem modelden bağımsız POS ile hesaplar ve
+eğitim+doğrulama oturumlarının ortalama eğrisini çıkarır. Okuma:
+
+- **İki referansta da aynı yerde belirgin bir ortak tepe** (ör. +2 s) → etiketler sabit bir süre kayık. Sabit
+  düzeltme (MCD yan kameralarındaki `CAMERA_SHIFT` gibi) ve ardından oturum başına ince hizalama denenir; eğitime
+  kalan oturum sayısı yeterliyse 2. adım çalıştırılır. Saklanan kırpıntılar yeniden kırpma gerektirmez.
+- **Ortak tepe yok, POS da düşük** → bu görüntülerde nabız sinyali zayıf ya da etiket görüntüyle ilişkisiz;
+  PhysDrive eğitimde kullanılmaz, yalnız zor koşul test kümesi olarak kalır.
+- **POS'ta tepe var, modelde yok** → model referans olamaz; POS tabanlı hizalama değerlendirilir.
 
 ## 2. adım — kontrollü ince ayar (GPU)
 

@@ -104,3 +104,13 @@ def test_analyze_session_with_real_model():
         assert key in info
     assert info["ref_agree"] > 0.9  # etiket ve HR.mat uyumlu; gürültü videosunda model korelasyonu düşük
     assert h.decide(info)[1] == "korelasyon"
+
+
+def test_wide_lag_scan_finds_shift_beyond_old_window():
+    import physdrive_kayma_tarama as k
+    pred, _ = pulse(1800, seed=5)
+    curve = k.lag_curve(pred, c.shift_label(pred, 70))  # eski ±45 aralığının dışında
+    assert k.peaks(curve)["lag_pos"] == 70 and curve.max() > 0.9
+    assert k.LAGS[0] == -150 and len(curve) == len(k.LAGS)
+    with pytest.raises(ValueError):
+        k.lag_curve(pred[:500], pred[:500])

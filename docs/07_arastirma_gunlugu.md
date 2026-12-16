@@ -415,3 +415,13 @@ bütün ölçütleri geçen eğitim oturumlarını yazar; test etiketleri deği�
 kurulumda (tur5 başlangıcı, aynı MCD verisi, 20×300 adım, seed 42, model seçimi yalnız MCD doğrulamasıyla) %15
 PhysDrive payıyla ince ayar yapılacak. `dl_train.py`'ye `--val-sources` eklendi. Karar kuralı koşudan önce
 [`14_physdrive_hizalama_egitim.md`](14_physdrive_hizalama_egitim.md) dosyasına yazıldı. Koşular henüz yapılmadı.
+
+### 3.23 PhysDrive hizalama sonucu: temiz veri çok az, 2. adım çalıştırılmadı (16 Aralık 2026)
+
+283 oturumun hepsi işlendi. Eğitim/doğrulama kişilerinin 238 oturumundan yalnız 11'i (7 kişi, ~11 dakika) bütün
+ölçütleri geçti; en büyük eleme nedeni model–etiket korelasyonunun düşüklüğü (153 oturum, medyan r 0,17; VIPL'de
+hizalama sonrası 0,65–0,96). BVP ile `HR.mat` çoğu oturumda tutarlı (129/169, medyan uyum %71); yüz oranı 57
+oturumu eledi. Kaymalar arama aralığının pozitif ucuna yığıldı (+30..+45 kare: 71/206 ölçüm). Önceden yazılan kurala
+göre GPU ince ayarı çalıştırılmadı. Modelin mi yetersiz olduğu yoksa kaymanın mı ±1,5 s'den büyük olduğu, tur5 ve
+POS ile ±5 s taramayla ayrılacak. [Sonuç](../results/derin_ogrenme/physdrive_hizalama/SONUCLAR.md) ·
+[plan](14_physdrive_hizalama_egitim.md)
