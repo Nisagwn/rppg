@@ -14,7 +14,13 @@ sinyal işlemeyle başlayıp derin öğrenmeye uzanıyor; sonunda telefonun tara
 
 ---
 
-## Güncel durum — 14 Aralık 2026
+## Güncel durum — 16 Aralık 2026
+
+**Sıradaki deney: temizlenmiş PhysDrive ile ince ayar.** Önceki PhysDrive denemeleri etiket hizası ölçülmeden
+yapılmıştı. Önce her oturumda tur5 modeliyle etiket işareti/kayması ölçülüp BVP ile `HR.mat` karşılaştırılacak
+(CPU, eğitim yok); yalnız temiz oturumlar, A/42 kontrolüyle birebir aynı kurulumda %15 payla eğitime girecek.
+Kod ve Kaggle defterleri hazır, koşular henüz yapılmadı. [Plan ve önceden belirlenen karar kuralı](docs/14_physdrive_hizalama_egitim.md)
+
 
 **PhysDrive ince ayarı 26 Kasım'da tamamlandı.** Üç epoch boyunca en düşük doğrulama hatası
 başlangıç ağırlıklarında kaldı (18,84 BPM). Bu ağırlıkların test hatası, değerlendirilebilen 38 oturumda

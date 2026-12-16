@@ -12,12 +12,13 @@ Bu klasör, proje anlatımını ve araştırma sürecini destekleyen belgeleri i
 - `06_pure_sonraki_adimlar.md` – PURE deneyleri ve devam planı.
 - `07_arastirma_gunlugu.md` – deney kararları, koşular ve bulguların tarihçesi.
 - `09_empd_kaggle_devam.md`, `10_physdrive_veri_kalite_deneti.md`, `11_kaggle_tur5_a_kosusu.md` – veri kümesi ve eğitim koşusu notları.
+- `14_physdrive_hizalama_egitim.md` – PhysDrive etiket hizalama/temizlik adımı ve A/42 ile aynı kurulumdaki kontrollü ince ayar planı; karar kuralı koşudan önce yazıldı.
 - `12_kayit_akisi_plani.md` – uygulamadaki araştırma kaydı, referans nabız örnekleri ve eğitim sınırları için plan.
 - `makale_taslagi.md` – örnek dönem makalesinin bölüm düzeniyle hazırlanmış ilk makale taslağı; açık doğrulama işleri dosyanın sonunda listelenir.
 - `13_makale_hazirlik_notlari.md` – makale öncesi belge/sonuç tutarlılığı incelemesi ve revizyon sırası.
 - `rapor_sablon.md`, `06_sunum_taslagi.md` – klasik yöntem aşamasına ait eski taslaklar; güncel tam proje özeti değiller.
 - `mimari_guncel.svg` – uygulamanın güncel tarayıcı içi çıkarım akışı; `sistem_akisi.png` klasik rPPG yöntem hattını gösterir.
-- `basvurular/` – veri kümesi erişim başvurularına ilişkin proje notları.
+- `basvurular/` – veri kümesi erişim başvurularına ve erişim kayıtlarına ilişkin proje notları (MMPD başvurusu, PhysDrive erişimi).
 - `reports/` – belirli analizlere ait rapor ve tablolar.
 
 ## Sonuçlar ve araştırma notları

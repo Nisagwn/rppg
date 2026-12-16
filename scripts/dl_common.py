@@ -234,7 +234,9 @@ PER_VIDEO_SYNC = set()
 # uyumu %81-83 ama kayma videodan videoya -27..+11 kare (medyan -13/-15); POS bu kaynaklarda güvenilmez.
 # .snk'si olmayan video eğitime girmez; hizalı korelasyonu SYNC_R_MIN altındaki video çıkarılır.
 # COHFACE (13 Ekim, 164 video): model nabız hatası medyan 1.0 BPM, kayma medyan +1 kare ama birkaç videoda -20..-25.
-MODEL_SYNC = {"vipl", "dlcn", "cohface", "ubfcphys"}
+# PhysDrive (Aralık 2026): scripts/physdrive_hizala.py aynı ölçümle .snk yazar; ters işaretli etiketler orada çevrilir
+# ve yalnızca bütün ölçütleri geçen oturumlar physdrive/ klasörüne yazılır.
+MODEL_SYNC = {"vipl", "dlcn", "cohface", "ubfcphys", "physdrive"}
 SYNC_R_MIN = 0.4
 DROP_CAMERAS = {("vipl", "source2")}  # RealSense: model-etiket nabız uyumu %39, kaymalar rastgele (etiket uyumsuz)
 # Eğitime girmeyen kaynaklar (test klasörleri yine değerlendirilir). MMPD mini 80x60: modelin nabız hatası medyan

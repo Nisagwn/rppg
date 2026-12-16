@@ -95,7 +95,7 @@ def hr_balance_weights(hrs, max_boost=4.0):
     return np.minimum(cnt.max() / cnt[inv], max_boost)
 
 
-TRAIN_SOURCES = ("mcd", "ubfc", "pure", "ubfcphys", "mpu", "mmpd", "vipl", "cohface", "dlcn")  # test_* klasörleri hiç okunmaz
+TRAIN_SOURCES = ("mcd", "ubfc", "pure", "ubfcphys", "mpu", "mmpd", "vipl", "cohface", "dlcn", "physdrive")  # test_* klasörleri hiç okunmaz
 
 
 def list_videos(root, min_face=0.5):
@@ -134,6 +134,16 @@ def is_val(person):
     return zlib.crc32(person.encode()) % 10 == 0
 
 
+VAL_SOURCES = set()  # --val-sources: doğrulama (model seçimi) yalnızca bu veri setlerinden; boşsa hepsi
+
+
+def held_out(v):
+    """Video eğitimden ayrılıp doğrulamaya mı ayrılır. --val-sources verildiyse, listede olmayan veri setlerinin
+    doğrulama kişileri boşa ayrılmaz, eğitime girer (ör. PhysDrive'ın zor doğrulama kişileri model seçimini
+    belirlemesin; docs/10_physdrive_veri_kalite_deneti.md)."""
+    return is_val(v["person"]) and (not VAL_SOURCES or v["source"] in VAL_SOURCES)
+
+
 def pick_val(vids, n, prev=()):
     """Doğrulama videoları: doğrulama kişilerinden veri seti/kamera başına eşit pay, her birinde eşit aralıklı.
     Kamera ayrı grup: 7. tur D'de MCD'nin 3 kamerası tek grupta 6 videoyla temsil ediliyordu; telefon/USB
@@ -144,7 +154,7 @@ def pick_val(vids, n, prev=()):
     prev = set(prev)
     groups = {}
     for v in vids:
-        if is_val(v["person"]):
+        if held_out(v):
             groups.setdefault((v["source"], v.get("camera", "")), []).append(v)
     k = max(1, n // max(1, len(groups)))
     out = []
@@ -454,6 +464,8 @@ def main():
                     help="hız artırma aralığı (ör. 0.7 1.5: yüksek nabız örneklerini çoğaltır)")
     ap.add_argument("--box-jitter", type=float, default=0.0, metavar="J",
                     help="yüz kutusu kayması artırması: kırpıntı ±J ölçek ve kayma (ör. 0.1); 0: kapalı")
+    ap.add_argument("--val-sources", default="", metavar="mcd,ubfc",
+                    help="doğrulama ve en iyi epoch seçimi yalnızca bu veri setlerinden (varsayılan: hepsi)")
     ap.add_argument("--hr-balance", type=float, default=0.0, metavar="K",
                     help="nabız aralığına göre dengeli örnekleme: seyrek nabızlı (ör. egzersiz sonrası 120+) videolar "
                          "en fazla K kat sık seçilir (ör. 3); 0: kapalı")
@@ -461,7 +473,7 @@ def main():
     if a.seed:
         torch.manual_seed(a.seed)
         np.random.seed(a.seed)
-    global CLEAN, PHONE_AUG, SOURCE_WEIGHTS, VAL_VITERBI, SPEED, MAX_SPAN, HR_BALANCE, BOX_JITTER
+    global CLEAN, PHONE_AUG, SOURCE_WEIGHTS, VAL_VITERBI, SPEED, MAX_SPAN, HR_BALANCE, BOX_JITTER, VAL_SOURCES
     CLEAN = not a.no_clean
     PHONE_AUG = a.phone_aug
     SOURCE_WEIGHTS = {k: float(x) for k, x in (kv.split("=") for kv in a.source_weights.split(",") if kv)}
@@ -470,12 +482,13 @@ def main():
     MAX_SPAN = int(np.ceil(CHUNK * SPEED[1])) + 1
     HR_BALANCE = a.hr_balance
     BOX_JITTER = a.box_jitter
+    VAL_SOURCES = {x for x in a.val_sources.split(",") if x}
     deadline = datetime.strptime(a.deadline, "%Y-%m-%d %H:%M").timestamp() if a.deadline else float("inf")
 
     os.makedirs(a.out, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     vids = list_videos(a.data)
-    train = [v for v in vids if not is_val(v["person"])]
+    train = [v for v in vids if not held_out(v)]
     val = pick_val(vids, a.val_max)
     print(f"eğitim {len(train)} video ({len({v['person'] for v in train})} kişi), "
           f"doğrulama {len(val)} video, cihaz {device}", flush=True)
@@ -561,7 +574,7 @@ def main():
             break
         t0 = time.time()
         allv = list_videos(a.data)  # indirme/hazırlama/hizalama sürerken gelenler
-        new = [v for v in allv if not is_val(v["person"])]
+        new = [v for v in allv if not held_out(v)]
         if {v["npz"] for v in new} != {v["npz"] for v in train}:
             train = new
             sampler = ChunkSampler(train)

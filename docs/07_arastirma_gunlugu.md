@@ -405,3 +405,13 @@ Kaggle `notebook2f710fe8cc` defterinde kuyrukta kalan Version #3 iptal edildi ve
 
 İndirilen `results (22).zip` tamamlanmış 20 epoch × 300 adımlık A/42 koşusunu içeriyor; eğitim CUDA'da yapılmış. En iyi doğrulama MAE'si epoch 5'te 1,7725 BPM, son epoch'ta 1,8756 BPM. Aynı 48 MCD test videosunda A `best` + Viterbi, hop=80 için 1,3295 BPM pencere MAE verdi; tur5 1,2704 BPM ile daha iyi kaldı. Hop=160'taki A lehine fark yalnızca 0,0114 BPM. Model uygulamanın varsayılanına alınmadı. Kişi bölmelerinin kesişmediği, checkpointlerin başlangıçtan farklı olduğu CPU'da doğrulandı. [A sonuçları, loglar ve checkpointler](../results/derin_ogrenme/telefon_uyarlama_A_seed42/SONUCLAR.md).
 
+
+### 3.22 PhysDrive için model tabanlı hizalama ve kontrollü ince ayar planı (16 Aralık 2026)
+
+Önceki üç PhysDrive ince ayarı (26 Kasım, 10–11 Aralık) etiket–görüntü hizası ölçülmeden yapılmıştı ve başlangıç
+ağırlıklarını geçemedi. VIPL'de işe yarayan yöntem (3.3) PhysDrive'a uyarlandı: `scripts/physdrive_hizala.py`
+her oturumda tur5 dalgasıyla etiket işaretini ve kaymasını ölçer, BVP nabzını `HR.mat` ile karşılaştırır ve yalnız
+bütün ölçütleri geçen eğitim oturumlarını yazar; test etiketleri değiştirilmez. Ardından A/42 kontrolüyle aynı
+kurulumda (tur5 başlangıcı, aynı MCD verisi, 20×300 adım, seed 42, model seçimi yalnız MCD doğrulamasıyla) %15
+PhysDrive payıyla ince ayar yapılacak. `dl_train.py`'ye `--val-sources` eklendi. Karar kuralı koşudan önce
+[`14_physdrive_hizalama_egitim.md`](14_physdrive_hizalama_egitim.md) dosyasına yazıldı. Koşular henüz yapılmadı.
