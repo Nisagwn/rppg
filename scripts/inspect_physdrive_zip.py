@@ -19,6 +19,11 @@ from scipy.io.matlab import MatReadError
 VIDEO_SUFFIXES = {".mp4", ".avi", ".mov", ".mkv"}
 
 
+def is_payload(name):
+    return not any(p == "__MACOSX" or p == ".DS_Store" or p.startswith("._")
+                   for p in PurePosixPath(name.replace("\\", "/")).parts)
+
+
 def category(name):
     p = PurePosixPath(name.replace("\\", "/"))
     if p.suffix.lower() in VIDEO_SUFFIXES:
@@ -44,7 +49,7 @@ def inspect_archive(path, max_samples=6, max_label_bytes=2_000_000, archive_name
         raise ValueError("Örnek sayısı negatif, boyut sınırı sıfır olamaz")
     rows = []
     with ZipFile(path, allowZip64=True) as archive:
-        infos = [i for i in archive.infolist() if not i.is_dir()]
+        infos = [i for i in archive.infolist() if not i.is_dir() and is_payload(i.filename)]
         for info in infos:
             rows.append({"path": info.filename, "kind": category(info.filename),
                          "bytes": info.file_size, "compressed_bytes": info.compress_size,
