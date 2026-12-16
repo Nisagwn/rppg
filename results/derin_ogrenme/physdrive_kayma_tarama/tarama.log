@@ -1,0 +1,404 @@
+283 oturum, 0 tamamlanmış, 283 kaldı; 3 işçi
+[1/283] AFH1/BT train: model kayma +103 r -0.19 | POS kayma -24 r +0.35 | HR.mat %88
+[2/283] AFH1/BS train: model kayma -145 r +0.13 | POS kayma +63 r -0.23 | HR.mat %84
+[3/283] AFH1/AT train: model kayma -38 r +0.16 | POS kayma -28 r -0.22 | HR.mat %75
+[4/283] AFH1/CS train: model kayma +143 r -0.31 | POS kayma +50 r +0.26 | HR.mat %22
+[5/283] AFH2/AS train: model kayma -147 r -0.26 | POS kayma -149 r -0.28 | HR.mat %100
+[6/283] AFH1/CT train: model kayma +135 r +0.44 | POS kayma +36 r -0.21 | HR.mat %71
+[7/283] AFH2/AT train: model kayma -54 r +0.18 | POS kayma +18 r -0.13 | HR.mat %78
+[8/283] AFH2/BS train: model kayma -13 r +0.22 | POS kayma +9 r +0.45 | HR.mat %55
+[9/283] AFH2/BT train: model kayma +56 r +0.69 | POS kayma +65 r -0.63 | HR.mat %78
+[10/283] AFW1/AS train: yüz tespit oranı 0.483 < 0.50
+[11/283] AFH2/CS train: model kayma +85 r +0.45 | POS kayma +93 r -0.49 | HR.mat %73
+[12/283] AFW1/AT train: yüz tespit oranı 0.433 < 0.50
+[13/283] AFH2/CT train: model kayma +0 r -0.36 | POS kayma -2 r -0.45 | HR.mat %71
+[14/283] AFW1/BS train: yüz tespit oranı 0.167 < 0.50
+[15/283] AFW1/BT train: yüz tespit oranı 0.150 < 0.50
+[16/283] AFW1/CS train: yüz tespit oranı 0.267 < 0.50
+[17/283] AFW1/CT train: yüz tespit oranı 0.100 < 0.50
+[18/283] AFW2/AT val: yüz tespit oranı 0.100 < 0.50
+[19/283] AFW2/AS val: yüz tespit oranı 0.167 < 0.50
+[20/283] AFW2/BS val: yüz tespit oranı 0.217 < 0.50
+[21/283] AFW2/BT val: BVP sonlu değil ya da düz
+[22/283] AFW2/CS val: yüz tespit oranı 0.200 < 0.50
+[23/283] AFW2/CT val: yüz tespit oranı 0.117 < 0.50
+[24/283] AFY1/AS val: model kayma -69 r -0.17 | POS kayma -150 r +0.15 | HR.mat %33
+[25/283] AFY1/AT val: model kayma +142 r -0.38 | POS kayma -124 r +0.26 | HR.mat %25
+[26/283] AFY1/BS val: model kayma +69 r +0.31 | POS kayma +68 r +0.27 | HR.mat %41
+[27/283] AFY1/CT val: yüz tespit oranı 0.400 < 0.50
+[28/283] AFY1/BT val: model kayma +91 r +0.28 | POS kayma +80 r -0.21 | HR.mat %10
+[29/283] AFY1/CS val: model kayma +95 r +0.25 | POS kayma +106 r -0.37 | HR.mat %0
+[30/283] AFY2/AS train: BVP sonlu değil ya da düz
+[31/283] AFY2/AT train: BVP sonlu değil ya da düz
+[32/283] AFY2/BS train: BVP sonlu değil ya da düz
+[33/283] AFY2/BT train: BVP sonlu değil ya da düz
+[34/283] AFY2/CT train: BVP sonlu değil ya da düz
+[35/283] AFY2/CS train: BVP sonlu değil ya da düz
+[36/283] AFZ2/AS train: model kayma +97 r +0.26 | POS kayma +115 r +0.35 | HR.mat %100
+[37/283] AFZ2/AT train: model kayma +101 r -0.25 | POS kayma +150 r +0.19 | HR.mat %86
+[38/283] AFZ2/BS train: model kayma +0 r +0.60 | POS kayma +19 r +0.58 | HR.mat %90
+[39/283] AFZ2/BT train: model kayma +48 r +0.59 | POS kayma +67 r +0.58 | HR.mat %84
+[40/283] AFZ2/CS train: model kayma +92 r +0.29 | POS kayma +90 r +0.36 | HR.mat %73
+[41/283] AFZ2/CT train: model kayma +43 r +0.43 | POS kayma +21 r +0.56 | HR.mat %86
+[42/283] AFZ3/AS train: model kayma -67 r +0.31 | POS kayma +131 r -0.34 | HR.mat %94
+[43/283] AFZ3/AT train: model kayma +129 r -0.38 | POS kayma +127 r -0.41 | HR.mat %100
+[44/283] AFZ3/BS train: model kayma +148 r -0.38 | POS kayma +33 r +0.45 | HR.mat %98
+[45/283] AFZ3/BT train: model kayma -5 r +0.40 | POS kayma +28 r +0.47 | HR.mat %100
+[46/283] AFZ3/CS train: model kayma +146 r -0.20 | POS kayma +3 r +0.27 | HR.mat %92
+[47/283] AFZ3/CT train: model kayma +45 r +0.40 | POS kayma +69 r -0.37 | HR.mat %88
+[48/283] AMH1/AS train: model kayma +142 r +0.27 | POS kayma +125 r -0.38 | HR.mat %53
+[49/283] AMH1/AT train: model kayma +130 r +0.37 | POS kayma +129 r +0.43 | HR.mat %22
+[50/283] AMH1/BS train: model kayma +40 r +0.42 | POS kayma +39 r +0.51 | HR.mat %41
+[51/283] AMH1/BT train: model kayma +70 r +0.36 | POS kayma +54 r -0.48 | HR.mat %33
+[52/283] AMH1/CS train: model kayma +98 r +0.40 | POS kayma +96 r +0.52 | HR.mat %43
+[53/283] AMH1/CT train: model kayma +17 r +0.36 | POS kayma +17 r +0.27 | HR.mat %57
+[54/283] AMH2/BS test: yüz tespit oranı 0.450 < 0.50
+[55/283] AMH2/CT test: yüz tespit oranı 0.433 < 0.50
+[56/283] AMW3/AS test: yüz tespit oranı 0.333 < 0.50
+[57/283] AMH2/BT test: model kayma +86 r +0.38 | POS kayma +61 r +0.44 | HR.mat %6
+[58/283] AMW3/BS test: yüz tespit oranı 0.233 < 0.50
+[59/283] AMW3/AT test: yüz tespit oranı 0.417 < 0.50
+[60/283] AMW3/CT test: yüz tespit oranı 0.100 < 0.50
+[61/283] AMW3/CS test: yüz tespit oranı 0.267 < 0.50
+[62/283] AMW3/BT test: model kayma -112 r -0.21 | POS kayma +112 r -0.17 | HR.mat %65
+[63/283] AMW4/AS val: yüz tespit oranı 0.333 < 0.50
+[64/283] AMW4/AT val: yüz tespit oranı 0.017 < 0.50
+[65/283] AMW4/BS val: yüz tespit oranı 0.300 < 0.50
+[66/283] AMW4/BT val: yüz tespit oranı 0.000 < 0.50
+[67/283] AMW4/CS val: yüz tespit oranı 0.100 < 0.50
+[68/283] AMW4/CT val: yüz tespit oranı 0.000 < 0.50
+[69/283] AMY1/AS val: yüz tespit oranı 0.433 < 0.50
+[70/283] AMY1/AT val: model kayma -97 r -0.16 | POS kayma +102 r +0.21 | HR.mat %57
+[71/283] AMY1/BS val: model kayma +7 r +0.16 | POS kayma -104 r +0.18 | HR.mat %59
+[72/283] AMY1/BT val: model kayma +53 r +0.17 | POS kayma +62 r -0.16 | HR.mat %76
+[73/283] AMY1/CS val: yüz tespit oranı 0.233 < 0.50
+[74/283] AMY1/CT val: model kayma +9 r -0.16 | POS kayma +149 r +0.18 | HR.mat %57
+[75/283] AMY3/AS train: model kayma +36 r -0.18 | POS kayma -91 r +0.19 | HR.mat %94
+[76/283] AMY3/AT train: model kayma +141 r +0.32 | POS kayma +69 r -0.25 | HR.mat %88
+[77/283] AMY3/BS train: model kayma +48 r +0.43 | POS kayma +47 r +0.41 | HR.mat %61
+[78/283] AMY3/BT train: model kayma +81 r +0.30 | POS kayma +77 r +0.35 | HR.mat %80
+[79/283] AMY3/CS train: model kayma +101 r +0.25 | POS kayma +137 r -0.30 | HR.mat %22
+[80/283] AMY3/CT train: model kayma +28 r +0.56 | POS kayma +37 r -0.48 | HR.mat %76
+[81/283] AMZ3/AS train: model kayma +28 r -0.20 | POS kayma +150 r +0.28 | HR.mat %43
+[82/283] AMZ3/AT train: model kayma +92 r +0.46 | POS kayma +91 r +0.48 | HR.mat %86
+[83/283] AMZ3/BS train: model kayma +2 r +0.60 | POS kayma +21 r +0.63 | HR.mat %100
+[84/283] AMZ3/BT train: model kayma +71 r +0.71 | POS kayma +48 r +0.58 | HR.mat %94
+[85/283] AMZ3/CS train: model kayma +52 r +0.53 | POS kayma +91 r +0.49 | HR.mat %35
+[86/283] AMZ4/AS train: yüz tespit oranı 0.400 < 0.50
+[87/283] AMZ4/AT train: yüz tespit oranı 0.400 < 0.50
+[88/283] AMZ3/CT train: model kayma -21 r +0.45 | POS kayma +19 r +0.43 | HR.mat %49
+[89/283] AMZ4/BS train: model kayma +22 r -0.17 | POS kayma -89 r -0.13 | HR.mat %29
+[90/283] AMZ4/BT train: model kayma +66 r -0.26 | POS kayma -84 r -0.15 | HR.mat %51
+[91/283] AMZ4/CS train: model kayma -129 r -0.26 | POS kayma -120 r +0.20 | HR.mat %69
+[92/283] AMZ4/CT train: yüz tespit oranı 0.333 < 0.50
+[93/283] BFH1/BS train: yüz tespit oranı 0.467 < 0.50
+[94/283] BFH1/AS train: model kayma -46 r +0.22 | POS kayma -119 r -0.26 | HR.mat %100
+[95/283] BFH1/AT train: model kayma -57 r +0.32 | POS kayma +69 r -0.37 | HR.mat %67
+[96/283] BFH1/BT train: model kayma +53 r +0.24 | POS kayma +26 r +0.36 | HR.mat %100
+[97/283] BFH1/CS train: model kayma +81 r -0.23 | POS kayma -12 r -0.34 | HR.mat %67
+[98/283] BFH1/CT train: model kayma +132 r -0.22 | POS kayma -53 r +0.16 | HR.mat %37
+[99/283] BFH2/AS train: model kayma -7 r -0.19 | POS kayma +106 r +0.23 | HR.mat %0
+[100/283] BFH2/AT train: model kayma -146 r -0.23 | POS kayma -105 r +0.21 | HR.mat %100
+[101/283] BFH2/BS train: model kayma +115 r +0.13 | POS kayma +149 r -0.30 | HR.mat %65
+[102/283] BFH2/BT train: model kayma +100 r +0.27 | POS kayma +124 r +0.34 | HR.mat %63
+[103/283] BFH2/CT train: model kayma -61 r -0.22 | POS kayma -49 r +0.23 | HR.mat %100
+[104/283] BFH2/CS train: model kayma +73 r +0.34 | POS kayma +72 r +0.43 | HR.mat %69
+[105/283] BFW1/AS train: model kayma -12 r -0.19 | POS kayma -150 r +0.19 | HR.mat %57
+[106/283] BFW1/BS train: model kayma +74 r +0.22 | POS kayma -50 r +0.19 | HR.mat %100
+[107/283] BFW1/AT train: model kayma -63 r -0.20 | POS kayma +119 r -0.15 | HR.mat %80
+[108/283] BFW1/CS train: yüz tespit oranı 0.300 < 0.50
+[109/283] BFW2/AS train: yüz tespit oranı 0.283 < 0.50
+[110/283] BFW1/BT train: model kayma +117 r +0.17 | POS kayma +114 r +0.23 | HR.mat %35
+[111/283] BFW1/CT train: model kayma -17 r +0.20 | POS kayma -116 r +0.17 | HR.mat %61
+[112/283] BFW2/AT train: yüz tespit oranı 0.267 < 0.50
+[113/283] BFW2/BS train: yüz tespit oranı 0.233 < 0.50
+[114/283] BFW2/BT train: yüz tespit oranı 0.217 < 0.50
+[115/283] BFW2/CS train: yüz tespit oranı 0.300 < 0.50
+[116/283] BFW2/CT train: yüz tespit oranı 0.217 < 0.50
+[117/283] BFY1/AS train: model kayma +33 r +0.18 | POS kayma -31 r +0.20 | HR.mat %0
+[118/283] BFY1/AT train: model kayma +10 r +0.14 | POS kayma +103 r -0.16 | HR.mat %39
+[119/283] BFY1/BS train: model kayma +44 r +0.31 | POS kayma -10 r -0.20 | HR.mat %65
+[120/283] BFY1/BT train: model kayma +34 r +0.17 | POS kayma +148 r +0.20 | HR.mat %41
+[121/283] BFY1/CS train: model kayma -75 r +0.30 | POS kayma +80 r +0.23 | HR.mat %92
+[122/283] BFY1/CT train: model kayma +38 r -0.12 | POS kayma -28 r -0.15 | HR.mat %25
+[123/283] BFY2/AS test: model kayma -27 r -0.17 | POS kayma -94 r -0.15 | HR.mat %67
+[124/283] BFY2/AT test: model kayma -56 r -0.23 | POS kayma -150 r -0.25 | HR.mat %18
+[125/283] BFY2/BS test: model kayma +88 r -0.17 | POS kayma -91 r +0.24 | HR.mat %94
+[126/283] BFY2/BT test: model kayma -113 r +0.21 | POS kayma -125 r -0.14 | HR.mat %100
+[127/283] BFY2/CS test: model kayma -39 r +0.29 | POS kayma -69 r +0.19 | HR.mat %98
+[128/283] BFY2/CT test: model kayma +129 r +0.27 | POS kayma +143 r -0.22 | HR.mat %94
+[129/283] BFZ3/AS train: model kayma -47 r +0.19 | POS kayma -25 r +0.21 | HR.mat %41
+[130/283] BFZ3/AT train: model kayma +54 r +0.42 | POS kayma +53 r +0.42 | HR.mat %51
+[131/283] BFZ3/BS train: model kayma +9 r +0.52 | POS kayma +9 r +0.58 | HR.mat %25
+[132/283] BFZ3/BT train: model kayma +31 r +0.49 | POS kayma +42 r -0.40 | HR.mat %35
+[133/283] BFZ3/CS train: model kayma +41 r +0.38 | POS kayma +40 r +0.43 | HR.mat %96
+[134/283] BFZ3/CT train: model kayma +66 r +0.30 | POS kayma +5 r -0.28 | HR.mat %51
+[135/283] BFZ4/AS test: model kayma +46 r -0.30 | POS kayma +129 r -0.25 | HR.mat %94
+[136/283] BFZ4/AT test: model kayma +24 r +0.35 | POS kayma +54 r -0.30 | HR.mat %27
+[137/283] BFZ4/BS test: model kayma -83 r +0.25 | POS kayma -141 r -0.32 | HR.mat %78
+[138/283] BFZ4/BT test: model kayma +37 r +0.22 | POS kayma -71 r +0.25 | HR.mat %75
+[139/283] BFZ4/CS test: model kayma -73 r -0.22 | POS kayma -43 r +0.30 | HR.mat %20
+[140/283] BFZ4/CT test: model kayma +45 r -0.36 | POS kayma +99 r +0.35 | HR.mat %78
+[141/283] BMH1/AS test: model kayma -97 r -0.19 | POS kayma -7 r +0.16 | HR.mat %61
+[142/283] BMH1/AT test: model kayma +136 r +0.36 | POS kayma +145 r -0.22 | HR.mat %0
+[143/283] BMH1/BS test: model kayma +82 r +0.70 | POS kayma +82 r +0.55 | HR.mat %73
+[144/283] BMH1/BT test: model kayma +87 r +0.42 | POS kayma +85 r +0.32 | HR.mat %55
+[145/283] BMH1/CS test: model kayma +130 r +0.24 | POS kayma -91 r +0.23 | HR.mat %84
+[146/283] BMH1/CT test: model kayma -141 r -0.26 | POS kayma +31 r +0.28 | HR.mat %80
+[147/283] BMH2/AS train: model kayma +101 r +0.14 | POS kayma -146 r -0.15 | HR.mat %22
+[148/283] BMH2/AT train: model kayma +135 r -0.21 | POS kayma +103 r +0.20 | HR.mat %57
+[149/283] BMH2/BS train: model kayma +22 r +0.22 | POS kayma +45 r -0.13 | HR.mat %47
+[150/283] BMH2/BT train: model kayma +53 r +0.37 | POS kayma +51 r +0.45 | HR.mat %55
+[151/283] BMW1/AS val: yüz tespit oranı 0.350 < 0.50
+[152/283] BMH2/CS train: model kayma +66 r +0.35 | POS kayma +102 r +0.36 | HR.mat %73
+[153/283] BMH2/CT train: model kayma -19 r +0.26 | POS kayma -137 r -0.28 | HR.mat %67
+[154/283] BMW1/BT val: yüz tespit oranı 0.183 < 0.50
+[155/283] BMW1/BS val: yüz tespit oranı 0.083 < 0.50
+[156/283] BMW1/AT val: model kayma +48 r -0.16 | POS kayma -108 r +0.13 | HR.mat %73
+[157/283] BMW1/CS val: model kayma +43 r +0.23 | POS kayma +138 r +0.19 | HR.mat %98
+[158/283] BMW1/CT val: model kayma -64 r +0.21 | POS kayma -64 r +0.17 | HR.mat %100
+[159/283] BMW2/AS train: yüz tespit oranı 0.450 < 0.50
+[160/283] BMW2/AT train: yüz tespit oranı 0.350 < 0.50
+[161/283] BMW2/BS train: yüz tespit oranı 0.433 < 0.50
+[162/283] BMW2/BT train: yüz tespit oranı 0.317 < 0.50
+[163/283] BMW2/CS train: yüz tespit oranı 0.367 < 0.50
+[164/283] BMW2/CT train: yüz tespit oranı 0.300 < 0.50
+[165/283] BMY1/AS train: yüz tespit oranı 0.317 < 0.50
+[166/283] BMY1/AT train: model kayma +115 r +0.26 | POS kayma -132 r -0.15 | HR.mat %57
+[167/283] BMY1/BS train: model kayma +36 r +0.49 | POS kayma -12 r +0.30 | HR.mat %75
+[168/283] BMY1/BT train: model kayma -84 r +0.24 | POS kayma +27 r +0.24 | HR.mat %43
+[169/283] BMY2/AS test: yüz tespit oranı 0.483 < 0.50
+[170/283] BMY1/CS train: model kayma -136 r -0.12 | POS kayma -150 r +0.12 | HR.mat %90
+[171/283] BMY1/CT train: model kayma -102 r -0.18 | POS kayma +99 r +0.17 | HR.mat %65
+[172/283] BMY2/AT test: model kayma -124 r -0.22 | POS kayma +81 r -0.16 | HR.mat %25
+[173/283] BMY2/BS test: model kayma +80 r +0.39 | POS kayma +78 r +0.47 | HR.mat %61
+[174/283] BMY2/BT test: model kayma +108 r +0.47 | POS kayma +107 r +0.36 | HR.mat %24
+[175/283] BMY2/CS test: model kayma +136 r +0.39 | POS kayma +142 r -0.33 | HR.mat %59
+[176/283] BMZ1/AS test: model kayma -147 r -0.31 | POS kayma +73 r +0.33 | HR.mat %57
+[177/283] BMY2/CT test: model kayma +40 r +0.44 | POS kayma +40 r +0.36 | HR.mat %39
+[178/283] BMZ1/AT test: model kayma +144 r +0.17 | POS kayma -134 r -0.22 | HR.mat %57
+[179/283] BMZ1/BS test: model kayma +12 r +0.47 | POS kayma +54 r -0.46 | HR.mat %84
+[180/283] BMZ1/BT test: model kayma +59 r +0.53 | POS kayma +66 r -0.45 | HR.mat %69
+[181/283] BMZ2/AS train: yüz tespit oranı 0.100 < 0.50
+[182/283] BMZ1/CS test: model kayma +87 r +0.12 | POS kayma -47 r +0.25 | HR.mat %98
+[183/283] BMZ1/CT test: model kayma -1 r +0.63 | POS kayma -2 r +0.48 | HR.mat %65
+[184/283] BMZ2/BT train: zamanlama: fps=30.000, RGB=9139, BVP=10641, HR=10641
+[185/283] BMZ2/AT train: yüz tespit oranı 0.200 < 0.50
+[186/283] BMZ2/CS train: yüz tespit oranı 0.217 < 0.50
+[187/283] BMZ2/BS train: model kayma -104 r +0.23 | POS kayma -85 r +0.21 | HR.mat %47
+[188/283] CFH1/AS train: model kayma -103 r +0.20 | POS kayma +109 r +0.25 | HR.mat %76
+[189/283] CFH1/AT train: model kayma -30 r -0.20 | POS kayma +90 r +0.19 | HR.mat %76
+[190/283] CFH1/BS train: model kayma -43 r -0.23 | POS kayma -58 r +0.22 | HR.mat %63
+[191/283] CFH1/BT train: model kayma -148 r +0.13 | POS kayma -118 r -0.26 | HR.mat %80
+[192/283] CFH1/CS train: model kayma -7 r +0.27 | POS kayma -24 r -0.22 | HR.mat %25
+[193/283] CFH1/CT train: model kayma +25 r +0.28 | POS kayma +24 r +0.36 | HR.mat %88
+[194/283] CFH2/AS val: model kayma -42 r +0.22 | POS kayma +78 r +0.25 | HR.mat %76
+[195/283] CFH2/AT val: model kayma +68 r +0.16 | POS kayma +93 r +0.21 | HR.mat %75
+[196/283] CFH2/BS val: model kayma +146 r -0.20 | POS kayma -140 r -0.26 | HR.mat %41
+[197/283] CFH2/BT val: model kayma +150 r -0.21 | POS kayma -19 r +0.25 | HR.mat %41
+[198/283] CFH2/CS val: model kayma -62 r +0.15 | POS kayma +127 r -0.15 | HR.mat %20
+[199/283] CFH2/CT val: model kayma -57 r -0.18 | POS kayma +25 r -0.17 | HR.mat %86
+[200/283] CFW1/AS train: model kayma +73 r +0.18 | POS kayma +51 r +0.19 | HR.mat %6
+[201/283] CFW1/AT train: model kayma -46 r +0.30 | POS kayma -72 r +0.28 | HR.mat %61
+[202/283] CFW1/BS train: model kayma -29 r -0.16 | POS kayma +122 r -0.20 | HR.mat %51
+[203/283] CFW1/BT train: model kayma -60 r +0.18 | POS kayma -147 r +0.20 | HR.mat %67
+[204/283] CFW1/CS train: model kayma +24 r +0.11 | POS kayma +20 r +0.18 | HR.mat %100
+[205/283] CFW1/CT train: model kayma +147 r -0.13 | POS kayma -141 r -0.13 | HR.mat %61
+[206/283] CFW2/AS val: model kayma -36 r +0.20 | POS kayma -88 r -0.14 | HR.mat %90
+[207/283] CFW2/BS val: yüz tespit oranı 0.283 < 0.50
+[208/283] CFW2/BT val: yüz tespit oranı 0.433 < 0.50
+[209/283] CFW2/AT val: model kayma -47 r +0.17 | POS kayma +13 r -0.13 | HR.mat %90
+[210/283] CFW2/CT val: yüz tespit oranı 0.267 < 0.50
+[211/283] CFW2/CS val: model kayma -92 r -0.21 | POS kayma +29 r +0.14 | HR.mat %100
+[212/283] CFY1/AS train: model kayma -67 r -0.23 | POS kayma -70 r -0.28 | HR.mat %90
+[213/283] CFY1/AT train: model kayma +54 r -0.14 | POS kayma -62 r +0.26 | HR.mat %90
+[214/283] CFY1/BS train: model kayma +129 r +0.16 | POS kayma +78 r +0.30 | HR.mat %75
+[215/283] CFY1/BT train: model kayma -35 r +0.17 | POS kayma +143 r -0.30 | HR.mat %88
+[216/283] CFY1/CS train: model kayma -58 r -0.36 | POS kayma -86 r -0.33 | HR.mat %98
+[217/283] CFY2/AS train: BVP sonlu değil ya da düz
+[218/283] CFY1/CT train: model kayma +14 r +0.35 | POS kayma +12 r +0.50 | HR.mat %43
+[219/283] CFY2/AT train: BVP sonlu değil ya da düz
+[220/283] CFY2/BT train: BVP sonlu değil ya da düz
+[221/283] CFY2/CS train: BVP sonlu değil ya da düz
+[222/283] CFY2/BS train: model kayma -91 r +0.15 | POS kayma +52 r -0.17 | HR.mat %67
+[223/283] CFY2/CT train: model kayma -33 r -0.16 | POS kayma -135 r +0.20 | HR.mat %51
+[224/283] CFZ1/AS train: model kayma +123 r +0.30 | POS kayma +109 r -0.29 | HR.mat %100
+[225/283] CFZ1/AT train: model kayma +140 r -0.18 | POS kayma +59 r -0.13 | HR.mat %100
+[226/283] CFZ1/BS train: model kayma +117 r -0.21 | POS kayma +122 r +0.44 | HR.mat %100
+[227/283] CFZ1/BT train: model kayma +130 r +0.31 | POS kayma +150 r +0.42 | HR.mat %100
+[228/283] CFZ1/CS train: model kayma +98 r +0.50 | POS kayma +141 r +0.46 | HR.mat %98
+[229/283] CFZ1/CT train: model kayma -10 r +0.55 | POS kayma -4 r -0.46 | HR.mat %92
+[230/283] CFZ2/AS test: model kayma -49 r -0.25 | POS kayma -65 r +0.25 | HR.mat %67
+[231/283] CFZ2/AT test: model kayma +64 r +0.21 | POS kayma -1 r -0.17 | HR.mat %65
+[232/283] CFZ2/BS test: model kayma +9 r -0.16 | POS kayma -83 r -0.19 | HR.mat %75
+[233/283] CFZ2/BT test: model kayma +108 r +0.42 | POS kayma +139 r -0.30 | HR.mat %80
+[234/283] CFZ2/CS test: model kayma +140 r +0.31 | POS kayma +115 r +0.39 | HR.mat %76
+[235/283] CFZ2/CT test: model kayma -6 r +0.37 | POS kayma -9 r +0.35 | HR.mat %80
+[236/283] CMH1/AS train: model kayma +24 r +0.34 | POS kayma +43 r +0.36 | HR.mat %59
+[237/283] CMH1/AT train: model kayma -144 r -0.16 | POS kayma -147 r -0.22 | HR.mat %88
+[238/283] CMH1/BS train: yüz tespit oranı 0.467 < 0.50
+[239/283] CMH1/BT train: model kayma +55 r +0.19 | POS kayma -127 r -0.19 | HR.mat %61
+[240/283] CMH1/CS train: model kayma -104 r +0.30 | POS kayma -104 r +0.31 | HR.mat %84
+[241/283] CMH1/CT train: model kayma -20 r +0.43 | POS kayma -2 r +0.46 | HR.mat %75
+[242/283] CMH2/AS train: yüz tespit oranı 0.217 < 0.50
+[243/283] CMH2/AT train: yüz tespit oranı 0.133 < 0.50
+[244/283] CMH2/BT train: yüz tespit oranı 0.017 < 0.50
+[245/283] CMH2/BS train: model kayma +94 r -0.25 | POS kayma +45 r -0.34 | HR.mat %100
+[246/283] CMH2/CS train: yüz tespit oranı 0.433 < 0.50
+[247/283] CMW1/AS train: model kayma +79 r -0.21 | POS kayma -58 r +0.26 | HR.mat %47
+[248/283] CMW1/AT train: model kayma +27 r +0.12 | POS kayma -39 r +0.16 | HR.mat %96
+[249/283] CMH2/CT train: model kayma +62 r +0.48 | POS kayma +85 r +0.48 | HR.mat %88
+[250/283] CMW1/CS train: yüz tespit oranı 0.217 < 0.50
+[251/283] CMW1/BS train: model kayma +112 r +0.20 | POS kayma +107 r +0.13 | HR.mat %86
+[252/283] CMW1/BT train: model kayma +59 r -0.21 | POS kayma +88 r +0.19 | HR.mat %82
+[253/283] CMW1/CT train: model kayma +74 r +0.24 | POS kayma +60 r -0.24 | HR.mat %94
+[254/283] CMW2/BS val: yüz tespit oranı 0.300 < 0.50
+[255/283] CMW2/AS val: model kayma -114 r -0.15 | POS kayma -92 r -0.15 | HR.mat %100
+[256/283] CMW2/AT val: model kayma -103 r -0.15 | POS kayma -125 r -0.14 | HR.mat %88
+[257/283] CMW2/BT val: yüz tespit oranı 0.250 < 0.50
+[258/283] CMW2/CT val: yüz tespit oranı 0.167 < 0.50
+[259/283] CMW2/CS val: model kayma +113 r -0.25 | POS kayma +143 r +0.29 | HR.mat %98
+[260/283] CMY1/AS train: model kayma -121 r -0.29 | POS kayma -95 r -0.27 | HR.mat %65
+[261/283] CMY1/AT train: model kayma -40 r +0.17 | POS kayma -125 r -0.20 | HR.mat %14
+[262/283] CMY1/BS train: model kayma +109 r +0.14 | POS kayma -127 r -0.26 | HR.mat %57
+[263/283] CMY1/BT train: model kayma +76 r +0.16 | POS kayma -19 r -0.15 | HR.mat %51
+[264/283] CMY1/CS train: model kayma -81 r +0.25 | POS kayma -51 r +0.34 | HR.mat %65
+[265/283] CMY1/CT train: model kayma +24 r -0.20 | POS kayma -129 r +0.27 | HR.mat %76
+[266/283] CMY2/AS train: model kayma -19 r +0.18 | POS kayma -57 r +0.16 | HR.mat %90
+[267/283] CMY2/AT train: model kayma -146 r -0.22 | POS kayma +48 r -0.17 | HR.mat %61
+[268/283] CMY2/BS train: model kayma +80 r +0.30 | POS kayma +127 r -0.27 | HR.mat %84
+[269/283] CMY2/BT train: model kayma -138 r -0.16 | POS kayma +74 r -0.22 | HR.mat %82
+[270/283] CMY2/CS train: model kayma +46 r -0.12 | POS kayma +26 r -0.20 | HR.mat %84
+[271/283] CMY2/CT train: model kayma +92 r +0.36 | POS kayma -128 r +0.26 | HR.mat %49
+[272/283] CMZ1/AT train: model kayma +122 r +0.24 | POS kayma -49 r -0.20 | HR.mat %57
+[273/283] CMZ1/AS train: model kayma +90 r +0.38 | POS kayma +69 r -0.33 | HR.mat %71
+[274/283] CMZ1/BS train: model kayma +129 r +0.17 | POS kayma +108 r -0.20 | HR.mat %59
+[275/283] CMZ1/BT train: model kayma -6 r -0.22 | POS kayma +106 r -0.20 | HR.mat %0
+[276/283] CMZ1/CS train: model kayma -136 r +0.14 | POS kayma -99 r -0.16 | HR.mat %73
+[277/283] CMZ1/CT train: model kayma -87 r +0.21 | POS kayma -48 r -0.16 | HR.mat %24
+[278/283] CMZ2/BS train: yüz tespit oranı 0.367 < 0.50
+[279/283] CMZ2/AS train: model kayma -41 r -0.26 | POS kayma +17 r +0.23 | HR.mat %76
+[280/283] CMZ2/AT train: model kayma +126 r +0.15 | POS kayma +147 r +0.15 | HR.mat %100
+[281/283] CMZ2/BT train: model kayma +137 r +0.24 | POS kayma +137 r +0.38 | HR.mat %67
+[282/283] CMZ2/CT train: model kayma +49 r +0.26 | POS kayma +72 r +0.22 | HR.mat %71
+[283/283] CMZ2/CS train: model kayma -129 r +0.17 | POS kayma +146 r +0.30 | HR.mat %88
+{
+  "oturum": 283,
+  "olculen_egitim_dogrulama": 169,
+  "olculen_test": 37,
+  "elenen": 77,
+  "hata": 0,
+  "ortalama_egri": {
+    "model/hepsi": {
+      "n": 169,
+      "tepe_kayma": -27,
+      "tepe_r": -0.023099465295672417,
+      "mutlak_tepe_kayma": 54,
+      "mutlak_tepe_r": 0.125783771276474
+    },
+    "model/sahne_A": {
+      "n": 56,
+      "tepe_kayma": 55,
+      "tepe_r": 0.030994828790426254,
+      "mutlak_tepe_kayma": 121,
+      "mutlak_tepe_r": 0.0991869643330574
+    },
+    "model/sahne_B": {
+      "n": 56,
+      "tepe_kayma": 133,
+      "tepe_r": 0.04515094682574272,
+      "mutlak_tepe_kayma": 78,
+      "mutlak_tepe_r": 0.14853858947753906
+    },
+    "model/sahne_C": {
+      "n": 57,
+      "tepe_kayma": -125,
+      "tepe_r": 0.03555148094892502,
+      "mutlak_tepe_kayma": 52,
+      "mutlak_tepe_r": 0.15464651584625244
+    },
+    "model/sahne_S": {
+      "n": 82,
+      "tepe_kayma": -105,
+      "tepe_r": 0.034201450645923615,
+      "mutlak_tepe_kayma": 44,
+      "mutlak_tepe_r": 0.1295994222164154
+    },
+    "model/sahne_T": {
+      "n": 87,
+      "tepe_kayma": 33,
+      "tepe_r": 0.02978096343576908,
+      "mutlak_tepe_kayma": 55,
+      "mutlak_tepe_r": 0.12417726218700409
+    },
+    "pos/hepsi": {
+      "n": 169,
+      "tepe_kayma": -38,
+      "tepe_r": 0.02418040856719017,
+      "mutlak_tepe_kayma": 52,
+      "mutlak_tepe_r": 0.1318196803331375
+    },
+    "pos/sahne_A": {
+      "n": 56,
+      "tepe_kayma": 53,
+      "tepe_r": 0.03857148811221123,
+      "mutlak_tepe_kayma": 102,
+      "mutlak_tepe_r": 0.10994911938905716
+    },
+    "pos/sahne_B": {
+      "n": 56,
+      "tepe_kayma": -108,
+      "tepe_r": 0.04335014894604683,
+      "mutlak_tepe_kayma": 52,
+      "mutlak_tepe_r": 0.16640004515647888
+    },
+    "pos/sahne_C": {
+      "n": 57,
+      "tepe_kayma": -59,
+      "tepe_r": 0.04605478048324585,
+      "mutlak_tepe_kayma": 20,
+      "mutlak_tepe_r": 0.15336307883262634
+    },
+    "pos/sahne_S": {
+      "n": 82,
+      "tepe_kayma": -17,
+      "tepe_r": 0.03745266795158386,
+      "mutlak_tepe_kayma": 52,
+      "mutlak_tepe_r": 0.13771900534629822
+    },
+    "pos/sahne_T": {
+      "n": 87,
+      "tepe_kayma": -78,
+      "tepe_r": 0.03173581883311272,
+      "mutlak_tepe_kayma": 69,
+      "mutlak_tepe_r": 0.13443776965141296
+    }
+  },
+  "oturum_tepeleri": {
+    "model": {
+      "r_medyan": 0.23388533294200897,
+      "r_esik_ustu": 22,
+      "kayma_10_50_90": [
+        -102.2,
+        36.0,
+        129.0
+      ],
+      "sinirda": 10,
+      "ters_isaret": 57,
+      "ortak_kaymada_esik_ustu": 7
+    },
+    "pos": {
+      "r_medyan": 0.248396635055542,
+      "r_esik_ustu": 34,
+      "kayma_10_50_90": [
+        -125.0,
+        29.0,
+        127.0
+      ],
+      "sinirda": 15,
+      "ters_isaret": 71,
+      "ortak_kaymada_esik_ustu": 6
+    }
+  }
+}
+Tamamlandı.

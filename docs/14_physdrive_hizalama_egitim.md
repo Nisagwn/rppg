@@ -2,7 +2,9 @@
 
 **Tarih:** 16 Aralık 2026  
 **Durum:** 1. adım tamamlandı (16 Aralık): eğitime yalnız 11/238 oturum kaldı, 2. adım kurala göre çalıştırılmadı
-([sonuç](../results/derin_ogrenme/physdrive_hizalama/SONUCLAR.md)). Sıradaki: ±5 s kayma taraması (1b adımı, aşağıda).
+([sonuç](../results/derin_ogrenme/physdrive_hizalama/SONUCLAR.md)). 1b adımı (±5 s tarama) da tamamlandı: ortak kayma yok, tur5 ve POS ikisi de etiketle tutarlı zaman ilişkisi
+bulamıyor ([sonuç](../results/derin_ogrenme/physdrive_kayma_tarama/SONUCLAR.md)). **Karar:** PhysDrive eğitimde
+kullanılmaz; yalnız zor koşul test kümesi olarak tutulur. 2. adım kapatıldı.
 
 ## Neden
 

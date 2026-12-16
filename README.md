@@ -16,13 +16,12 @@ sinyal işlemeyle başlayıp derin öğrenmeye uzanıyor; sonunda telefonun tara
 
 ## Güncel durum — 16 Aralık 2026
 
-**Sıradaki deney: temizlenmiş PhysDrive ile ince ayar.** Önceki PhysDrive denemeleri etiket hizası ölçülmeden
-yapılmıştı. Önce her oturumda tur5 modeliyle etiket işareti/kayması ölçülüp BVP ile `HR.mat` karşılaştırılacak
-(CPU, eğitim yok); yalnız temiz oturumlar, A/42 kontrolüyle birebir aynı kurulumda %15 payla eğitime girecek.
-**16 Aralık sonucu:** 238 eğitim/doğrulama oturumunun yalnız 11'i ölçütleri geçti (model–etiket korelasyonu medyanı
-0,17); GPU eğitimi kurala göre yapılmadı. Sıradaki adım, kaymanın ±1,5 s'den büyük olup olmadığını modelden
-bağımsız POS ile ±5 s'de taramak. [Sonuç](results/derin_ogrenme/physdrive_hizalama/SONUCLAR.md) ·
-[plan ve karar kuralı](docs/14_physdrive_hizalama_egitim.md)
+**PhysDrive ile eğitim kapatıldı.** Önceki PhysDrive denemeleri etiket hizası ölçülmeden yapılmıştı. 16 Aralık'ta
+her oturumda etiket kayması tur5 ile ölçüldü: 238 eğitim/doğrulama oturumunun yalnız 11'i ölçütleri geçti, GPU
+eğitimi kurala göre yapılmadı ([sonuç](results/derin_ogrenme/physdrive_hizalama/SONUCLAR.md)). Ardından modelden
+bağımsız POS ile ±5 s tarama yapıldı: ortak bir kayma yok, iki referans da etiketle tutarlı zaman ilişkisi
+bulamıyor. PhysDrive yalnız zor koşul test kümesi olarak kalacak
+([tarama](results/derin_ogrenme/physdrive_kayma_tarama/SONUCLAR.md)) · [plan ve karar kuralı](docs/14_physdrive_hizalama_egitim.md)
 
 
 **PhysDrive ince ayarı 26 Kasım'da tamamlandı.** Üç epoch boyunca en düşük doğrulama hatası

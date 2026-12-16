@@ -425,3 +425,13 @@ oturumu eledi. Kaymalar arama aralığının pozitif ucuna yığıldı (+30..+45
 göre GPU ince ayarı çalıştırılmadı. Modelin mi yetersiz olduğu yoksa kaymanın mı ±1,5 s'den büyük olduğu, tur5 ve
 POS ile ±5 s taramayla ayrılacak. [Sonuç](../results/derin_ogrenme/physdrive_hizalama/SONUCLAR.md) ·
 [plan](14_physdrive_hizalama_egitim.md)
+
+### 3.24 PhysDrive ±5 s kayma taraması: ortak kayma yok, eğitim kapatıldı (16 Aralık 2026)
+
+169 eğitim/doğrulama oturumunda etiket, tur5 çıktısı ve modelden bağımsız POS ile ±150 karede tarandı. Ortalama
+işaretli eğri iki referansta da düz (en büyük |r| 0,023/0,024); oturum tepeleri aralığa düzgün dağılıyor (tur5
+10/50/90. yüzdelik −102/+36/+129 kare); medyan tepe |r| 0,23/0,25, daha geniş aramanın gürültü etkisi. Tek ortak
+kaymayla eşiği geçen oturum 7 (tur5) ve 6 (POS). İki referansın uyuştuğu ve ikisinin de |r| ≥ 0,4 olduğu 10 oturum
+var, ama kaymaları −10 ile +98 kare arasında dağınık. Okuma kuralına göre "ortak tepe yok, POS da düşük": PhysDrive
+RGB kırpıntılarında etiketle zaman eşleşmesi kurulamıyor. PhysDrive eğitimde kullanılmayacak, yalnız zor koşul test
+kümesi olarak kalacak. [Sonuç](../results/derin_ogrenme/physdrive_kayma_tarama/SONUCLAR.md)
