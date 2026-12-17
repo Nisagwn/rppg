@@ -156,12 +156,16 @@ def main():
             t = np.array([r["t"] for r in log]) if log else np.zeros(0)
             hr = np.array([r["hr"] for r in log]) if log else np.zeros(0)
             m = (t >= 10) & (t <= dur - 1)
+            # v20+: t_dalga = ölçülen model dalgasının gerçek sonu (model geriden gelir); referans o pencereye göre
+            td = np.array([r.get("t_dalga", r["t"]) for r in log]) if log else np.zeros(0)
             if m.sum():
-                ref = gt_window_hr(c["gt"], c["s0"] + t[m] - 5, 10.0)
+                ref = gt_window_hr(c["gt"], c["s0"] + td[m] - 5, 10.0)
                 err = np.abs(hr[m] - ref)
                 app_mae, app_5 = float(err.mean()), float((err <= 5).mean() * 100)
+                app_mae_t = float(np.abs(hr[m] - gt_window_hr(c["gt"], c["s0"] + t[m] - 5, 10.0)).mean())
+                gecikme = float(np.median(t[m] - td[m]))
             else:
-                app_mae = app_5 = float("nan")
+                app_mae = app_5 = app_mae_t = gecikme = float("nan")
 
             pref = gt_window_hr(c["gt"], c["s0"] + np.arange(5, dur - 4), 10.0)
             py_mae = float("nan")
@@ -176,6 +180,7 @@ def main():
 
             row = {k: c[k] for k in ("kaynak", "ad", "kamera", "durum")}
             row.update({"pencere": int(m.sum()), "uygulama_MAE": app_mae, "uygulama_≤5BPM%": app_5,
+                        "uygulama_MAE_gosterim_ani": app_mae_t, "gecikme_s": gecikme,
                         "python_MAE": py_mae, "referans_ort": float(np.mean(pref)),
                         "yuz_kare%": yuz * 100, "tespit%": tespit * 100,
                         **{f"sn_{g}": n for g, n in kapi.items()},
