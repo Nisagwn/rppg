@@ -15,7 +15,7 @@
 //
 // Chrome yolu: CHROME ortam değişkeni ya da Windows/Linux/macOS varsayılanları.
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
@@ -60,9 +60,10 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const freePort = () => new Promise((r) => { const s = createServer().listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => r(p)); }); });
 const port = server.address().port, debugPort = await freePort();
 
+const profile = mkdtempSync(join(tmpdir(), "rppg-"));   // her koşuda ~90 MB; sonda silinir
 const proc = spawn(chrome, [
   "--headless=new", "--disable-gpu",   // GPU kullanılmaz: model zaten WebAssembly (wasm) arka ucunda çalışır
-  `--remote-debugging-port=${debugPort}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "rppg-"))}`,
+  `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`,
   "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${video}`,
   "--autoplay-policy=no-user-gesture-required", "--window-size=412,915", "--no-first-run", "--no-default-browser-check",
   `${args.url || `http://127.0.0.1:${port}/index.html`}?autotest=${mode}${args.kamera ? `&kamera=${args.kamera}` : ""}${args.yontem ? `&yontem=${args.yontem}` : ""}${args.params ? `&${args.params}` : ""}`,
@@ -134,6 +135,8 @@ ws.close();
 if (process.platform === "win32") spawnSync("taskkill", ["/PID", String(proc.pid), "/T", "/F"]);
 else proc.kill();
 server.close();
+// Chrome kapanırken dosyaları kısa süre kilitli tutabilir: birkaç kez dene (silinemezse test sonucu etkilenmez)
+try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch { /* geçici klasör */ }
 
 const last = log.slice(-15).map((r) => r.hr).sort((a, b) => a - b);
 const median = last[Math.floor(last.length / 2)];
