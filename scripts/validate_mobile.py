@@ -137,6 +137,8 @@ def main():
             except subprocess.TimeoutExpired:
                 print(f"  ! {c['ad']}: tarayıcı zaman aşımı")
             log = json.load(open(logf)) if os.path.exists(logf) else []
+            if log:   # saniyelik uygulama sonuçları (işaretli hata / zamanlama analizi için)
+                json.dump(log, open(os.path.join(a.out, "teshis", c["ad"] + "_log.json"), "w"))
             # teşhis: ısınmadan sonra (t >= 10) yüz kutusu olan karelerin oranı ve ölçümün durduğu saniyeler
             diag = [r for r in (json.load(open(diagf)) if os.path.exists(diagf) else []) if r["t"] >= 10]
             nfr = sum(r["frames"] for r in diag)
@@ -144,6 +146,11 @@ def main():
             tries = sum(r["tries"] for r in diag)
             tespit = sum(r["hits"] for r in diag) / tries if tries else float("nan")
             kapi = {g: sum(r["gate"] == g for r in diag) for g in ("yuz_yok", "isinma", "model_isinma", "olcum")}
+            # model hattı: saniyedeki kare, çıkarım süresi, pencere sayaçları (v19+; eski sürümde alanlar yok)
+            fps_med = float(np.median([r["frames"] for r in diag])) if diag else float("nan")
+            ms = [r["model_ms"] for r in diag if r.get("model_ms")]
+            model_ms = float(np.median(ms)) if ms else float("nan")
+            win = {k: (diag[-1].get(k, float("nan")) if diag else float("nan")) for k in ("run", "jump", "nomem", "gap")}
 
             # uygulama: t anındaki ölçüm son 10 s'yi kapsar -> pencere merkezi t - 5
             t = np.array([r["t"] for r in log]) if log else np.zeros(0)
@@ -171,7 +178,8 @@ def main():
             row.update({"pencere": int(m.sum()), "uygulama_MAE": app_mae, "uygulama_≤5BPM%": app_5,
                         "python_MAE": py_mae, "referans_ort": float(np.mean(pref)),
                         "yuz_kare%": yuz * 100, "tespit%": tespit * 100,
-                        **{f"sn_{g}": n for g, n in kapi.items()}})
+                        **{f"sn_{g}": n for g, n in kapi.items()},
+                        "kare_sn": fps_med, "model_ms": model_ms, **{f"pencere_{k}": v for k, v in win.items()}})
             rows.append(row)
             if diag:   # tarayıcı hiç kayıt vermediyse (açılamadı / bağlantı koptu) sonraki koşuda yeniden denenir
                 json.dump(row, open(rowf, "w", encoding="utf-8"), ensure_ascii=False)
