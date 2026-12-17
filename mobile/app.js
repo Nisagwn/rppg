@@ -330,7 +330,7 @@ function analyze() {
   const dc = state.dc;
   state.diag.push({ t: state.t0 === null || !state.samples.length ? 0 : state.samples[state.samples.length - 1].t - state.t0,
     frames: dc.frames, face: dc.face, tries: dc.tries, hits: dc.hits, qmax: Math.round(dc.qmax), gate: reason || "olcum",
-    det: state.detector, pico: dc.pico, yunet: dc.yunet, det_ms: Math.round(fd.ms), model: selectedModel.key, model_ms: dl.ms });
+    det: state.detector, pico: dc.pico, yunet: dc.yunet, det_ms: Math.round(fd.ms), model: selectedModel.key, model_ms: dl.ms, ...dl.win });
   if (state.diag.length > 3600) state.diag.shift();
   state.dc = { frames: 0, face: 0, tries: 0, hits: 0, qmax: 0, pico: 0, yunet: 0 };
 }
@@ -481,7 +481,8 @@ const QUICK_SEC = 20, REC_SEC = 60, QUICK_KEEP_SEC = 75, QUICK_MIN_LUMA = 45, QU
 const quick = { on: false, phase: "", queue: [], t0: null, total: 0, sec: QUICK_SEC, record: false, t0Epoch: 0, refSamples: [] };
 window.__rppgQuick = quick; // tarayıcı testleri için
 const dl = { model: selectedModel.key, worker: null, ready: false, failed: "", busy: false, gen: 0, frames: [], t0: null, nextK: null,
-  acc: new Map(), ms: 0, canvas: null, box: null, boxT: 0, boxUpdates: 0 };
+  acc: new Map(), ms: 0, canvas: null, box: null, boxT: 0, boxUpdates: 0,
+  win: { run: 0, jump: 0, nomem: 0, gap: 0 } };   // teşhis: model pencereleri çalıştı / geride kalıp atlandı / bellekte yok / boşluk
 window.__rppgDl = dl; // tarayıcı testleri için
 
 // Arka uç: wasm (işlemci) ya da WebGPU (ekran kartı). İlk açılışta WebGPU varsa ikisi de aynı kısa denemeyle ölçülür
@@ -600,12 +601,14 @@ function dlSchedule() {
   if (dl.nextK === null) dl.nextK = Math.max(DL_T, Math.ceil((F[0].t - dl.t0) * DL_FS) + DL_T);
   if (kLast < dl.nextK) return;
   const kEnd = kLast - dl.nextK > DL_HOP ? kLast : dl.nextK;   // geride kaldıysa en yeniye atla
+  if (kEnd !== dl.nextK) dl.win.jump++;
   const k0 = kEnd - DL_T, T = DL_T + 1;
   dl.nextK = kEnd + DL_HOP;
-  if (dl.t0 + k0 / DL_FS < F[0].t) return;                   // pencerenin başı artık bellekte yok
+  if (dl.t0 + k0 / DL_FS < F[0].t) { dl.win.nomem++; return; }  // pencerenin başı artık bellekte yok
   // 30 fps ızgaraya enterpolasyon planı burada (yalnızca zaman damgaları), tensörün doldurulması worker'da (dl_pack.js)
   const plan = planWindow(F, dl.t0, k0, T, DL_FS, DL_MAX_GAP);
-  if (!plan) return;                                          // yüz kayboldu / kare atlandı: bu pencereyi geç
+  if (!plan) { dl.win.gap++; return; }                        // yüz kayboldu / kare atlandı: bu pencereyi geç
+  dl.win.run++;
   const px = F.slice(plan.lo, plan.hi + 1).map((f) => f.px);  // ~162 kırpıntı (~2.5 MB) kopyalanır, kareler bellekte kalır
   dl.busy = true;
   if (dl.proto < 2) {                                         // sürüm geçişi: önbellekten eski worker geldi
