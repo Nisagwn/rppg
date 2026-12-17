@@ -4,6 +4,11 @@
 Fırat Üniversitesi, Yazılım Mühendisliği Bölümü  
 E-posta: 230541066@firat.edu.tr
 
+> **Bu taslağın yerini 17 Aralık 2026'da [`makale.docx`](makale.docx) aldı** (örnek dönem makalesinin biçiminde; üreteç
+> `scripts/makale_docx.js`, sayılar `results/makale/`). Yeni sürümde: kişi düzeyinde %95 GA ve Bland–Altman, v20 uygulama
+> doğrulaması ve zaman kayması bulgusu (günlük 3.25), kalan hata analizi (3.26); 5. tur eğitim verisine PURE eklendi (eski metin
+> yalnız MCD + UBFC diyordu); bant geçiren süzgeç 0,7–3,5 Hz olarak düzeltildi. Aşağıdaki metin arşiv içindir.
+>
 > **Çalışma taslağı v0.1 — 14 Aralık 2026.** Bu belge makalenin ilk bilimsel taslağıdır; dergi/konferans şablonu değildir. Örnek dönem makalesinin bölüm sırası izlenmiştir. Metinde yalnızca proje kayıtlarında doğrulanabilen iddialar kullanılmıştır. Köşeli parantezli `[TAMAMLANACAK]` notları, sonuç veya kaynak eklenmeden önce kapatılmalıdır. Sağlık tanısı iddiası yoktur.
 
 ## Öz

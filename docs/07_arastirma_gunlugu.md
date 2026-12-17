@@ -483,3 +483,14 @@ PPG + SNR), tur5 + Viterbi ve modelden bağımsız POS. [Sonuç](../results/zor_
   koşul 7 `bas_hareketi`).
 - Telefon hızı için `scripts/telefon_teshis_ozet.py` eklendi: telefonlardan indirilen `rppg_teshis_*.json`
   dosyalarından cihaz başına model süresi, kare hızı, ölçüm kapısı ve oksimetre farkı. Gerçek telefon ölçümü henüz yok.
+
+### 3.27 Makale istatistikleri: kişi düzeyinde GA ve Bland–Altman (17 Aralık 2026)
+
+`scripts/makale_istatistik.py` (tur5 `last.pth` + Viterbi; uygulama v20 `t_dalga` eşleştirmesiyle). Video ortalaması
+önceki raporları birebir yeniden üretti (ana 1,10, telefon/USB 1,64). Kişi başına MAE ve kişiler üzerinden küme
+bootstrap %95 GA: ana test 1,23 [0,69–1,91] (18 kişi), telefon/USB 1,69 [1,06–2,46] (10 kişi), uygulama 1,78
+[0,84–3,21] (10 kişi). Pearson r 0,984 / 0,955 / 0,947. Bland–Altman sapması +0,25 / −0,12 / −0,08 BPM (sistematik
+sapma yok); uyum sınırları ±5,3 / ±7,5 / ±8,9 BPM (pencereler bağımsız sayıldığından iyimser). Ana testte UBFC 1,70,
+MCD önden 0,86 BPM. Not: pencere ortalaması video ortalamasından farklıdır (ana test 0,93 / 1,10); karşılaştırmalarda
+video ortalaması kullanılır. Makale: [`docs/makale.docx`](makale.docx) (üreteç `scripts/makale_docx.js`),
+[istatistikler](../results/makale/SONUCLAR.md).
