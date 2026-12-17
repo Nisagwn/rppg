@@ -464,3 +464,22 @@ saniyelerde aynı model, uygulama kutusuyla hazırlanmış kırpıntılarda çev
 
 [İlk ölçüm ve fark](../results/mobil_dogrulama_v19/FARK.md) · [hop 80](../results/mobil_dogrulama_v20_hop80/SONUCLAR.md) ·
 [hop 40](../results/mobil_dogrulama_v20_hop40/SONUCLAR.md)
+
+### 3.26 Kalan hata nereden geliyor: etiket temiz, model belirli koşullarda zorlanıyor (17 Aralık 2026)
+
+`scripts/zor_kesit_teshis.py`: 3.25'teki 60 MCD kesiti (30–70 s, uygulama kutusu), pencere başına etiket (parmak
+PPG + SNR), tur5 + Viterbi ve modelden bağımsız POS. [Sonuç](../results/zor_kesitler/SONUCLAR.md)
+
+- 1800 pencerenin 125'inde (%6,9) |model − etiket| > 5 BPM. Hatalı pencerelerin 96'sı **model**, 29'u etiket şüpheli
+  (etiket SNR < 0 dB ya da model ve POS birbirine yakın ama etiketten uzak); **harmoniğe kilitlenme hiç yok**.
+  Toplam mutlak hatanın %50'si model sınıfındaki, %13'ü etiket şüpheli pencerelerden.
+- **Tek kişi (1097) toplam hatanın %44'ü**, ardından 1113 (%17) ve 1115 (%11). 1097'de etiket temiz (SNR medyanı
+  ~8 dB) ama POS da tutarsız: görüntüdeki nabız sinyali zayıf. Önden webcam iyi (0,7 BPM); telefon/yan kamerada
+  baş kameraya dönük, saç yanağı örtüyor, bir karede el çenede, belirgin makyaj (gözlem, ölçülmedi). Parlaklık,
+  doyma, karanlık piksel oranı hatayla ilişkili değil (Spearman p > 0,1); kare farkı ters yönde zayıf ilişkili.
+- Yorum: kalan hata etiketten değil, modelin dönük baş / kısmi örtülme koşullarındaki zayıflığından geliyor ve
+  birkaç kişide toplanıyor. Test kümesi 10 kişi olduğundan ortalamalar kişi düzeyinde oynak; makalede kişi
+  düzeyinde aralık verilmeli. Model tarafında hedef: yan açı ve kısmi örtülme içeren eğitim verisi (kendi kayıtlar,
+  koşul 7 `bas_hareketi`).
+- Telefon hızı için `scripts/telefon_teshis_ozet.py` eklendi: telefonlardan indirilen `rppg_teshis_*.json`
+  dosyalarından cihaz başına model süresi, kare hızı, ölçüm kapısı ve oksimetre farkı. Gerçek telefon ölçümü henüz yok.
