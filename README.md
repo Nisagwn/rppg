@@ -14,7 +14,14 @@ sinyal işlemeyle başlayıp derin öğrenmeye uzanıyor; sonunda telefonun tara
 
 ---
 
-## Güncel durum — 16 Aralık 2026
+## Güncel durum — 17 Aralık 2026
+
+**Uygulama v20: uygulamanın hatası çevrimdışı modele indi.** Aynı 60 MCD kesitinde uygulama 4,28, aynı model
+çevrimdışı 1,74 BPM ölçülüyordu. Saniyelik kayıtlar, uygulamanın gösterdiği nabzın ~2,2 s önceki pencereye ait
+olduğunu gösterdi (model 80 karede bir çalışıyor). Sonuç artık ait olduğu zamanla kaydediliyor; doğru eşleştirmeyle
+uygulama **1,78**, çevrimdışı 1,72 BPM. Model hızlıysa 40 karede bir çalışıyor (gecikme 2,2 → 1,8 s).
+[Araştırma günlüğü 3.25](docs/07_arastirma_gunlugu.md) · [ölçüm](results/mobil_dogrulama_v20_hop80/SONUCLAR.md)
+
 
 **PhysDrive ile eğitim kapatıldı.** Önceki PhysDrive denemeleri etiket hizası ölçülmeden yapılmıştı. 16 Aralık'ta
 her oturumda etiket kayması tur5 ile ölçüldü: 238 eğitim/doğrulama oturumunun yalnız 11'i ölçütleri geçti, GPU
@@ -28,7 +35,7 @@ bulamıyor. PhysDrive yalnız zor koşul test kümesi olarak kalacak
 başlangıç ağırlıklarında kaldı (18,84 BPM). Bu ağırlıkların test hatası, değerlendirilebilen 38 oturumda
 12,02 BPM oldu. [Eğitim geçmişi ve Kaggle defterleri](docs/07_arastirma_gunlugu.md#kasım-2026-eğitim-kayıtları)
 
-**Uygulamanın varsayılanı hâlâ 5. tur FactorizePhys (tur5), sürüm v19.** Son deneyler mevcut modelin yerine
+**Uygulamanın varsayılanı hâlâ 5. tur FactorizePhys (tur5), sürüm v20.** Son deneyler mevcut modelin yerine
 geçecek bir iyileşme göstermedi. [Mevcut model](https://nisagwn.github.io/rppg/?model=tur5) ve
 [PURE S1 adayı](https://nisagwn.github.io/rppg/?model=pure) ayrı bağlantılardan denenebilir. Yalnız işlemciyle
 çalıştırmak için bağlantıya `&ep=wasm` ekleyin.

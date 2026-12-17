@@ -435,3 +435,32 @@ kaymayla eşiği geçen oturum 7 (tur5) ve 6 (POS). İki referansın uyuştuğu 
 var, ama kaymaları −10 ile +98 kare arasında dağınık. Okuma kuralına göre "ortak tepe yok, POS da düşük": PhysDrive
 RGB kırpıntılarında etiketle zaman eşleşmesi kurulamıyor. PhysDrive eğitimde kullanılmayacak, yalnız zor koşul test
 kümesi olarak kalacak. [Sonuç](../results/derin_ogrenme/physdrive_kayma_tarama/SONUCLAR.md)
+
+### 3.25 Uygulama ile çevrimdışı arasındaki fark: sonuç ~2,2 s geriden geliyor (17 Aralık 2026)
+
+Soru: uygulamadaki ~3–4 BPM ile çevrimdışı ~1,1–1,6 BPM arasındaki fark nereden geliyor (3.14, 3.18'de takipçi ve
+yüz kutusu elenmişti)? v19 + tur5, 60 MCD kesiti (10 kişi × 3 kamera × 2 durum, 30–70 s), sahte kamera; aynı
+saniyelerde aynı model, uygulama kutusuyla hazırlanmış kırpıntılarda çevrimdışı (`scripts/mobil_fark_analizi.py`).
+
+- **İlk ölçüm:** uygulama 4,28, çevrimdışı 1,74 BPM (p = 3·10⁻⁹). Model pencerelerinin hiçbiri atlanmıyordu (yeni
+  teşhis sayaçları). En kötü kesitler makine yüklüyken ölçülmüştü (17–23 kare/sn, model 2–3 s); makine boşken
+  aynı 12 kesit 2,9–20,1 → 1,3–3,4 BPM. Yavaş cihazda hata patlıyor.
+- **Asıl neden zamanlama:** saniyelik kayıtlarda 14/14 kesitte uygulamanın sonucu, yazıldığı andan 2–4 s önceki
+  pencereye ait (ortalama 2,75 s; işaretli hata +0,2 BPM, sabit sapma yok). Model 80 karede bir çalışıyor ve dalganın
+  kenarındaki düşük ağırlıklı yarım saniye atılıyor; sonuç ise en son karenin zamanına yazılıyordu.
+- **Düzeltme (v20):** uygulama her sonucun ait olduğu zamanı (`t_dalga`, model dalgasının sonu) kaydediyor;
+  `validate_mobile.py` referansı ona göre seçiyor. 60 kesitte (makine boş; model > 800 ms olan 5 kesit yeniden
+  ölçüldü) uygulama **1,78**, çevrimdışı 1,72 BPM; telefon 2,49 / 2,49 (p = 0,47), USB 2,05 / 1,98 (p = 0,57),
+  önden 0,82 / 0,68 (p = 0,015). Kalan büyük hatalar (1097 telefon/USB, 12–20 BPM) çevrimdışında da var.
+- **hop 40 / 80:** doğru pencereyle fark yok (1,94 / 1,78, p = 0,79); gösterim anına göre hata 2,89 → 2,75
+  (p < 0,001; üç kamerada da), gecikme 2,20 → 1,83 s. Gecikmenin ~1,2 s'si adımdan bağımsız. Uygulamada uyarlamalı:
+  model ≤ 600 ms ise 40, değilse 80 (`?hop=` elle).
+- **Yorum:** uygulamanın tahmini çevrimdışı modelle neredeyse aynı doğrulukta; önceki 3–4 BPM'nin çoğu
+  değerlendirmedeki zaman eşleşmesinden ve yükten geliyordu. Gösterilen nabız doğası gereği ~7 s önceki anın
+  (10 s pencere ortası + ~2 s) nabzı; oksimetreyle anlık karşılaştırmada bu hesaba katılmalı. Telefonlardan
+  `model_ms` toplanması önemli: yavaş cihazda hata büyüyor.
+- Ders: doğrulama betiği her kesitte ~90 MB'lık Chrome profilini silmiyordu; 159 koşuda 14 GB birikip diski
+  doldurdu (`e2e.mjs` düzeltildi). Ölçüm sırasında makinede başka iş çalıştırılmamalı.
+
+[İlk ölçüm ve fark](../results/mobil_dogrulama_v19/FARK.md) · [hop 80](../results/mobil_dogrulama_v20_hop80/SONUCLAR.md) ·
+[hop 40](../results/mobil_dogrulama_v20_hop40/SONUCLAR.md)
