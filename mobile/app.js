@@ -37,7 +37,7 @@ const els = {
   plotBvp: $("plot-bvp"), plotSpec: $("plot-spec"), plotHist: $("plot-hist"),
 };
 const params = new URLSearchParams(location.search);
-const VERSION = "v19";
+const VERSION = "v20";
 const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
@@ -330,7 +330,7 @@ function analyze() {
   const dc = state.dc;
   state.diag.push({ t: state.t0 === null || !state.samples.length ? 0 : state.samples[state.samples.length - 1].t - state.t0,
     frames: dc.frames, face: dc.face, tries: dc.tries, hits: dc.hits, qmax: Math.round(dc.qmax), gate: reason || "olcum",
-    det: state.detector, pico: dc.pico, yunet: dc.yunet, det_ms: Math.round(fd.ms), model: selectedModel.key, model_ms: dl.ms, ...dl.win });
+    det: state.detector, pico: dc.pico, yunet: dc.yunet, det_ms: Math.round(fd.ms), model: selectedModel.key, model_ms: dl.ms, hop: dlHopLive(), ...dl.win });
   if (state.diag.length > 3600) state.diag.shift();
   state.dc = { frames: 0, face: 0, tries: 0, hits: 0, qmax: 0, pico: 0, yunet: 0 };
 }
@@ -363,7 +363,7 @@ function analyzeStep() {
   els.progressWrap.hidden = true;
 
   const t = valid.map((s) => s.t), rgb = valid.map((s) => s.rgb);
-  let res;
+  let res, tData = tEnd;                         // tData: ölçülen pencerenin gerçek sonu (model dalgası geriden gelir)
   if (state.mode === "face" && state.method === "ai" && !dl.failed) {
     const ser = dlSeries(WIN_SEC), dspan = ser ? ser.t[ser.t.length - 1] - ser.t[0] : 0;
     if (dspan < MIN_SEC) {                         // model dalgası henüz 8 s'ye ulaşmadı
@@ -374,6 +374,7 @@ function analyzeStep() {
     }
     const bvp = preprocessBvp(ser.x);
     res = { bvp, spec: spectrumBpm(bvp) };
+    tData = ser.t[ser.t.length - 1];
   } else if (state.mode === "face") {
     res = analyzeWindow(t, rgb, { method: "pos" });
   } else {                                          // parmak: G ve R kanalından SNR'si yüksek olan
@@ -401,7 +402,7 @@ function analyzeStep() {
   setStatus((conf < 0.4 ? "Hareket algılandı — sabit durun" : hint ? `${label} · ${hint}` : label) + fallback,
     conf < 0.4 ? "fair" : level);
 
-  state.log.push({ t: tEnd - state.t0, hr, snr, conf, reliable, mode: state.mode, method: methodName(), cam: camName(), lock: state.camLock || "-" });
+  state.log.push({ t: tEnd - state.t0, t_dalga: +(tData - state.t0).toFixed(2), hr, snr, conf, reliable, mode: state.mode, method: methodName(), cam: camName(), lock: state.camLock || "-" });
   state.lastBvp = res.bvp;
   els.csv.disabled = els.raw.disabled = false;
   els.reset.disabled = false;
@@ -470,6 +471,12 @@ function drawSpectrum(c, p, hr) {
 // pencereden 160 örneklik nabız dalgası verir; pencereler yarı örtüşür (80 kare ≈ 2.7 s'de bir) ve Hann
 // ağırlıklarıyla birleştirilir. Sonuç klasik hattaki gibi detrend + bant geçiren + spektrum + takipten geçer.
 const DL_SIZE = 72, DL_T = 160, DL_HOP = 80, DL_FS = 30, DL_BOX = 1.5, DL_KEEP_SEC = 12, DL_MAX_GAP = 0.35;
+// Canlı ölçümde model adımı (kare). 40 kare sonucu tazeler (60 MCD kesitinde gösterim anı hatası 2.89 -> 2.75 BPM,
+// p < 0.001; doğru pencereyle doğruluk aynı), ama çıkarım yükü 2 kat: model yavaşsa (> 600 ms) 80'e dönülür.
+// ?hop=N elle sabitler.
+const DL_HOP_PARAM = Number(params.get("hop")) ? Math.min(160, Math.max(20, Number(params.get("hop")))) : 0;
+const DL_HOP_FAST = 40, DL_SLOW_MS = 600;
+const dlHopLive = () => DL_HOP_PARAM || (dl.ms > DL_SLOW_MS ? DL_HOP : DL_HOP_FAST);
 // Kırpma kutusu eğitimdeki gibi (rPPG-Toolbox: 30 karede bir yüz bulma, arada sabit) ~1 s sabit tutulur. Her karede
 // kayan kutu, modelin görmediği yapay bir hareket ekler. Yüz kutunun %20'sinden fazla kayarsa beklemeden güncellenir.
 const DL_BOX_SEC = 1.0, DL_BOX_MOVE = 0.2;
@@ -600,10 +607,11 @@ function dlSchedule() {
   const F = dl.frames, kLast = Math.floor((F[F.length - 1].t - dl.t0) * DL_FS);
   if (dl.nextK === null) dl.nextK = Math.max(DL_T, Math.ceil((F[0].t - dl.t0) * DL_FS) + DL_T);
   if (kLast < dl.nextK) return;
-  const kEnd = kLast - dl.nextK > DL_HOP ? kLast : dl.nextK;   // geride kaldıysa en yeniye atla
+  const hop = dlHopLive();
+  const kEnd = kLast - dl.nextK > hop ? kLast : dl.nextK;   // geride kaldıysa en yeniye atla
   if (kEnd !== dl.nextK) dl.win.jump++;
   const k0 = kEnd - DL_T, T = DL_T + 1;
-  dl.nextK = kEnd + DL_HOP;
+  dl.nextK = kEnd + hop;
   if (dl.t0 + k0 / DL_FS < F[0].t) { dl.win.nomem++; return; }  // pencerenin başı artık bellekte yok
   // 30 fps ızgaraya enterpolasyon planı burada (yalnızca zaman damgaları), tensörün doldurulması worker'da (dl_pack.js)
   const plan = planWindow(F, dl.t0, k0, T, DL_FS, DL_MAX_GAP);
