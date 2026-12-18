@@ -127,7 +127,8 @@ def list_videos(root, min_face=0.5):
 
 
 SPEED = (0.8, 1.25)  # hız artırma aralığı (--speed); >1 nabzı hızlandırır
-MAX_SPAN = int(np.ceil(CHUNK * SPEED[1])) + 1  # en hızlı artırmada gereken kare sayısı
+CLIP = CHUNK  # eğitim kesiti uzunluğu (--clip); yalnızca FacePhys gibi uzunluktan bağımsız modellerde değişir
+MAX_SPAN = int(np.ceil(CLIP * SPEED[1])) + 1  # en hızlı artırmada gereken kare sayısı
 
 
 def is_val(person):
@@ -225,19 +226,19 @@ class ChunkSampler:
         v = self.vids[rng.choice(len(self.vids), p=self.p)]
         frames, bvp, ok = self._frames(v)
         speed = rng.uniform(*SPEED) if rng.random() < 0.5 else 1.0
-        span = min(int(np.ceil(CHUNK * speed)) + 1, len(frames))
+        span = min(int(np.ceil(CLIP * speed)) + 1, len(frames))
         s = rng.integers(0, len(frames) - MAX_SPAN + 1) if len(frames) >= MAX_SPAN else 0
         s = min(s, len(frames) - span)
         clip = np.zeros((MAX_SPAN,) + frames.shape[1:], dtype=np.uint8)
         n = min(MAX_SPAN, len(frames) - s)
         clip[:n] = frames[s:s + n]
         lab = np.asarray(bvp[s:s + span], dtype=np.float32)
-        pos = np.minimum(np.arange(CHUNK) * speed, span - 1.001)
+        pos = np.minimum(np.arange(CLIP) * speed, span - 1.001)
         lab = np.interp(pos, np.arange(len(lab)), lab)  # zaman ekseninde yeniden örnekle -> nabız speed katı
         prm = np.array([speed, span, rng.random() < 0.5, rng.uniform(0.8, 1.2)], dtype=np.float32)
         sd = lab.std()
         if sd < 1e-6 or ok[s:s + span].mean() < 0.8:  # etiketin kötü olduğu bölüm (sensör kayması vb.)
-            return clip, np.full(CHUNK, np.nan, dtype=np.float32), prm
+            return clip, np.full(CLIP, np.nan, dtype=np.float32), prm
         return clip, ((lab - lab.mean()) / sd).astype(np.float32), prm
 
     def batch(self, bs, seed):
@@ -247,12 +248,12 @@ class ChunkSampler:
 
 
 def gpu_augment(clips_u8, prm, device):
-    """[B,MAX_SPAN,72,72,3] uint8 + [B,4] (hız, gerçek uzunluk, çevir, parlaklık) -> [B,3,CHUNK+1,72,72] float.
+    """[B,MAX_SPAN,72,72,3] uint8 + [B,4] (hız, gerçek uzunluk, çevir, parlaklık) -> [B,3,CLIP+1,72,72] float.
     Toolbox gibi son kare tekrarlanır (model içinde diff alınır)."""
     import torch
     x = torch.as_tensor(clips_u8, device=device).float()
     prm = torch.as_tensor(prm, device=device)
-    t = torch.arange(CHUNK, device=device, dtype=torch.float32)
+    t = torch.arange(CLIP, device=device, dtype=torch.float32)
     out = []
     for i in range(x.shape[0]):
         pos = torch.clamp(t * prm[i, 0], max=prm[i, 1] - 1.001)
@@ -469,17 +470,21 @@ def main():
     ap.add_argument("--hr-balance", type=float, default=0.0, metavar="K",
                     help="nabız aralığına göre dengeli örnekleme: seyrek nabızlı (ör. egzersiz sonrası 120+) videolar "
                          "en fazla K kat sık seçilir (ör. 3); 0: kapalı")
+    ap.add_argument("--clip", type=int, default=CHUNK, help="eğitim kesiti (kare); facephys için ör. 320")
     a = ap.parse_args()
     if a.seed:
         torch.manual_seed(a.seed)
         np.random.seed(a.seed)
-    global CLEAN, PHONE_AUG, SOURCE_WEIGHTS, VAL_VITERBI, SPEED, MAX_SPAN, HR_BALANCE, BOX_JITTER, VAL_SOURCES
+    global CLEAN, PHONE_AUG, SOURCE_WEIGHTS, VAL_VITERBI, SPEED, MAX_SPAN, HR_BALANCE, BOX_JITTER, VAL_SOURCES, CLIP
     CLEAN = not a.no_clean
     PHONE_AUG = a.phone_aug
     SOURCE_WEIGHTS = {k: float(x) for k, x in (kv.split("=") for kv in a.source_weights.split(",") if kv)}
     VAL_VITERBI = a.val_viterbi
     SPEED = (a.speed[0], a.speed[1])
-    MAX_SPAN = int(np.ceil(CHUNK * SPEED[1])) + 1
+    if a.clip != CHUNK and a.arch != "facephys":
+        raise SystemExit(f"--clip yalnızca facephys içindir ({a.arch} {CHUNK} kareye sabit)")
+    CLIP = a.clip
+    MAX_SPAN = int(np.ceil(CLIP * SPEED[1])) + 1
     HR_BALANCE = a.hr_balance
     BOX_JITTER = a.box_jitter
     VAL_SOURCES = {x for x in a.val_sources.split(",") if x}
@@ -500,10 +505,15 @@ def main():
     if not train:
         raise SystemExit("Eğitim verisi yok: önce scripts/dl_prepare.py --mcd N")
 
+    if a.arch == "facephys" and a.scratch:
+        raise SystemExit("facephys yalnızca ince ayar: resmî rastgele başlatma uyarlanmadı")
+    if a.arch == "facephys" and not a.init:
+        from facephys_torch import download
+        a.init = download()
     scratch = a.scratch or (a.arch != "factorizephys" and not a.init)  # MMRPhys'in hazır ağırlığı kodla uyumsuz
     init = None if scratch else (a.init or PRETRAINED)
     model = build_model(device, init, arch=a.arch)
-    loss_fn = LOSSES[a.loss or ("pearson" if a.arch == "factorizephys" else "smoothl1")]
+    loss_fn = LOSSES[a.loss or ("smoothl1" if a.arch == "mmrphys" else "pearson")]
     with_label = a.arch == "mmrphys"  # TSFM eğitimde etiketi kısıt olarak kullanır
     print(f"mimari {a.arch} ({sum(p.numel() for p in model.parameters())} parametre), "
           f"{'rastgele başlatma' if scratch else 'başlangıç ağırlıkları: ' + init}, kayıp {loss_fn.__name__}",

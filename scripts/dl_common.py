@@ -27,7 +27,7 @@ MMRPHYS = os.path.join(ROOT, "external", "MMRPhys")
 MMRPHYS_COMMIT = "2cedee232bac5e18b02d7121ccca7020b851ac22"
 MMR_CONFIG = {"FRAME_NUM": CHUNK, "MD_TYPE": "SNMF_Label", "MD_FSAM": True, "MD_S": 1, "MD_R": 1, "MD_STEPS": 4,
               "MD_INFERENCE": False, "MD_RESIDUAL": True, "TASKS": ["BVP"], "BP_USE_RSP": False, "FS": 30}
-ARCHS = ("factorizephys", "mmrphys")
+ARCHS = ("factorizephys", "mmrphys", "facephys")  # facephys: scripts/facephys_torch.py (yalnızca akademik lisans)
 
 
 def _mmrphys_class():
@@ -48,6 +48,12 @@ def build_model(device, weights=PRETRAINED, dropout=0.1, arch=None, md_config=No
     md_config yalnızca bu model çağrısının ağ ayarlarını değiştirir; global varsayılanlar korunur."""
     import torch
     sd = None
+    arch = arch or ("facephys" if str(weights).endswith(".h5") else None)
+    if arch == "facephys" and (not weights or str(weights).endswith(".h5")):   # resmî Keras ağırlığı ya da rastgele
+        from facephys_torch import FacePhys, load_keras
+        model = load_keras(FacePhys(), weights) if weights else FacePhys()
+        model.arch, model.md_config = arch, {}
+        return model.to(device)
     if weights:
         ck = torch.load(weights, map_location=device, weights_only=True)
         arch = arch or (ck.get("arch") if isinstance(ck, dict) else None)
@@ -61,6 +67,9 @@ def build_model(device, weights=PRETRAINED, dropout=0.1, arch=None, md_config=No
     if arch == "mmrphys":
         model = _mmrphys_class()(frames=CHUNK, md_config=config, in_channels=3, dropout=dropout,
                                  device=device)
+    elif arch == "facephys":
+        from facephys_torch import FacePhys
+        model = FacePhys()
     elif arch == "factorizephys":
         from neural_methods.model.FactorizePhys.FactorizePhys import FactorizePhys
         model = FactorizePhys(frames=CHUNK, md_config=config, in_channels=3, dropout=dropout, device=device)
@@ -116,6 +125,8 @@ def predict_video(model, frames, device, batch=4, hop=CHUNK, flip=False):
     n = len(frames)
     if n < CHUNK:
         return None
+    if getattr(model, "stream", False):
+        return _predict_stream(model, frames, device, flip)
     hop = int(max(1, min(hop, CHUNK)))
     starts = chunk_starts(n, hop)
     out = np.zeros(n, dtype=np.float32)
@@ -138,6 +149,21 @@ def predict_video(model, frames, device, batch=4, hop=CHUNK, flip=False):
                 else:
                     out[s:s + CHUNK] = yy
     return out / wsum if hop < CHUNK else out
+
+
+def _predict_stream(model, frames, device, flip=False):
+    """Nedensel akış modeli (FacePhys): video baştan sona tek geçişte, durum parçadan parçaya taşınarak işlenir."""
+    import torch
+    model.eval()
+    out, state = [], None
+    with torch.no_grad():
+        for s in range(0, len(frames), CHUNK):
+            c = np.asarray(frames[s:s + CHUNK])[None]
+            if flip:
+                c = np.concatenate([c, c[:, :, :, ::-1]])
+            y, state = model.run(model.prepare(to_input(c, device)), state)
+            out.append(y.float().cpu().numpy())
+    return _znorm(np.concatenate(out, 1)).mean(0).astype(np.float32)
 
 
 def _znorm(y):

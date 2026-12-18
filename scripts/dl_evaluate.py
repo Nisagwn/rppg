@@ -242,6 +242,10 @@ def write_report(a, t, info, w, t_clean=None, ref_q=None):
                 "MMRPhys (Joshi ve Cho 2025) **rastgele başlatılarak (sıfırdan)** eğitildi; hiçbir hazır ağırlık "
                 "kullanılmadı")
         loss = "SmoothL1 (standartlaştırılmış tahmin ve etiket; TSFM eğitimde etiketi kısıt olarak kullanır)"
+    elif arch == "facephys":
+        what = ("FacePhys (Wang vd., NeurIPS 2026; FacePhys Academic Community License, https://facephys.com) "
+                + ("resmî RLAP ağırlığından ince ayarlandı" if init else "rastgele başlatılarak eğitildi"))
+        loss = "negatif Pearson"
     else:
         what = "FactorizePhys (rPPG-Toolbox) eğitildi (başlangıç ağırlıkları eğitim günlüğünde)"
         loss = "negatif Pearson"
