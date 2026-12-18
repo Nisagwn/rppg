@@ -517,3 +517,11 @@ video ortalaması MAE; p: eşleştirilmiş Wilcoxon, video / kişi düzeyi, çok
 - **Tek değişken başlangıç değil:** tur5 art arda turlarla çok daha uzun eğitildi ve VIPL görmedi. VIPL'deki C üstünlüğü bu veriden
   gelebilir. Ayrıca VIPL etiketleri tur5 ile hizalandı, yani C'nin etiketlerinde hazır ağırlıktan dolaylı bir iz var.
 - **Mimari (C / 7B):** ana, telefon/USB, VIPL'de kişi düzeyinde fark yok; gece ışığında (DLCN) MMRPhys belirgin iyi. Tek tohum.
+
+### 3.29 Uygulama v21: POS yedeği kaldırıldı (18 Aralık 2026)
+
+- **Neden:** model açılamadığında uygulama POS'a düşüyordu; POS'un telefon/USB hatası 15,63 BPM, aynı testte her videoya sabit
+  81,6 (pencere medyanı) demek 10,04. Güvenilmez sayı göstermek yerine artık "Model açılamadı" deniyor; Durdur + Başlat yeniden dener.
+- **Ölçüm hattı değişmedi**; v20 sonuçları (1,78 BPM) v21'de yeniden ölçülmedi. POS çevrimdışı karşılaştırma yöntemi olarak duruyor.
+- **Sınama:** sabit 84 BPM sentetik yüzde canlı, hızlı ve `--model-hata` (model sunulmaz, sonra geri gelir) koşuları geçti.
+  `data/ornek_ideal.avi` uçtan uca teste uygun değil: nabzı kayıt boyunca 63'ten 91'e çıkıyor, sabit beklenen değer yanıltır.

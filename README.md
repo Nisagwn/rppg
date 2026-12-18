@@ -39,7 +39,8 @@ bulamıyor. PhysDrive yalnız zor koşul test kümesi olarak kalacak
 başlangıç ağırlıklarında kaldı (18,84 BPM). Bu ağırlıkların test hatası, değerlendirilebilen 38 oturumda
 12,02 BPM oldu. [Eğitim geçmişi ve Kaggle defterleri](docs/07_arastirma_gunlugu.md#kasım-2026-eğitim-kayıtları)
 
-**Uygulamanın varsayılanı hâlâ 5. tur FactorizePhys (tur5), sürüm v20.** Son deneyler mevcut modelin yerine
+**Uygulamanın varsayılanı hâlâ 5. tur FactorizePhys (tur5), sürüm v21.** v21'de klasik POS yedeği
+kaldırıldı: model açılamazsa uygulama nabız göstermez. Son deneyler mevcut modelin yerine
 geçecek bir iyileşme göstermedi. [Mevcut model](https://nisagwn.github.io/rppg/?model=tur5) ve
 [PURE S1 adayı](https://nisagwn.github.io/rppg/?model=pure) ayrı bağlantılardan denenebilir. Yalnız işlemciyle
 çalıştırmak için bağlantıya `&ep=wasm` ekleyin.
