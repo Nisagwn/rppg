@@ -494,3 +494,26 @@ sapma yok); uyum sınırları ±5,3 / ±7,5 / ±8,9 BPM (pencereler bağımsız 
 MCD önden 0,86 BPM. Not: pencere ortalaması video ortalamasından farklıdır (ana test 0,93 / 1,10); karşılaştırmalarda
 video ortalaması kullanılır. Makale: [`docs/makale.docx`](makale.docx) (üreteç `scripts/makale_docx.js`),
 [istatistikler](../results/makale/SONUCLAR.md).
+
+### 3.28 7. tur C: FactorizePhys sıfırdan; hazır ağırlık şart görünmüyor (18 Aralık 2026)
+
+FactorizePhys rastgele başlatmayla (`--scratch --lr 1e-3`), 7B ile aynı tarifle eğitildi: MCD + UBFC + PURE + VIPL, 4152 video,
+712 kişi. Tek Kaggle oturumu, 143/150 epoch (süre sınırı); veri hazırlama 98 GB'ta durdu (MCD 2956 video). Son epoch + Viterbi,
+video ortalaması MAE; p: eşleştirilmiş Wilcoxon, video / kişi düzeyi, çoklu karşılaştırma düzeltmesi yok
+(`scripts/tur7c_karsilastir.py`). [Sonuç](../results/derin_ogrenme/kaggle_tur7_C/SONUCLAR.md)
+
+| Test (video / kişi) | C | tur5 | p | PURE hazır | 7B son epoch | p (C / 7B) |
+|---|---:|---:|---:|---:|---:|---:|
+| Ana (28 / 18) | 1,19 | 1,10 | 0,55 / 0,87 | 2,57 | 1,21 | 0,023 / 0,099 |
+| Telefon/USB (28 / 10) | 1,96 | 1,64 | 0,001 / 0,064 | 7,58 | 2,27 | 0,081 / 0,23 |
+| VIPL (282 / 21) | 3,57 | 5,23 | <0,001 / <0,001 | 4,53 | 3,59 | 0,92 / 1,0 |
+| DLCN (152 / 19) | 2,90 | 2,83 | 0,26 / 0,98 | 4,58 | 1,63 | <0,001 / <0,001 |
+| COHFACE (32 / 8) | 1,67 | 1,37 | 0,022 / 0,31 | 9,29 | 1,52 | 0,60 / 1,0 |
+| MMPD (115 / 6) | 12,80 | 12,65 | 0,20 / 0,69 | 13,71 | 13,30 | 0,40 / 0,44 |
+
+- **Hazır ağırlık şart görünmüyor:** ana testte C ile tur5 arasında fark saptanmadı (eşdeğerlik testi değildir). PURE'un hazır
+  ağırlığı tek başına telefon/USB'de 7,58 BPM; aynı ağ bizim veriyle sıfırdan 1,96.
+- **Telefon/USB'de tur5 önde** (7 videoda C > 0,5 BPM kötü, 1'inde iyi); kişi düzeyinde kanıt sınırda. Uygulama modeli değişmedi.
+- **Tek değişken başlangıç değil:** tur5 art arda turlarla çok daha uzun eğitildi ve VIPL görmedi. VIPL'deki C üstünlüğü bu veriden
+  gelebilir. Ayrıca VIPL etiketleri tur5 ile hizalandı, yani C'nin etiketlerinde hazır ağırlıktan dolaylı bir iz var.
+- **Mimari (C / 7B):** ana, telefon/USB, VIPL'de kişi düzeyinde fark yok; gece ışığında (DLCN) MMRPhys belirgin iyi. Tek tohum.

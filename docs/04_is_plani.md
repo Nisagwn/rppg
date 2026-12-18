@@ -64,7 +64,7 @@ Kaggle GPU kotası haftada ~30 saat: haftada en fazla 2 tam eğitim.
 | 3 | 27 Eki–2 Kas | MMRPhys'i eğitim koduna bağlama (`--arch mmrphys`, rastgele başlatma seçeneği). Yalnızca eğitim yapan defter: veriyi HF'ten alır, her veri setinden doğrulama. Yerelde kısa deneme (RTX 3050). Erkenden ONNX dışa aktarma denemesi | `dl_train.py`, `kaggle/egit.ipynb`; MMRPhys ONNX'e çıkıyor mu | ☐ |
 | **Aşama 3 — Ana deneyler** | | | | |
 | 4 | 3–9 Kas | Deney A: FactorizePhys ince ayar, yeni veriyle (yeni verinin etkisi). Deney B: MMRPhys sıfırdan | 2 model + test sonuçları | ☐ |
-| 5 | 10–16 Kas | Deney C: FactorizePhys sıfırdan (ön-eğitimin etkisi). Gerekirse B'nin devamı (sıfırdan eğitim daha uzun sürer) | 3 model karşılaştırması | ☐ |
+| 5 | 10–16 Kas | Deney C: FactorizePhys sıfırdan (ön-eğitimin etkisi). Gerekirse B'nin devamı (sıfırdan eğitim daha uzun sürer) | 3 model karşılaştırması | ☑ C bitti (18 Ara, günlük 3.28) |
 | 6 | 17–23 Kas | Tüm modeller × tüm test kümeleri değerlendirme. Veri seti, kamera, ışık, hareket bazında hata analizi | `results/derin_ogrenme/karsilastirma/SONUCLAR.md` | ☐ |
 | **Aşama 4 — Hatayı düşürme** | | | | |
 | 7–9 | 24 Kas–14 Ara | Kazanan modelde iyileştirme turları (haftada 2 deney): veri artırma (telefon benzeri bozulma, ışık), öğrenme oranı/epoch, TSFM ayarları, kayıp fonksiyonu (Pearson + spektral), veri karışımı oranları | Her tur için tablo; en iyi model | ☐ |

@@ -14,7 +14,11 @@ sinyal işlemeyle başlayıp derin öğrenmeye uzanıyor; sonunda telefonun tara
 
 ---
 
-## Güncel durum — 17 Aralık 2026
+## Güncel durum — 18 Aralık 2026
+
+**Hazır ağırlık şart görünmüyor (7. tur C).** FactorizePhys bizim veriyle sıfırdan eğitildiğinde ana testte **1,19 BPM** verdi
+(tur5: 1,10; fark saptanmadı, p = 0,55). Telefon/USB'de tur5 önde (1,64 / 1,96), uygulama modeli değişmedi.
+[Sonuç](results/derin_ogrenme/kaggle_tur7_C/SONUCLAR.md) · [günlük 3.28](docs/07_arastirma_gunlugu.md)
 
 **Uygulama v20: uygulamanın hatası çevrimdışı modele indi.** Aynı 60 MCD kesitinde uygulama 4,28, aynı model
 çevrimdışı 1,74 BPM ölçülüyordu. Saniyelik kayıtlar, uygulamanın gösterdiği nabzın ~2,2 s önceki pencereye ait
