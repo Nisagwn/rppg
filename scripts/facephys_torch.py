@@ -307,10 +307,14 @@ def check(ref_dir):
 
 def probe(clip, sizes):
     """Bu GPU'ya sığan en büyük küme boyutu ve adım süresi: 'bs saniye' yazar (Kaggle defteri okur)."""
+    import gc
     import time
     for bs in sizes:
+        m = opt = scaler = x = y = None      # önceki denemenin belleği ve tepe sayacı bu ölçüme karışmasın
+        gc.collect()
+        torch.cuda.empty_cache()
+        torch.cuda.reset_peak_memory_stats()
         try:
-            torch.cuda.empty_cache()
             m = load_keras(FacePhys()).cuda().train()
             opt = torch.optim.AdamW(m.parameters(), 1e-6)
             scaler = torch.amp.GradScaler("cuda")
@@ -333,7 +337,6 @@ def probe(clip, sizes):
                 return
         except torch.cuda.OutOfMemoryError:
             print(f"bs {bs}: bellek yetmedi", flush=True)
-        m = opt = x = y = None
     raise SystemExit("hiçbir küme boyutu sığmadı")
 
 
