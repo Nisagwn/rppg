@@ -1,0 +1,449 @@
+grup,video,yöntem,MAE,p5,video_hata
+MCD egzersiz (telefon),1020_IriunWebcam_after,POS (yüz kırpıntısı),17.9770489887004,18.93491124260355,42.30634519000961
+MCD egzersiz (telefon),1020_IriunWebcam_after,POS (yüz kırpıntısı)+Viterbi,19.442045569100625,9.467455621301776,42.30634519000961
+MCD dinlenme (telefon),1020_IriunWebcam_before,POS (yüz kırpıntısı),9.23466383559377,54.11764705882353,0.8643987915174591
+MCD dinlenme (telefon),1020_IriunWebcam_before,POS (yüz kırpıntısı)+Viterbi,6.940558652550246,55.88235294117647,0.8643987915174591
+MCD egzersiz (USB),1020_USBVideo_after,POS (yüz kırpıntısı),14.593685480904764,28.235294117647058,3.302775646620219
+MCD egzersiz (USB),1020_USBVideo_after,POS (yüz kırpıntısı)+Viterbi,11.808174655638007,22.35294117647059,3.302775646620219
+MCD dinlenme (USB),1020_USBVideo_before,POS (yüz kırpıntısı),11.644359176802977,55.88235294117647,0.030100966658054062
+MCD dinlenme (USB),1020_USBVideo_before,POS (yüz kırpıntısı)+Viterbi,4.895935277945163,67.05882352941175,0.030100966658054062
+MCD egzersiz (telefon),1024_IriunWebcam_after,POS (yüz kırpıntısı),11.133539802431326,45.294117647058826,7.903960369708287
+MCD egzersiz (telefon),1024_IriunWebcam_after,POS (yüz kırpıntısı)+Viterbi,4.931416659943467,64.11764705882354,7.903960369708287
+MCD dinlenme (telefon),1024_IriunWebcam_before,POS (yüz kırpıntısı),16.022615039262174,15.384615384615385,6.2775886861104055
+MCD dinlenme (telefon),1024_IriunWebcam_before,POS (yüz kırpıntısı)+Viterbi,14.571841118947718,14.792899408284024,6.2775886861104055
+MCD egzersiz (telefon),1035_IriunWebcam_after,POS (yüz kırpıntısı),7.865919178818699,54.437869822485204,0.09619791122038635
+MCD egzersiz (telefon),1035_IriunWebcam_after,POS (yüz kırpıntısı)+Viterbi,4.2762565323251085,73.96449704142012,0.09619791122038635
+MCD dinlenme (telefon),1035_IriunWebcam_before,POS (yüz kırpıntısı),8.786707654574514,59.06432748538012,3.3517485113744243
+MCD dinlenme (telefon),1035_IriunWebcam_before,POS (yüz kırpıntısı)+Viterbi,5.750731465391396,69.00584795321637,3.3517485113744243
+MCD egzersiz (telefon),1091_IriunWebcam_after,POS (yüz kırpıntısı),27.008889289739482,20.0,41.81370773312557
+MCD egzersiz (telefon),1091_IriunWebcam_after,POS (yüz kırpıntısı)+Viterbi,33.90634708475492,0.0,41.81370773312557
+MCD dinlenme (telefon),1091_IriunWebcam_before,POS (yüz kırpıntısı),21.25779938614218,12.352941176470589,36.00616414549181
+MCD dinlenme (telefon),1091_IriunWebcam_before,POS (yüz kırpıntısı)+Viterbi,19.792801806866446,7.647058823529412,36.00616414549181
+MCD egzersiz (USB),1091_USBVideo_after,POS (yüz kırpıntısı),28.82541132101018,18.93491124260355,9.807901842763982
+MCD egzersiz (USB),1091_USBVideo_after,POS (yüz kırpıntısı)+Viterbi,27.094003354801984,14.201183431952662,9.807901842763982
+MCD dinlenme (USB),1091_USBVideo_before,POS (yüz kırpıntısı),15.40486067928165,31.176470588235293,21.519022434292722
+MCD dinlenme (USB),1091_USBVideo_before,POS (yüz kırpıntısı)+Viterbi,18.321284933995834,14.117647058823529,21.519022434292722
+MCD egzersiz (telefon),1097_IriunWebcam_after,POS (yüz kırpıntısı),21.74005199046007,14.117647058823529,27.29542992330323
+MCD egzersiz (telefon),1097_IriunWebcam_after,POS (yüz kırpıntısı)+Viterbi,21.63455073534804,7.647058823529412,27.29542992330323
+MCD dinlenme (telefon),1097_IriunWebcam_before,POS (yüz kırpıntısı),26.492194124852887,7.100591715976331,30.9401916071119
+MCD dinlenme (telefon),1097_IriunWebcam_before,POS (yüz kırpıntısı)+Viterbi,35.39051552165387,0.0,30.9401916071119
+MCD egzersiz (telefon),1099_IriunWebcam_after,POS (yüz kırpıntısı),20.553382335157966,15.976331360946746,27.91689305982544
+MCD egzersiz (telefon),1099_IriunWebcam_after,POS (yüz kırpıntısı)+Viterbi,19.655109335637235,8.875739644970414,27.91689305982544
+MCD dinlenme (telefon),1099_IriunWebcam_before,POS (yüz kırpıntısı),15.720065629176982,29.761904761904763,43.50670074804907
+MCD dinlenme (telefon),1099_IriunWebcam_before,POS (yüz kırpıntısı)+Viterbi,10.198425051591968,41.66666666666667,43.50670074804907
+MCD egzersiz (USB),1099_USBVideo_after,POS (yüz kırpıntısı),25.652518123759155,10.650887573964498,61.96759907297459
+MCD egzersiz (USB),1099_USBVideo_after,POS (yüz kırpıntısı)+Viterbi,20.45800491051052,8.284023668639055,61.96759907297459
+MCD dinlenme (USB),1099_USBVideo_before,POS (yüz kırpıntısı),16.806396082020576,33.13609467455622,0.9741150322968934
+MCD dinlenme (USB),1099_USBVideo_before,POS (yüz kırpıntısı)+Viterbi,12.41702915398476,31.360946745562128,0.9741150322968934
+MCD egzersiz (telefon),1107_IriunWebcam_after,POS (yüz kırpıntısı),37.63291058711115,17.058823529411764,41.55755161721295
+MCD egzersiz (telefon),1107_IriunWebcam_after,POS (yüz kırpıntısı)+Viterbi,42.74208156257722,6.470588235294119,41.55755161721295
+MCD dinlenme (telefon),1107_IriunWebcam_before,POS (yüz kırpıntısı),22.71162233984618,10.0,20.93663083958667
+MCD dinlenme (telefon),1107_IriunWebcam_before,POS (yüz kırpıntısı)+Viterbi,19.255241564992435,10.588235294117647,20.93663083958667
+MCD dinlenme (USB),1107_USBVideo_before,POS (yüz kırpıntısı),25.46179698941778,16.470588235294116,42.49855720989484
+MCD dinlenme (USB),1107_USBVideo_before,POS (yüz kırpıntısı)+Viterbi,22.994319981542393,8.823529411764707,42.49855720989484
+MCD egzersiz (telefon),1113_IriunWebcam_after,POS (yüz kırpıntısı),15.317192968720029,26.47058823529412,0.12151112094548466
+MCD egzersiz (telefon),1113_IriunWebcam_after,POS (yüz kırpıntısı)+Viterbi,12.561086400917699,27.058823529411764,0.12151112094548466
+MCD dinlenme (telefon),1113_IriunWebcam_before,POS (yüz kırpıntısı),18.349371779534284,11.242603550295858,23.505654592403346
+MCD dinlenme (telefon),1113_IriunWebcam_before,POS (yüz kırpıntısı)+Viterbi,12.751283813902909,18.34319526627219,23.505654592403346
+MCD egzersiz (telefon),1115_IriunWebcam_after,POS (yüz kırpıntısı),22.236139776472005,21.764705882352942,30.990834038448483
+MCD egzersiz (telefon),1115_IriunWebcam_after,POS (yüz kırpıntısı)+Viterbi,24.168342414735815,8.235294117647058,30.990834038448483
+MCD egzersiz (telefon),1149_IriunWebcam_after,POS (yüz kırpıntısı),2.853869864824926,85.11904761904762,0.011533703195141243
+MCD egzersiz (telefon),1149_IriunWebcam_after,POS (yüz kırpıntısı)+Viterbi,1.9743903607756539,91.66666666666666,0.011533703195141243
+MCD dinlenme (telefon),1149_IriunWebcam_before,POS (yüz kırpıntısı),8.231400520605458,64.49704142011834,0.20930008864023364
+MCD dinlenme (telefon),1149_IriunWebcam_before,POS (yüz kırpıntısı)+Viterbi,3.592528292008392,77.51479289940828,0.20930008864023364
+MCD egzersiz (USB),1149_USBVideo_after,POS (yüz kırpıntısı),11.860041790809381,52.071005917159766,1.0476879810766917
+MCD egzersiz (USB),1149_USBVideo_after,POS (yüz kırpıntısı)+Viterbi,3.330327201657179,80.4733727810651,1.0476879810766917
+MCD dinlenme (USB),1149_USBVideo_before,POS (yüz kırpıntısı),10.727910880307997,65.88235294117646,77.21334845421629
+MCD dinlenme (USB),1149_USBVideo_before,POS (yüz kırpıntısı)+Viterbi,2.801365961940787,85.88235294117646,77.21334845421629
+MCD egzersiz (telefon),1020_IriunWebcam_after,FactorizePhys PURE (hazır),8.109303157985659,59.171597633136095,0.47337564608488947
+MCD egzersiz (telefon),1020_IriunWebcam_after,FactorizePhys PURE (hazır)+Viterbi,4.678425149880131,67.45562130177515,0.47337564608488947
+MCD dinlenme (telefon),1020_IriunWebcam_before,FactorizePhys PURE (hazır),5.9209381875064215,78.82352941176471,0.0392095433701769
+MCD dinlenme (telefon),1020_IriunWebcam_before,FactorizePhys PURE (hazır)+Viterbi,2.1980436602077837,88.8235294117647,0.0392095433701769
+MCD egzersiz (USB),1020_USBVideo_after,FactorizePhys PURE (hazır),8.983917677074404,54.70588235294118,9.732433672767058
+MCD egzersiz (USB),1020_USBVideo_after,FactorizePhys PURE (hazır)+Viterbi,4.620065133016997,69.41176470588235,9.732433672767058
+MCD dinlenme (USB),1020_USBVideo_before,FactorizePhys PURE (hazır),8.800545384840339,56.470588235294116,0.0025627812374864334
+MCD dinlenme (USB),1020_USBVideo_before,FactorizePhys PURE (hazır)+Viterbi,4.5439556463109545,64.11764705882354,0.0025627812374864334
+MCD egzersiz (telefon),1024_IriunWebcam_after,FactorizePhys PURE (hazır),9.306699543795784,64.70588235294117,6.555142573477951
+MCD egzersiz (telefon),1024_IriunWebcam_after,FactorizePhys PURE (hazır)+Viterbi,4.596476602776718,71.76470588235294,6.555142573477951
+MCD dinlenme (telefon),1024_IriunWebcam_before,FactorizePhys PURE (hazır),12.53402812581949,28.994082840236686,0.26646636292483095
+MCD dinlenme (telefon),1024_IriunWebcam_before,FactorizePhys PURE (hazır)+Viterbi,7.423325462798603,43.19526627218935,0.26646636292483095
+MCD egzersiz (telefon),1035_IriunWebcam_after,FactorizePhys PURE (hazır),7.866988176683045,72.18934911242604,0.11490350207296274
+MCD egzersiz (telefon),1035_IriunWebcam_after,FactorizePhys PURE (hazır)+Viterbi,3.178078588092559,84.02366863905326,0.11490350207296274
+MCD dinlenme (telefon),1035_IriunWebcam_before,FactorizePhys PURE (hazır),10.478163132569197,58.47953216374269,1.3160156492866548
+MCD dinlenme (telefon),1035_IriunWebcam_before,FactorizePhys PURE (hazır)+Viterbi,3.078055080728454,81.87134502923976,1.3160156492866548
+MCD egzersiz (telefon),1091_IriunWebcam_after,FactorizePhys PURE (hazır),12.642507362596355,55.88235294117647,41.79059088871761
+MCD egzersiz (telefon),1091_IriunWebcam_after,FactorizePhys PURE (hazır)+Viterbi,3.575306543475715,82.35294117647058,41.79059088871761
+MCD dinlenme (telefon),1091_IriunWebcam_before,FactorizePhys PURE (hazır),18.32551023617981,21.764705882352942,24.000165925795557
+MCD dinlenme (telefon),1091_IriunWebcam_before,FactorizePhys PURE (hazır)+Viterbi,13.537277446888947,25.882352941176475,24.000165925795557
+MCD egzersiz (USB),1091_USBVideo_after,FactorizePhys PURE (hazır),21.984639043486325,33.13609467455622,0.19331665906386775
+MCD egzersiz (USB),1091_USBVideo_after,FactorizePhys PURE (hazır)+Viterbi,10.289473295685386,43.786982248520715,0.19331665906386775
+MCD dinlenme (USB),1091_USBVideo_before,FactorizePhys PURE (hazır),6.343200935900977,72.94117647058823,0.012162171658189891
+MCD dinlenme (USB),1091_USBVideo_before,FactorizePhys PURE (hazır)+Viterbi,4.847295361474298,80.0,0.012162171658189891
+MCD egzersiz (telefon),1097_IriunWebcam_after,FactorizePhys PURE (hazır),19.385333602145085,27.058823529411764,0.24881640567552665
+MCD egzersiz (telefon),1097_IriunWebcam_after,FactorizePhys PURE (hazır)+Viterbi,11.94287972294182,35.88235294117647,0.24881640567552665
+MCD dinlenme (telefon),1097_IriunWebcam_before,FactorizePhys PURE (hazır),17.661971869227884,10.650887573964498,0.9443009089697085
+MCD dinlenme (telefon),1097_IriunWebcam_before,FactorizePhys PURE (hazır)+Viterbi,12.249694744822033,19.526627218934912,0.9443009089697085
+MCD egzersiz (telefon),1099_IriunWebcam_after,FactorizePhys PURE (hazır),11.755420292258272,43.786982248520715,1.559981177082662
+MCD egzersiz (telefon),1099_IriunWebcam_after,FactorizePhys PURE (hazır)+Viterbi,5.670773589483896,63.905325443786985,1.559981177082662
+MCD dinlenme (telefon),1099_IriunWebcam_before,FactorizePhys PURE (hazır),12.954983763697633,47.61904761904761,0.001255851718951817
+MCD dinlenme (telefon),1099_IriunWebcam_before,FactorizePhys PURE (hazır)+Viterbi,6.727799453255432,61.904761904761905,0.001255851718951817
+MCD egzersiz (USB),1099_USBVideo_after,FactorizePhys PURE (hazır),16.35193294096216,24.2603550295858,61.96757129597822
+MCD egzersiz (USB),1099_USBVideo_after,FactorizePhys PURE (hazır)+Viterbi,16.16624139437679,18.34319526627219,61.96757129597822
+MCD dinlenme (USB),1099_USBVideo_before,FactorizePhys PURE (hazır),9.309577910232978,52.071005917159766,1.0106363493765258
+MCD dinlenme (USB),1099_USBVideo_before,FactorizePhys PURE (hazır)+Viterbi,8.736688352864563,46.74556213017752,1.0106363493765258
+MCD egzersiz (telefon),1107_IriunWebcam_after,FactorizePhys PURE (hazır),24.173448346889483,24.705882352941178,0.30713702191894754
+MCD egzersiz (telefon),1107_IriunWebcam_after,FactorizePhys PURE (hazır)+Viterbi,23.474780238194715,20.0,0.30713702191894754
+MCD dinlenme (telefon),1107_IriunWebcam_before,FactorizePhys PURE (hazır),19.965146051260326,20.588235294117645,28.375405269251104
+MCD dinlenme (telefon),1107_IriunWebcam_before,FactorizePhys PURE (hazır)+Viterbi,18.948907369319887,18.823529411764707,28.375405269251104
+MCD dinlenme (USB),1107_USBVideo_before,FactorizePhys PURE (hazır),15.791045592277866,28.235294117647058,19.8406302069653
+MCD dinlenme (USB),1107_USBVideo_before,FactorizePhys PURE (hazır)+Viterbi,10.324951309457461,40.0,19.8406302069653
+MCD egzersiz (telefon),1113_IriunWebcam_after,FactorizePhys PURE (hazır),12.363866290978812,38.23529411764706,0.09697749965440039
+MCD egzersiz (telefon),1113_IriunWebcam_after,FactorizePhys PURE (hazır)+Viterbi,7.679038872603925,50.0,0.09697749965440039
+MCD dinlenme (telefon),1113_IriunWebcam_before,FactorizePhys PURE (hazır),15.94181689978315,27.218934911242602,0.03368423781118679
+MCD dinlenme (telefon),1113_IriunWebcam_before,FactorizePhys PURE (hazır)+Viterbi,9.51842922114493,40.828402366863905,0.03368423781118679
+MCD egzersiz (telefon),1115_IriunWebcam_after,FactorizePhys PURE (hazır),6.230419514815132,75.29411764705883,4.5297822639395235
+MCD egzersiz (telefon),1115_IriunWebcam_after,FactorizePhys PURE (hazır)+Viterbi,2.4886267428002276,90.0,4.5297822639395235
+MCD egzersiz (telefon),1149_IriunWebcam_after,FactorizePhys PURE (hazır),2.4914310232643895,94.64285714285714,1.0259028908490393
+MCD egzersiz (telefon),1149_IriunWebcam_after,FactorizePhys PURE (hazır)+Viterbi,0.9913890443759157,100.0,1.0259028908490393
+MCD dinlenme (telefon),1149_IriunWebcam_before,FactorizePhys PURE (hazır),5.691258340639739,85.20710059171599,0.051512763108505055
+MCD dinlenme (telefon),1149_IriunWebcam_before,FactorizePhys PURE (hazır)+Viterbi,2.2262278940611475,92.3076923076923,0.051512763108505055
+MCD egzersiz (USB),1149_USBVideo_after,FactorizePhys PURE (hazır),9.325946227131134,64.49704142011834,1.0204060922507807
+MCD egzersiz (USB),1149_USBVideo_after,FactorizePhys PURE (hazır)+Viterbi,5.185655808537172,75.7396449704142,1.0204060922507807
+MCD dinlenme (USB),1149_USBVideo_before,FactorizePhys PURE (hazır),8.776586107991099,67.05882352941175,0.03374087543559767
+MCD dinlenme (USB),1149_USBVideo_before,FactorizePhys PURE (hazır)+Viterbi,3.4066262082227374,81.17647058823529,0.03374087543559767
+MCD egzersiz (telefon),1020_IriunWebcam_after,FactorizePhys sıfırdan (7. tur),1.0416117439120371,97.0414201183432,0.15830278328975567
+MCD egzersiz (telefon),1020_IriunWebcam_after,FactorizePhys sıfırdan (7. tur)+Viterbi,1.0445024206508127,97.0414201183432,0.15830278328975567
+MCD dinlenme (telefon),1020_IriunWebcam_before,FactorizePhys sıfırdan (7. tur),0.8004724065861246,97.6470588235294,0.01229353109683018
+MCD dinlenme (telefon),1020_IriunWebcam_before,FactorizePhys sıfırdan (7. tur)+Viterbi,0.8477959345156055,97.05882352941177,0.01229353109683018
+MCD egzersiz (USB),1020_USBVideo_after,FactorizePhys sıfırdan (7. tur),1.351448907340963,97.6470588235294,0.0687221064039818
+MCD egzersiz (USB),1020_USBVideo_after,FactorizePhys sıfırdan (7. tur)+Viterbi,1.3719683159957525,97.05882352941177,0.0687221064039818
+MCD dinlenme (USB),1020_USBVideo_before,FactorizePhys sıfırdan (7. tur),1.1332138531409337,97.6470588235294,0.020550370816863506
+MCD dinlenme (USB),1020_USBVideo_before,FactorizePhys sıfırdan (7. tur)+Viterbi,1.0452051838859906,98.82352941176471,0.020550370816863506
+MCD egzersiz (telefon),1024_IriunWebcam_after,FactorizePhys sıfırdan (7. tur),0.6559682275161229,100.0,3.1633328718977367
+MCD egzersiz (telefon),1024_IriunWebcam_after,FactorizePhys sıfırdan (7. tur)+Viterbi,0.6559682275161229,100.0,3.1633328718977367
+MCD dinlenme (telefon),1024_IriunWebcam_before,FactorizePhys sıfırdan (7. tur),5.540482646443278,70.41420118343196,0.21070579086260466
+MCD dinlenme (telefon),1024_IriunWebcam_before,FactorizePhys sıfırdan (7. tur)+Viterbi,3.7465400958827915,76.92307692307693,0.21070579086260466
+MCD egzersiz (telefon),1035_IriunWebcam_after,FactorizePhys sıfırdan (7. tur),0.9840236049406822,97.63313609467455,0.2423984112419788
+MCD egzersiz (telefon),1035_IriunWebcam_after,FactorizePhys sıfırdan (7. tur)+Viterbi,0.7552018979138362,100.0,0.2423984112419788
+MCD dinlenme (telefon),1035_IriunWebcam_before,FactorizePhys sıfırdan (7. tur),0.5278367488217983,100.0,0.1282430336907936
+MCD dinlenme (telefon),1035_IriunWebcam_before,FactorizePhys sıfırdan (7. tur)+Viterbi,0.5273226185831158,100.0,0.1282430336907936
+MCD egzersiz (telefon),1091_IriunWebcam_after,FactorizePhys sıfırdan (7. tur),0.47174102539758667,100.0,0.023536326854326717
+MCD egzersiz (telefon),1091_IriunWebcam_after,FactorizePhys sıfırdan (7. tur)+Viterbi,0.47174102539758667,100.0,0.023536326854326717
+MCD dinlenme (telefon),1091_IriunWebcam_before,FactorizePhys sıfırdan (7. tur),9.90983123512855,53.529411764705884,2.491410093392858
+MCD dinlenme (telefon),1091_IriunWebcam_before,FactorizePhys sıfırdan (7. tur)+Viterbi,8.38157463321187,57.647058823529406,2.491410093392858
+MCD egzersiz (USB),1091_USBVideo_after,FactorizePhys sıfırdan (7. tur),1.6989882370611615,95.26627218934911,0.04170421665850199
+MCD egzersiz (USB),1091_USBVideo_after,FactorizePhys sıfırdan (7. tur)+Viterbi,0.6563964813808092,100.0,0.04170421665850199
+MCD dinlenme (USB),1091_USBVideo_before,FactorizePhys sıfırdan (7. tur),0.9065254734577335,98.82352941176471,0.009057980823797607
+MCD dinlenme (USB),1091_USBVideo_before,FactorizePhys sıfırdan (7. tur)+Viterbi,0.614758605387135,100.0,0.009057980823797607
+MCD egzersiz (telefon),1097_IriunWebcam_after,FactorizePhys sıfırdan (7. tur),8.83042082877078,61.76470588235294,0.21170815734389237
+MCD egzersiz (telefon),1097_IriunWebcam_after,FactorizePhys sıfırdan (7. tur)+Viterbi,4.9840491965205596,71.76470588235294,0.21170815734389237
+MCD dinlenme (telefon),1097_IriunWebcam_before,FactorizePhys sıfırdan (7. tur),14.554667644931198,31.360946745562128,1.3703701806177975
+MCD dinlenme (telefon),1097_IriunWebcam_before,FactorizePhys sıfırdan (7. tur)+Viterbi,6.441790538745197,59.171597633136095,1.3703701806177975
+MCD egzersiz (telefon),1099_IriunWebcam_after,FactorizePhys sıfırdan (7. tur),0.7320180926221946,100.0,0.05213159333358419
+MCD egzersiz (telefon),1099_IriunWebcam_after,FactorizePhys sıfırdan (7. tur)+Viterbi,0.7310515035615046,100.0,0.05213159333358419
+MCD dinlenme (telefon),1099_IriunWebcam_before,FactorizePhys sıfırdan (7. tur),1.2993728517417868,94.64285714285714,0.005074805896754242
+MCD dinlenme (telefon),1099_IriunWebcam_before,FactorizePhys sıfırdan (7. tur)+Viterbi,1.22689318719293,94.04761904761905,0.005074805896754242
+MCD egzersiz (USB),1099_USBVideo_after,FactorizePhys sıfırdan (7. tur),2.517881174232345,86.98224852071006,0.053154717692791564
+MCD egzersiz (USB),1099_USBVideo_after,FactorizePhys sıfırdan (7. tur)+Viterbi,2.2696016575952873,88.16568047337277,0.053154717692791564
+MCD dinlenme (USB),1099_USBVideo_before,FactorizePhys sıfırdan (7. tur),4.007946731886952,80.4733727810651,1.9861890273758718
+MCD dinlenme (USB),1099_USBVideo_before,FactorizePhys sıfırdan (7. tur)+Viterbi,1.8871807063021515,92.89940828402366,1.9861890273758718
+MCD egzersiz (telefon),1107_IriunWebcam_after,FactorizePhys sıfırdan (7. tur),3.6636087129631236,88.23529411764706,0.027719251712312598
+MCD egzersiz (telefon),1107_IriunWebcam_after,FactorizePhys sıfırdan (7. tur)+Viterbi,0.6618175788470944,100.0,0.027719251712312598
+MCD dinlenme (telefon),1107_IriunWebcam_before,FactorizePhys sıfırdan (7. tur),1.1801721655697823,96.47058823529412,6.10932816564592
+MCD dinlenme (telefon),1107_IriunWebcam_before,FactorizePhys sıfırdan (7. tur)+Viterbi,1.0446414350645534,97.6470588235294,6.10932816564592
+MCD dinlenme (USB),1107_USBVideo_before,FactorizePhys sıfırdan (7. tur),12.025354776605438,47.05882352941176,0.015144025790945648
+MCD dinlenme (USB),1107_USBVideo_before,FactorizePhys sıfırdan (7. tur)+Viterbi,6.1397105048541505,59.411764705882355,0.015144025790945648
+MCD egzersiz (telefon),1113_IriunWebcam_after,FactorizePhys sıfırdan (7. tur),3.943842713936172,82.94117647058825,0.015787898760493135
+MCD egzersiz (telefon),1113_IriunWebcam_after,FactorizePhys sıfırdan (7. tur)+Viterbi,2.6346934929452686,88.23529411764706,0.015787898760493135
+MCD dinlenme (telefon),1113_IriunWebcam_before,FactorizePhys sıfırdan (7. tur),2.6129518816026294,89.3491124260355,0.048273969966246
+MCD dinlenme (telefon),1113_IriunWebcam_before,FactorizePhys sıfırdan (7. tur)+Viterbi,2.656673991725204,86.98224852071006,0.048273969966246
+MCD egzersiz (telefon),1115_IriunWebcam_after,FactorizePhys sıfırdan (7. tur),0.4736189534812879,100.0,2.8309146939485004
+MCD egzersiz (telefon),1115_IriunWebcam_after,FactorizePhys sıfırdan (7. tur)+Viterbi,0.4754124960316353,100.0,2.8309146939485004
+MCD egzersiz (telefon),1149_IriunWebcam_after,FactorizePhys sıfırdan (7. tur),1.784958500556853,98.21428571428571,0.0068012640352463904
+MCD egzersiz (telefon),1149_IriunWebcam_after,FactorizePhys sıfırdan (7. tur)+Viterbi,0.5374735640385201,100.0,0.0068012640352463904
+MCD dinlenme (telefon),1149_IriunWebcam_before,FactorizePhys sıfırdan (7. tur),0.5974458994717774,100.0,0.01592207199634288
+MCD dinlenme (telefon),1149_IriunWebcam_before,FactorizePhys sıfırdan (7. tur)+Viterbi,0.5974458994717774,100.0,0.01592207199634288
+MCD egzersiz (USB),1149_USBVideo_after,FactorizePhys sıfırdan (7. tur),2.260403379656769,89.3491124260355,1.0413226602808123
+MCD egzersiz (USB),1149_USBVideo_after,FactorizePhys sıfırdan (7. tur)+Viterbi,1.3149854031821706,95.85798816568047,1.0413226602808123
+MCD dinlenme (USB),1149_USBVideo_before,FactorizePhys sıfırdan (7. tur),3.172645630727369,90.0,0.07760994490386963
+MCD dinlenme (USB),1149_USBVideo_before,FactorizePhys sıfırdan (7. tur)+Viterbi,1.2500753440197723,96.47058823529412,0.07760994490386963
+MCD egzersiz (telefon),1020_IriunWebcam_after,5. tur,0.9590779698566751,97.0414201183432,0.20585143307573617
+MCD egzersiz (telefon),1020_IriunWebcam_after,5. tur+Viterbi,0.9631989699592444,97.0414201183432,0.20585143307573617
+MCD dinlenme (telefon),1020_IriunWebcam_before,5. tur,0.8086105457755607,97.05882352941177,0.014658518613529736
+MCD dinlenme (telefon),1020_IriunWebcam_before,5. tur+Viterbi,0.8090285007750397,97.05882352941177,0.014658518613529736
+MCD egzersiz (USB),1020_USBVideo_after,5. tur,1.096524959565243,97.6470588235294,0.08167235358426694
+MCD egzersiz (USB),1020_USBVideo_after,5. tur+Viterbi,1.197056090436848,97.05882352941177,0.08167235358426694
+MCD dinlenme (USB),1020_USBVideo_before,5. tur,1.007238739042554,98.82352941176471,0.014524853346870259
+MCD dinlenme (USB),1020_USBVideo_before,5. tur+Viterbi,1.0243669020516908,98.82352941176471,0.014524853346870259
+MCD egzersiz (telefon),1024_IriunWebcam_after,5. tur,0.5981659761905652,100.0,3.201135460142538
+MCD egzersiz (telefon),1024_IriunWebcam_after,5. tur+Viterbi,0.5988057254696177,100.0,3.201135460142538
+MCD dinlenme (telefon),1024_IriunWebcam_before,5. tur,7.046494317173177,69.8224852071006,0.23884203646851176
+MCD dinlenme (telefon),1024_IriunWebcam_before,5. tur+Viterbi,2.779700823020583,84.02366863905326,0.23884203646851176
+MCD egzersiz (telefon),1035_IriunWebcam_after,5. tur,0.6546598526578566,100.0,0.02082564543349008
+MCD egzersiz (telefon),1035_IriunWebcam_after,5. tur+Viterbi,0.6561254711917031,100.0,0.02082564543349008
+MCD dinlenme (telefon),1035_IriunWebcam_before,5. tur,0.5217213361185273,99.41520467836257,0.11570299263703987
+MCD dinlenme (telefon),1035_IriunWebcam_before,5. tur+Viterbi,0.45312664005167214,100.0,0.11570299263703987
+MCD egzersiz (telefon),1091_IriunWebcam_after,5. tur,0.48615933166292524,100.0,0.014764375011395714
+MCD egzersiz (telefon),1091_IriunWebcam_after,5. tur+Viterbi,0.48615933166292524,100.0,0.014764375011395714
+MCD dinlenme (telefon),1091_IriunWebcam_before,5. tur,8.55006432463346,57.647058823529406,0.06654242424498591
+MCD dinlenme (telefon),1091_IriunWebcam_before,5. tur+Viterbi,5.75665142161235,62.35294117647059,0.06654242424498591
+MCD egzersiz (USB),1091_USBVideo_after,5. tur,0.5866764614822112,100.0,0.019422607582939122
+MCD egzersiz (USB),1091_USBVideo_after,5. tur+Viterbi,0.5866764614822112,100.0,0.019422607582939122
+MCD dinlenme (USB),1091_USBVideo_before,5. tur,0.5546850652278117,100.0,0.009397800639717957
+MCD dinlenme (USB),1091_USBVideo_before,5. tur+Viterbi,0.5561426460247295,100.0,0.009397800639717957
+MCD egzersiz (telefon),1097_IriunWebcam_after,5. tur,7.416529695602471,65.29411764705883,0.24357485200921758
+MCD egzersiz (telefon),1097_IriunWebcam_after,5. tur+Viterbi,3.714637169413251,78.82352941176471,0.24357485200921758
+MCD dinlenme (telefon),1097_IriunWebcam_before,5. tur,13.197001687186017,37.278106508875744,0.3764500431267095
+MCD dinlenme (telefon),1097_IriunWebcam_before,5. tur+Viterbi,5.201340471666963,60.946745562130175,0.3764500431267095
+MCD egzersiz (telefon),1099_IriunWebcam_after,5. tur,0.7544983020638567,100.0,0.035798464809403185
+MCD egzersiz (telefon),1099_IriunWebcam_after,5. tur+Viterbi,0.7556434629631243,100.0,0.035798464809403185
+MCD dinlenme (telefon),1099_IriunWebcam_before,5. tur,1.3243321583383854,94.04761904761905,0.004891161594528626
+MCD dinlenme (telefon),1099_IriunWebcam_before,5. tur+Viterbi,1.1131323442235854,95.83333333333334,0.004891161594528626
+MCD egzersiz (USB),1099_USBVideo_after,5. tur,1.4442738013811842,94.67455621301775,0.026701389459347524
+MCD egzersiz (USB),1099_USBVideo_after,5. tur+Viterbi,0.9744053858742877,100.0,0.026701389459347524
+MCD dinlenme (USB),1099_USBVideo_before,5. tur,3.145359835532134,88.16568047337277,1.9879471006694018
+MCD dinlenme (USB),1099_USBVideo_before,5. tur+Viterbi,1.6979053231158114,92.89940828402366,1.9879471006694018
+MCD egzersiz (telefon),1107_IriunWebcam_after,5. tur,2.0047303525838274,95.29411764705881,0.02555760068968027
+MCD egzersiz (telefon),1107_IriunWebcam_after,5. tur+Viterbi,0.6426422577185374,100.0,0.02555760068968027
+MCD dinlenme (telefon),1107_IriunWebcam_before,5. tur,0.882921817625939,97.6470588235294,6.119307937935929
+MCD dinlenme (telefon),1107_IriunWebcam_before,5. tur+Viterbi,0.6141950606828928,100.0,6.119307937935929
+MCD dinlenme (USB),1107_USBVideo_before,5. tur,10.430198585812324,55.88235294117647,0.043080998717130115
+MCD dinlenme (USB),1107_USBVideo_before,5. tur+Viterbi,6.962252223008024,62.94117647058823,0.043080998717130115
+MCD egzersiz (telefon),1113_IriunWebcam_after,5. tur,2.236881517173095,90.58823529411765,0.030044205736814433
+MCD egzersiz (telefon),1113_IriunWebcam_after,5. tur+Viterbi,1.7164540985905206,92.3529411764706,0.030044205736814433
+MCD dinlenme (telefon),1113_IriunWebcam_before,5. tur,2.065360775455253,92.3076923076923,0.05821274175936253
+MCD dinlenme (telefon),1113_IriunWebcam_before,5. tur+Viterbi,2.1220111392052843,90.53254437869822,0.05821274175936253
+MCD egzersiz (telefon),1115_IriunWebcam_after,5. tur,0.5301791155276977,100.0,4.52234984314839
+MCD egzersiz (telefon),1115_IriunWebcam_after,5. tur+Viterbi,0.5283020495544662,100.0,4.52234984314839
+MCD egzersiz (telefon),1149_IriunWebcam_after,5. tur,0.783753956155064,99.40476190476191,1.0328634023496335
+MCD egzersiz (telefon),1149_IriunWebcam_after,5. tur+Viterbi,0.5914818787804857,100.0,1.0328634023496335
+MCD dinlenme (telefon),1149_IriunWebcam_before,5. tur,0.6010532507619434,100.0,0.11186490813055627
+MCD dinlenme (telefon),1149_IriunWebcam_before,5. tur+Viterbi,0.6033823283882809,100.0,0.11186490813055627
+MCD egzersiz (USB),1149_USBVideo_after,5. tur,3.6156447938580203,88.16568047337277,1.0501544477077687
+MCD egzersiz (USB),1149_USBVideo_after,5. tur+Viterbi,1.6095061967071853,91.71597633136095,1.0501544477077687
+MCD dinlenme (USB),1149_USBVideo_before,5. tur,3.394126616607629,92.3529411764706,0.068155401829884
+MCD dinlenme (USB),1149_USBVideo_before,5. tur+Viterbi,1.2347021700362044,97.05882352941177,0.068155401829884
+MCD egzersiz (telefon),1020_IriunWebcam_after,3. tur (uygulamadaki),0.9367772015648632,97.0414201183432,0.19798545741515738
+MCD egzersiz (telefon),1020_IriunWebcam_after,3. tur (uygulamadaki)+Viterbi,0.9362426375095376,97.0414201183432,0.19798545741515738
+MCD dinlenme (telefon),1020_IriunWebcam_before,3. tur (uygulamadaki),0.8552907092040619,96.47058823529412,0.01412007921372549
+MCD dinlenme (telefon),1020_IriunWebcam_before,3. tur (uygulamadaki)+Viterbi,0.8218739028520163,97.05882352941177,0.01412007921372549
+MCD egzersiz (USB),1020_USBVideo_after,3. tur (uygulamadaki),1.1412471932482147,98.23529411764706,0.07489983915311882
+MCD egzersiz (USB),1020_USBVideo_after,3. tur (uygulamadaki)+Viterbi,1.2395754591639745,97.05882352941177,0.07489983915311882
+MCD dinlenme (USB),1020_USBVideo_before,3. tur (uygulamadaki),1.0706457598525423,98.23529411764706,0.013116014001241183
+MCD dinlenme (USB),1020_USBVideo_before,3. tur (uygulamadaki)+Viterbi,1.0127566874408287,98.82352941176471,0.013116014001241183
+MCD egzersiz (telefon),1024_IriunWebcam_after,3. tur (uygulamadaki),0.614204556743976,100.0,3.1779722447849394
+MCD egzersiz (telefon),1024_IriunWebcam_after,3. tur (uygulamadaki)+Viterbi,0.614244701801372,100.0,3.1779722447849394
+MCD dinlenme (telefon),1024_IriunWebcam_before,3. tur (uygulamadaki),6.796753447584862,67.45562130177515,0.23666163534669238
+MCD dinlenme (telefon),1024_IriunWebcam_before,3. tur (uygulamadaki)+Viterbi,2.984667961366349,82.24852071005917,0.23666163534669238
+MCD egzersiz (telefon),1035_IriunWebcam_after,3. tur (uygulamadaki),0.7077005841194345,100.0,0.061633284534622135
+MCD egzersiz (telefon),1035_IriunWebcam_after,3. tur (uygulamadaki)+Viterbi,0.7063718748949767,100.0,0.061633284534622135
+MCD dinlenme (telefon),1035_IriunWebcam_before,3. tur (uygulamadaki),0.6896907582082522,98.24561403508771,0.12235516092904675
+MCD dinlenme (telefon),1035_IriunWebcam_before,3. tur (uygulamadaki)+Viterbi,0.4954704252520181,100.0,0.12235516092904675
+MCD egzersiz (telefon),1091_IriunWebcam_after,3. tur (uygulamadaki),0.507553299087072,100.0,0.021471711232223356
+MCD egzersiz (telefon),1091_IriunWebcam_after,3. tur (uygulamadaki)+Viterbi,0.507553299087072,100.0,0.021471711232223356
+MCD dinlenme (telefon),1091_IriunWebcam_before,3. tur (uygulamadaki),8.943818406605983,52.94117647058824,0.09140837601796648
+MCD dinlenme (telefon),1091_IriunWebcam_before,3. tur (uygulamadaki)+Viterbi,5.762718875721359,60.588235294117645,0.09140837601796648
+MCD egzersiz (USB),1091_USBVideo_after,3. tur (uygulamadaki),0.9724104026866576,98.22485207100591,0.029070473700571142
+MCD egzersiz (USB),1091_USBVideo_after,3. tur (uygulamadaki)+Viterbi,0.5747788543174261,100.0,0.029070473700571142
+MCD dinlenme (USB),1091_USBVideo_before,3. tur (uygulamadaki),0.537822528338745,100.0,0.0073540041331767725
+MCD dinlenme (USB),1091_USBVideo_before,3. tur (uygulamadaki)+Viterbi,0.5383956512157754,100.0,0.0073540041331767725
+MCD egzersiz (telefon),1097_IriunWebcam_after,3. tur (uygulamadaki),8.612802138994638,64.70588235294117,0.2540402015062284
+MCD egzersiz (telefon),1097_IriunWebcam_after,3. tur (uygulamadaki)+Viterbi,3.3925952652508693,84.11764705882354,0.2540402015062284
+MCD dinlenme (telefon),1097_IriunWebcam_before,3. tur (uygulamadaki),12.238496741813101,40.23668639053255,0.3616060739849303
+MCD dinlenme (telefon),1097_IriunWebcam_before,3. tur (uygulamadaki)+Viterbi,5.33510583576597,60.35502958579882,0.3616060739849303
+MCD egzersiz (telefon),1099_IriunWebcam_after,3. tur (uygulamadaki),0.7481504381046152,100.0,0.04431671453302499
+MCD egzersiz (telefon),1099_IriunWebcam_after,3. tur (uygulamadaki)+Viterbi,0.7505493795279886,100.0,0.04431671453302499
+MCD dinlenme (telefon),1099_IriunWebcam_before,3. tur (uygulamadaki),1.3086823824124396,94.04761904761905,0.004937289288889701
+MCD dinlenme (telefon),1099_IriunWebcam_before,3. tur (uygulamadaki)+Viterbi,1.080538066839127,95.83333333333334,0.004937289288889701
+MCD egzersiz (USB),1099_USBVideo_after,3. tur (uygulamadaki),1.290817091527935,95.85798816568047,0.009557753263024438
+MCD egzersiz (USB),1099_USBVideo_after,3. tur (uygulamadaki)+Viterbi,0.9428356959990043,100.0,0.009557753263024438
+MCD dinlenme (USB),1099_USBVideo_before,3. tur (uygulamadaki),3.101889673041861,88.16568047337277,1.9834288854902553
+MCD dinlenme (USB),1099_USBVideo_before,3. tur (uygulamadaki)+Viterbi,1.7393629461452476,92.89940828402366,1.9834288854902553
+MCD egzersiz (telefon),1107_IriunWebcam_after,3. tur (uygulamadaki),2.484562152754966,93.52941176470588,0.02523828799427008
+MCD egzersiz (telefon),1107_IriunWebcam_after,3. tur (uygulamadaki)+Viterbi,0.6477604754277101,100.0,0.02523828799427008
+MCD dinlenme (telefon),1107_IriunWebcam_before,3. tur (uygulamadaki),0.993899214007341,97.05882352941177,6.112388820625441
+MCD dinlenme (telefon),1107_IriunWebcam_before,3. tur (uygulamadaki)+Viterbi,0.9117869933368351,97.6470588235294,6.112388820625441
+MCD dinlenme (USB),1107_USBVideo_before,3. tur (uygulamadaki),10.654746406237921,55.294117647058826,0.04078558738801519
+MCD dinlenme (USB),1107_USBVideo_before,3. tur (uygulamadaki)+Viterbi,8.587115209250642,56.470588235294116,0.04078558738801519
+MCD egzersiz (telefon),1113_IriunWebcam_after,3. tur (uygulamadaki),2.581443703911721,89.41176470588236,0.029843990942538312
+MCD egzersiz (telefon),1113_IriunWebcam_after,3. tur (uygulamadaki)+Viterbi,1.7110574822489728,91.76470588235294,0.029843990942538312
+MCD dinlenme (telefon),1113_IriunWebcam_before,3. tur (uygulamadaki),2.137993797849331,89.94082840236686,0.05499582258782709
+MCD dinlenme (telefon),1113_IriunWebcam_before,3. tur (uygulamadaki)+Viterbi,2.0927083494599072,90.53254437869822,0.05499582258782709
+MCD egzersiz (telefon),1115_IriunWebcam_after,3. tur (uygulamadaki),0.5062056591212931,100.0,4.52137260510726
+MCD egzersiz (telefon),1115_IriunWebcam_after,3. tur (uygulamadaki)+Viterbi,0.5028731641402446,100.0,4.52137260510726
+MCD egzersiz (telefon),1149_IriunWebcam_after,3. tur (uygulamadaki),0.7481688674510278,99.40476190476191,1.029634044189848
+MCD egzersiz (telefon),1149_IriunWebcam_after,3. tur (uygulamadaki)+Viterbi,0.56055646190422,100.0,1.029634044189848
+MCD dinlenme (telefon),1149_IriunWebcam_before,3. tur (uygulamadaki),0.6058501563524161,100.0,0.10686315500257138
+MCD dinlenme (telefon),1149_IriunWebcam_before,3. tur (uygulamadaki)+Viterbi,0.6081468708256185,100.0,0.10686315500257138
+MCD egzersiz (USB),1149_USBVideo_after,3. tur (uygulamadaki),3.6992982667451133,86.98224852071006,1.050204615689708
+MCD egzersiz (USB),1149_USBVideo_after,3. tur (uygulamadaki)+Viterbi,1.5335832434419248,93.49112426035504,1.050204615689708
+MCD dinlenme (USB),1149_USBVideo_before,3. tur (uygulamadaki),3.380829275172954,92.3529411764706,0.07071947545561841
+MCD dinlenme (USB),1149_USBVideo_before,3. tur (uygulamadaki)+Viterbi,1.2330626737707047,96.47058823529412,0.07071947545561841
+MCD egzersiz (telefon),1020_IriunWebcam_after,C en iyi epoch,1.2188677865284399,94.0828402366864,0.19279989792757135
+MCD egzersiz (telefon),1020_IriunWebcam_after,C en iyi epoch+Viterbi,1.21480701963651,94.0828402366864,0.19279989792757135
+MCD dinlenme (telefon),1020_IriunWebcam_before,C en iyi epoch,0.9645020513283504,95.88235294117648,0.008626449323898555
+MCD dinlenme (telefon),1020_IriunWebcam_before,C en iyi epoch+Viterbi,0.8601971355963465,97.05882352941177,0.008626449323898555
+MCD egzersiz (USB),1020_USBVideo_after,C en iyi epoch,1.7330941590136637,92.94117647058823,0.052100216001775834
+MCD egzersiz (USB),1020_USBVideo_after,C en iyi epoch+Viterbi,1.8950891371735101,91.17647058823529,0.052100216001775834
+MCD dinlenme (USB),1020_USBVideo_before,C en iyi epoch,1.4673394298364872,95.29411764705881,0.0210847380950554
+MCD dinlenme (USB),1020_USBVideo_before,C en iyi epoch+Viterbi,1.342144008528914,96.47058823529412,0.0210847380950554
+MCD egzersiz (telefon),1024_IriunWebcam_after,C en iyi epoch,0.8594035726441481,98.82352941176471,3.18553463996831
+MCD egzersiz (telefon),1024_IriunWebcam_after,C en iyi epoch+Viterbi,0.6798638831769216,100.0,3.18553463996831
+MCD dinlenme (telefon),1024_IriunWebcam_before,C en iyi epoch,7.430459668040393,63.31360946745562,0.20556451148918597
+MCD dinlenme (telefon),1024_IriunWebcam_before,C en iyi epoch+Viterbi,2.855132371178969,84.02366863905326,0.20556451148918597
+MCD egzersiz (telefon),1035_IriunWebcam_after,C en iyi epoch,0.8836112341526451,98.81656804733728,0.19393097273884052
+MCD egzersiz (telefon),1035_IriunWebcam_after,C en iyi epoch+Viterbi,0.7274739158495317,100.0,0.19393097273884052
+MCD dinlenme (telefon),1035_IriunWebcam_before,C en iyi epoch,0.9200622030624476,98.24561403508771,0.09441056372769197
+MCD dinlenme (telefon),1035_IriunWebcam_before,C en iyi epoch+Viterbi,0.5822931555213301,100.0,0.09441056372769197
+MCD egzersiz (telefon),1091_IriunWebcam_after,C en iyi epoch,0.5103255368376608,100.0,0.019156863543841496
+MCD egzersiz (telefon),1091_IriunWebcam_after,C en iyi epoch+Viterbi,0.5117426943255913,100.0,0.019156863543841496
+MCD dinlenme (telefon),1091_IriunWebcam_before,C en iyi epoch,10.429326723148051,50.588235294117645,2.5078724211669083
+MCD dinlenme (telefon),1091_IriunWebcam_before,C en iyi epoch+Viterbi,5.572459436546806,64.11764705882354,2.5078724211669083
+MCD egzersiz (USB),1091_USBVideo_after,C en iyi epoch,2.0811182068508467,94.67455621301775,0.06773478899562235
+MCD egzersiz (USB),1091_USBVideo_after,C en iyi epoch+Viterbi,0.6799903162629107,100.0,0.06773478899562235
+MCD dinlenme (USB),1091_USBVideo_before,C en iyi epoch,0.8757992129811544,98.82352941176471,0.0069047016551877505
+MCD dinlenme (USB),1091_USBVideo_before,C en iyi epoch+Viterbi,0.5793334244669028,100.0,0.0069047016551877505
+MCD egzersiz (telefon),1097_IriunWebcam_after,C en iyi epoch,7.727934903622575,62.35294117647059,0.17451349984126807
+MCD egzersiz (telefon),1097_IriunWebcam_after,C en iyi epoch+Viterbi,4.129556240382572,73.52941176470588,0.17451349984126807
+MCD dinlenme (telefon),1097_IriunWebcam_before,C en iyi epoch,14.771472524171527,26.627218934911244,0.3939607704521535
+MCD dinlenme (telefon),1097_IriunWebcam_before,C en iyi epoch+Viterbi,11.4562630159333,33.72781065088758,0.3939607704521535
+MCD egzersiz (telefon),1099_IriunWebcam_after,C en iyi epoch,1.0299923922662955,98.81656804733728,0.044932695351292296
+MCD egzersiz (telefon),1099_IriunWebcam_after,C en iyi epoch+Viterbi,0.742558435772815,100.0,0.044932695351292296
+MCD dinlenme (telefon),1099_IriunWebcam_before,C en iyi epoch,1.326320964167761,95.23809523809523,0.002522130231142228
+MCD dinlenme (telefon),1099_IriunWebcam_before,C en iyi epoch+Viterbi,1.249503062167963,94.64285714285714,0.002522130231142228
+MCD egzersiz (USB),1099_USBVideo_after,C en iyi epoch,3.289036618824332,84.02366863905326,0.029852186117636847
+MCD egzersiz (USB),1099_USBVideo_after,C en iyi epoch+Viterbi,2.929156748393419,84.61538461538461,0.029852186117636847
+MCD dinlenme (USB),1099_USBVideo_before,C en iyi epoch,4.923996366787449,77.51479289940828,1.9854329640340467
+MCD dinlenme (USB),1099_USBVideo_before,C en iyi epoch+Viterbi,2.137991821321516,89.3491124260355,1.9854329640340467
+MCD egzersiz (telefon),1107_IriunWebcam_after,C en iyi epoch,4.5499968868907175,85.88235294117646,0.017842281265401994
+MCD egzersiz (telefon),1107_IriunWebcam_after,C en iyi epoch+Viterbi,0.7552760258250746,100.0,0.017842281265401994
+MCD dinlenme (telefon),1107_IriunWebcam_before,C en iyi epoch,1.2844721045081038,96.47058823529412,6.094176332360405
+MCD dinlenme (telefon),1107_IriunWebcam_before,C en iyi epoch+Viterbi,0.7695461528924765,100.0,6.094176332360405
+MCD dinlenme (USB),1107_USBVideo_before,C en iyi epoch,10.397636258619153,51.17647058823529,0.08078075681348196
+MCD dinlenme (USB),1107_USBVideo_before,C en iyi epoch+Viterbi,4.973121987551888,61.1764705882353,0.08078075681348196
+MCD egzersiz (telefon),1113_IriunWebcam_after,C en iyi epoch,3.0811826809086216,85.29411764705883,0.023988583655693674
+MCD egzersiz (telefon),1113_IriunWebcam_after,C en iyi epoch+Viterbi,2.6786092241314843,88.23529411764706,0.023988583655693674
+MCD dinlenme (telefon),1113_IriunWebcam_before,C en iyi epoch,3.569534066986739,82.84023668639054,0.04470345455352742
+MCD dinlenme (telefon),1113_IriunWebcam_before,C en iyi epoch+Viterbi,3.5502432686980856,80.4733727810651,0.04470345455352742
+MCD egzersiz (telefon),1115_IriunWebcam_after,C en iyi epoch,0.5399656888000918,100.0,3.31485527377896
+MCD egzersiz (telefon),1115_IriunWebcam_after,C en iyi epoch+Viterbi,0.5389273901947155,100.0,3.31485527377896
+MCD egzersiz (telefon),1149_IriunWebcam_after,C en iyi epoch,0.5757778163948264,100.0,0.00033598352142405474
+MCD egzersiz (telefon),1149_IriunWebcam_after,C en iyi epoch+Viterbi,0.5757778163948264,100.0,0.00033598352142405474
+MCD dinlenme (telefon),1149_IriunWebcam_before,C en iyi epoch,0.6856865240746493,100.0,0.041005245080597774
+MCD dinlenme (telefon),1149_IriunWebcam_before,C en iyi epoch+Viterbi,0.6856865240746493,100.0,0.041005245080597774
+MCD egzersiz (USB),1149_USBVideo_after,C en iyi epoch,2.7035209366412416,89.3491124260355,1.0418488670580501
+MCD egzersiz (USB),1149_USBVideo_after,C en iyi epoch+Viterbi,1.4489612029422718,95.85798816568047,1.0418488670580501
+MCD dinlenme (USB),1149_USBVideo_before,C en iyi epoch,4.58407060562175,87.6470588235294,2.173881669048612
+MCD dinlenme (USB),1149_USBVideo_before,C en iyi epoch+Viterbi,1.437517458499544,96.47058823529412,2.173881669048612
+MCD egzersiz (telefon),1020_IriunWebcam_after,7. tur B en iyi epoch,1.0623784542032446,96.44970414201184,0.14040275108573042
+MCD egzersiz (telefon),1020_IriunWebcam_after,7. tur B en iyi epoch+Viterbi,1.0051747771161512,97.0414201183432,0.14040275108573042
+MCD dinlenme (telefon),1020_IriunWebcam_before,7. tur B en iyi epoch,1.0072331409780548,95.88235294117648,0.010590222697501872
+MCD dinlenme (telefon),1020_IriunWebcam_before,7. tur B en iyi epoch+Viterbi,0.9189746467909559,97.05882352941177,0.010590222697501872
+MCD egzersiz (USB),1020_USBVideo_after,7. tur B en iyi epoch,1.5470028322601124,95.29411764705881,0.09408929461962146
+MCD egzersiz (USB),1020_USBVideo_after,7. tur B en iyi epoch+Viterbi,1.3711503400512162,96.47058823529412,0.09408929461962146
+MCD dinlenme (USB),1020_USBVideo_before,7. tur B en iyi epoch,1.444905299931661,95.29411764705881,0.019385094692623284
+MCD dinlenme (USB),1020_USBVideo_before,7. tur B en iyi epoch+Viterbi,1.130353624220221,98.82352941176471,0.019385094692623284
+MCD egzersiz (telefon),1024_IriunWebcam_after,7. tur B en iyi epoch,1.4649289093451368,98.82352941176471,3.144970233072698
+MCD egzersiz (telefon),1024_IriunWebcam_after,7. tur B en iyi epoch+Viterbi,0.711816266313163,100.0,3.144970233072698
+MCD dinlenme (telefon),1024_IriunWebcam_before,7. tur B en iyi epoch,8.523527456986946,65.68047337278107,0.21766336529395858
+MCD dinlenme (telefon),1024_IriunWebcam_before,7. tur B en iyi epoch+Viterbi,3.8732442086504615,75.7396449704142,0.21766336529395858
+MCD egzersiz (telefon),1035_IriunWebcam_after,7. tur B en iyi epoch,1.208364584568806,97.0414201183432,0.17730075265582457
+MCD egzersiz (telefon),1035_IriunWebcam_after,7. tur B en iyi epoch+Viterbi,1.0453012061196678,97.0414201183432,0.17730075265582457
+MCD dinlenme (telefon),1035_IriunWebcam_before,7. tur B en iyi epoch,0.8057282259728965,98.24561403508771,0.13802407013747597
+MCD dinlenme (telefon),1035_IriunWebcam_before,7. tur B en iyi epoch+Viterbi,0.6306174412050943,100.0,0.13802407013747597
+MCD egzersiz (telefon),1091_IriunWebcam_after,7. tur B en iyi epoch,0.5449793921721434,100.0,0.003584743636295684
+MCD egzersiz (telefon),1091_IriunWebcam_after,7. tur B en iyi epoch+Viterbi,0.5449793921721434,100.0,0.003584743636295684
+MCD dinlenme (telefon),1091_IriunWebcam_before,7. tur B en iyi epoch,10.200019688306114,47.647058823529406,0.419121590917797
+MCD dinlenme (telefon),1091_IriunWebcam_before,7. tur B en iyi epoch+Viterbi,6.523919165482523,55.294117647058826,0.419121590917797
+MCD egzersiz (USB),1091_USBVideo_after,7. tur B en iyi epoch,2.067475437433013,94.67455621301775,0.09018670962642261
+MCD egzersiz (USB),1091_USBVideo_after,7. tur B en iyi epoch+Viterbi,0.7406012969443961,100.0,0.09018670962642261
+MCD dinlenme (USB),1091_USBVideo_before,7. tur B en iyi epoch,0.7801378870184924,99.41176470588235,0.012161929950963213
+MCD dinlenme (USB),1091_USBVideo_before,7. tur B en iyi epoch+Viterbi,0.6309543158575699,100.0,0.012161929950963213
+MCD egzersiz (telefon),1097_IriunWebcam_after,7. tur B en iyi epoch,10.133829138423508,62.35294117647059,0.24527447191557883
+MCD egzersiz (telefon),1097_IriunWebcam_after,7. tur B en iyi epoch+Viterbi,3.4378936283113126,82.94117647058825,0.24527447191557883
+MCD dinlenme (telefon),1097_IriunWebcam_before,7. tur B en iyi epoch,15.610146619899359,29.585798816568047,10.813701118687504
+MCD dinlenme (telefon),1097_IriunWebcam_before,7. tur B en iyi epoch+Viterbi,6.349169399996986,57.396449704142015,10.813701118687504
+MCD egzersiz (telefon),1099_IriunWebcam_after,7. tur B en iyi epoch,0.9607620211332607,98.81656804733728,0.06959065731292924
+MCD egzersiz (telefon),1099_IriunWebcam_after,7. tur B en iyi epoch+Viterbi,0.7966549147615264,100.0,0.06959065731292924
+MCD dinlenme (telefon),1099_IriunWebcam_before,7. tur B en iyi epoch,1.9713480547251916,94.04761904761905,0.006657459068520666
+MCD dinlenme (telefon),1099_IriunWebcam_before,7. tur B en iyi epoch+Viterbi,1.3700824079767924,94.64285714285714,0.006657459068520666
+MCD egzersiz (USB),1099_USBVideo_after,7. tur B en iyi epoch,3.7607186514201594,83.4319526627219,0.01078140781321224
+MCD egzersiz (USB),1099_USBVideo_after,7. tur B en iyi epoch+Viterbi,1.8336756256869917,90.53254437869822,0.01078140781321224
+MCD dinlenme (USB),1099_USBVideo_before,7. tur B en iyi epoch,5.660830430455526,83.4319526627219,1.9843145615266593
+MCD dinlenme (USB),1099_USBVideo_before,7. tur B en iyi epoch+Viterbi,1.3924025704046645,97.63313609467455,1.9843145615266593
+MCD egzersiz (telefon),1107_IriunWebcam_after,7. tur B en iyi epoch,5.714011777646959,84.70588235294117,0.011905039997756717
+MCD egzersiz (telefon),1107_IriunWebcam_after,7. tur B en iyi epoch+Viterbi,0.6848343832157665,100.0,0.011905039997756717
+MCD dinlenme (telefon),1107_IriunWebcam_before,7. tur B en iyi epoch,1.4527601755184787,95.88235294117648,6.104515643902317
+MCD dinlenme (telefon),1107_IriunWebcam_before,7. tur B en iyi epoch+Viterbi,2.056985150121342,93.52941176470588,6.104515643902317
+MCD dinlenme (USB),1107_USBVideo_before,7. tur B en iyi epoch,13.226652061511004,48.23529411764706,0.049652911228847074
+MCD dinlenme (USB),1107_USBVideo_before,7. tur B en iyi epoch+Viterbi,7.613847241441916,61.76470588235294,0.049652911228847074
+MCD egzersiz (telefon),1113_IriunWebcam_after,7. tur B en iyi epoch,3.647358633069765,83.52941176470588,0.04787947806502757
+MCD egzersiz (telefon),1113_IriunWebcam_after,7. tur B en iyi epoch+Viterbi,3.2660429149747614,83.52941176470588,0.04787947806502757
+MCD dinlenme (telefon),1113_IriunWebcam_before,7. tur B en iyi epoch,3.0365781136287158,88.75739644970415,0.055654743953795105
+MCD dinlenme (telefon),1113_IriunWebcam_before,7. tur B en iyi epoch+Viterbi,2.3901055264833997,88.16568047337277,0.055654743953795105
+MCD egzersiz (telefon),1115_IriunWebcam_after,7. tur B en iyi epoch,0.4718059517118718,100.0,2.8999725157156746
+MCD egzersiz (telefon),1115_IriunWebcam_after,7. tur B en iyi epoch+Viterbi,0.47262147377421365,100.0,2.8999725157156746
+MCD egzersiz (telefon),1149_IriunWebcam_after,7. tur B en iyi epoch,2.0398762724642823,97.61904761904762,0.0267919029590189
+MCD egzersiz (telefon),1149_IriunWebcam_after,7. tur B en iyi epoch+Viterbi,0.6163244419927639,100.0,0.0267919029590189
+MCD dinlenme (telefon),1149_IriunWebcam_before,7. tur B en iyi epoch,0.8107609543514477,99.40828402366864,0.02208924703585069
+MCD dinlenme (telefon),1149_IriunWebcam_before,7. tur B en iyi epoch+Viterbi,0.7420077935843776,100.0,0.02208924703585069
+MCD egzersiz (USB),1149_USBVideo_after,7. tur B en iyi epoch,3.477322632643348,90.53254437869822,0.044559877443205664
+MCD egzersiz (USB),1149_USBVideo_after,7. tur B en iyi epoch+Viterbi,1.4207716153987442,96.44970414201184,0.044559877443205664
+MCD dinlenme (USB),1149_USBVideo_before,7. tur B en iyi epoch,3.705344434189217,92.3529411764706,0.06092529489782805
+MCD dinlenme (USB),1149_USBVideo_before,7. tur B en iyi epoch+Viterbi,1.4384809198183846,97.05882352941177,0.06092529489782805
+MCD egzersiz (telefon),1020_IriunWebcam_after,7. tur B son epoch,1.091112261453963,96.44970414201184,0.14255591115916388
+MCD egzersiz (telefon),1020_IriunWebcam_after,7. tur B son epoch+Viterbi,1.0001358090542412,97.0414201183432,0.14255591115916388
+MCD dinlenme (telefon),1020_IriunWebcam_before,7. tur B son epoch,1.0095941617275075,95.88235294117648,0.009936312062265529
+MCD dinlenme (telefon),1020_IriunWebcam_before,7. tur B son epoch+Viterbi,0.9249318095649611,97.05882352941177,0.009936312062265529
+MCD egzersiz (USB),1020_USBVideo_after,7. tur B son epoch,1.7063227504520722,94.11764705882352,0.0967801462260951
+MCD egzersiz (USB),1020_USBVideo_after,7. tur B son epoch+Viterbi,1.345291992214669,96.47058823529412,0.0967801462260951
+MCD dinlenme (USB),1020_USBVideo_before,7. tur B son epoch,1.4721732800696317,94.11764705882352,0.018859052466012827
+MCD dinlenme (USB),1020_USBVideo_before,7. tur B son epoch+Viterbi,1.0917902116026472,98.82352941176471,0.018859052466012827
+MCD egzersiz (telefon),1024_IriunWebcam_after,7. tur B son epoch,1.08604671740659,99.41176470588235,3.1293791383467635
+MCD egzersiz (telefon),1024_IriunWebcam_after,7. tur B son epoch+Viterbi,0.7106005972149442,100.0,3.1293791383467635
+MCD dinlenme (telefon),1024_IriunWebcam_before,7. tur B son epoch,8.411581570244584,64.49704142011834,0.22623032549175548
+MCD dinlenme (telefon),1024_IriunWebcam_before,7. tur B son epoch+Viterbi,4.702454716829325,69.23076923076923,0.22623032549175548
+MCD egzersiz (telefon),1035_IriunWebcam_after,7. tur B son epoch,1.0200240386339956,97.63313609467455,0.17230369512564891
+MCD egzersiz (telefon),1035_IriunWebcam_after,7. tur B son epoch+Viterbi,1.0359745845675423,97.0414201183432,0.17230369512564891
+MCD dinlenme (telefon),1035_IriunWebcam_before,7. tur B son epoch,0.8078512600264582,98.24561403508771,0.13820484103970898
+MCD dinlenme (telefon),1035_IriunWebcam_before,7. tur B son epoch+Viterbi,0.6320021048114186,100.0,0.13820484103970898
+MCD egzersiz (telefon),1091_IriunWebcam_after,7. tur B son epoch,0.5403023262338809,100.0,0.005684476696373508
+MCD egzersiz (telefon),1091_IriunWebcam_after,7. tur B son epoch+Viterbi,0.5403023262338809,100.0,0.005684476696373508
+MCD dinlenme (telefon),1091_IriunWebcam_before,7. tur B son epoch,11.361797001320886,45.294117647058826,2.5120089138324317
+MCD dinlenme (telefon),1091_IriunWebcam_before,7. tur B son epoch+Viterbi,6.5641169755597515,56.470588235294116,2.5120089138324317
+MCD egzersiz (USB),1091_USBVideo_after,7. tur B son epoch,2.0478133170884183,94.0828402366864,0.07623235743254497
+MCD egzersiz (USB),1091_USBVideo_after,7. tur B son epoch+Viterbi,0.944427626725881,97.0414201183432,0.07623235743254497
+MCD dinlenme (USB),1091_USBVideo_before,7. tur B son epoch,0.6494239837150525,100.0,0.011890750774568914
+MCD dinlenme (USB),1091_USBVideo_before,7. tur B son epoch+Viterbi,0.6462545569691002,100.0,0.011890750774568914
+MCD egzersiz (telefon),1097_IriunWebcam_after,7. tur B son epoch,9.915134419349192,62.35294117647059,0.25149043581723163
+MCD egzersiz (telefon),1097_IriunWebcam_after,7. tur B son epoch+Viterbi,4.026966259060027,78.82352941176471,0.25149043581723163
+MCD dinlenme (telefon),1097_IriunWebcam_before,7. tur B son epoch,15.78619430269788,30.17751479289941,10.822699202828574
+MCD dinlenme (telefon),1097_IriunWebcam_before,7. tur B son epoch+Viterbi,7.658930762824155,46.15384615384615,10.822699202828574
+MCD egzersiz (telefon),1099_IriunWebcam_after,7. tur B son epoch,0.8345603797188844,99.40828402366864,0.06628228699749172
+MCD egzersiz (telefon),1099_IriunWebcam_after,7. tur B son epoch+Viterbi,0.7931405156099398,100.0,0.06628228699749172
+MCD dinlenme (telefon),1099_IriunWebcam_before,7. tur B son epoch,1.5802836728934662,94.64285714285714,0.006526162844949113
+MCD dinlenme (telefon),1099_IriunWebcam_before,7. tur B son epoch+Viterbi,1.353287126965201,94.64285714285714,0.006526162844949113
+MCD egzersiz (USB),1099_USBVideo_after,7. tur B son epoch,3.6806302369416235,83.4319526627219,0.0064856999111810865
+MCD egzersiz (USB),1099_USBVideo_after,7. tur B son epoch+Viterbi,1.7805342227330876,90.53254437869822,0.0064856999111810865
+MCD dinlenme (USB),1099_USBVideo_before,7. tur B son epoch,5.48517423233045,84.02366863905326,1.9843782001265282
+MCD dinlenme (USB),1099_USBVideo_before,7. tur B son epoch+Viterbi,1.3907585482036435,97.63313609467455,1.9843782001265282
+MCD egzersiz (telefon),1107_IriunWebcam_after,7. tur B son epoch,5.540339088351299,85.29411764705883,0.012599574322337048
+MCD egzersiz (telefon),1107_IriunWebcam_after,7. tur B son epoch+Viterbi,0.6789732114444171,100.0,0.012599574322337048
+MCD dinlenme (telefon),1107_IriunWebcam_before,7. tur B son epoch,1.5079456397196322,95.88235294117648,6.102319826834048
+MCD dinlenme (telefon),1107_IriunWebcam_before,7. tur B son epoch+Viterbi,2.051847862224764,93.52941176470588,6.102319826834048
+MCD dinlenme (USB),1107_USBVideo_before,7. tur B son epoch,12.881841781574368,47.647058823529406,0.05853522205264028
+MCD dinlenme (USB),1107_USBVideo_before,7. tur B son epoch+Viterbi,13.778432381210619,48.8235294117647,0.05853522205264028
+MCD egzersiz (telefon),1113_IriunWebcam_after,7. tur B son epoch,3.8337639857234573,82.35294117647058,0.04559744789634124
+MCD egzersiz (telefon),1113_IriunWebcam_after,7. tur B son epoch+Viterbi,2.9730976053523617,85.29411764705883,0.04559744789634124
+MCD dinlenme (telefon),1113_IriunWebcam_before,7. tur B son epoch,3.1061373664329532,89.3491124260355,0.05347542228007285
+MCD dinlenme (telefon),1113_IriunWebcam_before,7. tur B son epoch+Viterbi,2.399368798309562,88.75739644970415,0.05347542228007285
+MCD egzersiz (telefon),1115_IriunWebcam_after,7. tur B son epoch,0.480316634046111,100.0,2.9623632991180244
+MCD egzersiz (telefon),1115_IriunWebcam_after,7. tur B son epoch+Viterbi,0.47861016971151965,100.0,2.9623632991180244
+MCD egzersiz (telefon),1149_IriunWebcam_after,7. tur B son epoch,1.4736760468795984,98.80952380952381,0.028097962450843283
+MCD egzersiz (telefon),1149_IriunWebcam_after,7. tur B son epoch+Viterbi,0.6217779945109176,100.0,0.028097962450843283
+MCD dinlenme (telefon),1149_IriunWebcam_before,7. tur B son epoch,0.7845520176714983,99.40828402366864,0.026768634097052768
+MCD dinlenme (telefon),1149_IriunWebcam_before,7. tur B son epoch+Viterbi,0.7161098955717531,100.0,0.026768634097052768
+MCD egzersiz (USB),1149_USBVideo_after,7. tur B son epoch,4.34983994367083,89.94082840236686,0.04813760353647467
+MCD egzersiz (USB),1149_USBVideo_after,7. tur B son epoch+Viterbi,1.2654846586721424,98.81656804733728,0.04813760353647467
+MCD dinlenme (USB),1149_USBVideo_before,7. tur B son epoch,3.9485783574246893,90.58823529411765,0.06835468476705842
+MCD dinlenme (USB),1149_USBVideo_before,7. tur B son epoch+Viterbi,1.429526920031395,97.05882352941177,0.06835468476705842

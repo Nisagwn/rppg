@@ -1,0 +1,17 @@
+yöntem,COHFACE,Hepsi,≤5 BPM %,Medyan
+5. tur+Viterbi,1.37,1.37,94.64,0.8
+3. tur (uygulamadaki)+Viterbi,1.37,1.37,94.64,0.87
+7. tur B son epoch+Viterbi,1.52,1.52,92.11,0.86
+C en iyi epoch+Viterbi,1.53,1.53,93.6,0.9
+7. tur B en iyi epoch+Viterbi,1.53,1.53,92.11,0.85
+5. tur,1.53,1.53,93.9,0.84
+FactorizePhys sıfırdan (7. tur),1.55,1.55,94.35,0.87
+FactorizePhys sıfırdan (7. tur)+Viterbi,1.66,1.66,92.86,0.86
+3. tur (uygulamadaki),1.69,1.69,93.01,0.93
+C en iyi epoch,1.85,1.85,93.01,0.92
+7. tur B son epoch,1.94,1.94,91.67,0.86
+7. tur B en iyi epoch,2.0,2.0,91.52,0.85
+FactorizePhys PURE (hazır)+Viterbi,9.29,9.29,49.55,7.65
+POS (yüz kırpıntısı)+Viterbi,12.12,12.12,33.33,10.92
+FactorizePhys PURE (hazır),12.67,12.67,43.75,11.6
+POS (yüz kırpıntısı),13.78,13.78,36.9,14.16

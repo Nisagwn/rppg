@@ -1,0 +1,9 @@
+yöntem,video_MAE,video_RMSE,n
+7. tur B son epoch,1.87,6.71,152
+7. tur B en iyi epoch,2.05,6.9,152
+5. tur,2.62,6.28,152
+3. tur (uygulamadaki),2.62,6.43,152
+FactorizePhys sıfırdan (7. tur),2.69,6.89,152
+C en iyi epoch,2.99,8.67,152
+FactorizePhys PURE (hazır),4.69,12.38,152
+POS (yüz kırpıntısı),9.57,19.03,152
