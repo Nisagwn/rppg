@@ -19,6 +19,8 @@ const OUT = arg("out", path.join(ROOT, "docs", "makale.docx"));
 const FIG_ARCH = arg("sekil-mimari", path.join(ROOT, "results", "makale", "sekil_mimari.png"));
 const FIG_BA = path.join(ROOT, "results", "makale", "sekil_bland_altman.png");
 const FIG_LAG = path.join(ROOT, "results", "makale", "sekil_gecikme.png");
+const FIG_APP = path.join(ROOT, "results", "makale", "sekil_uygulama.png");
+const FIG_WAVE = path.join(ROOT, "results", "makale", "sekil_ornek_dalga.png");
 
 // ---------------------------------------------------------------- istatistikler
 function readCsv(p) {
@@ -202,8 +204,9 @@ const body = [
     "pico dedektörüyle [11] aranır; bulunamazsa (yan açı, telefon görüntüsü) YuNet [12] devreye girer. Model ONNX biçimindedir ve " +
     "onnxruntime-web ile ayrı bir iş parçacığında (Web Worker) WebAssembly ya da WebGPU üzerinde çalışır. Model, son 161 karelik pencereyi " +
     "düzenli aralıklarla işler; ardışık pencerelerin çıktıları sin² ağırlığıyla üst üste eklenerek sürekli bir dalga elde edilir ve KAH " +
-    "bu dalganın son 10 saniyesinden hesaplanır."),
+    "bu dalganın son 10 saniyesinden hesaplanır. Arayüz nabzı, sinyal kalitesini, dalgayı ve spektrumu birlikte gösterir (Şekil 2)."),
   ...figure(FIG_ARCH, 620, "Şekil 1. Tarayıcı uygulamasının mimarisi. Kamera kareleri cihazdan çıkmaz; derin model varsayılan, POS yedek koldur."),
+  ...figure(FIG_APP, 205, "Şekil 2. Uygulamanın ekran görüntüsü (sürüm 20). Girdi, gerçek bir kişi değil, sentetik yüz videosudur."),
 
   H2("2.6. Değerlendirme Ölçütleri"),
   P("Pencere başına tahmin edilen KAH ŷᵢ ve referans KAH yᵢ olmak üzere ortalama mutlak hata (MAE), kök ortalama kare hata (RMSE) ve " +
@@ -229,6 +232,10 @@ const body = [
     ["FactorizePhys, ince ayarlı (bu çalışma)", f(A.MAE_video), f(K.MAE_video)],
   ], [4600, 2000, 2400], { boldRows: [2] }),
   caption("Tablo 3. Video başına pencere MAE'lerinin ortalaması (BPM). POS'un telefon/USB değeri modelle aynı yüz kırpıntısı üzerinde hesaplanmıştır."),
+  P("Şekil 3, telefon ve yan USB testinden tipik bir kaydı göstermektedir. En iyi kayıt değil, hatası 28 videonun medyanına (0,97 BPM) " +
+    "en yakın telefon kaydı seçilmiştir. Kestirilen dalganın biçimi parmak PPG'sinden yer yer ayrılsa da iki spektrumun tepesi birbirine " +
+    "yakındır ve kestirilen nabız referansı izlemektedir."),
+  ...figure(FIG_WAVE, 560, "Şekil 3. Telefon kamerasıyla tipik bir kayıt (MAE 0,96 BPM): (a) nabız dalgası, (b) güç spektrumu, (c) nabzın zamanla değişimi. Turuncu: parmak PPG'si, yeşil: yüz videosu. (a)'da dalgalar görsel karşılaştırma için sabit bir kaymayla (333 ms) hizalanmıştır."),
   P("Tablo 4 ince ayarlı modelin ayrıntılı istatistiklerini verir. Kişi düzeyindeki MAE video ortalamasına yakındır, ancak güven " +
     "aralıkları test kümesinin küçüklüğünü yansıtmaktadır: ana testte kişi başına MAE " +
     `${f(A.MAE_kişi)} BPM (%95 GA ${f(A.GA_alt)}–${f(A.GA_üst)}), telefon/USB testinde ${f(K.MAE_kişi)} BPM ` +
@@ -241,10 +248,10 @@ const body = [
         f(s.RMSE), f(s.r, 3), `%${f(s["≤5BPM%"], 1)}`, `${sg(s.BA_sapma)} [${sg(s.BA_alt)}, ${sg(s.BA_üst)}]`];
     }), [1500, 1150, 700, 1750, 750, 750, 900, 2000]),
   caption("Tablo 4. İnce ayarlı modelin istatistikleri (BPM). GA: kişiler üzerinden küme bootstrap. Uygulama satırı 3.2'deki düzeltilmiş eşleştirmeyle."),
-  P("Şekil 2'deki Bland–Altman grafikleri sistematik bir sapma olmadığını göstermektedir (sapma her kümede 1 BPM'nin altında). " +
+  P("Şekil 4'teki Bland–Altman grafikleri sistematik bir sapma olmadığını göstermektedir (sapma her kümede 1 BPM'nin altında). " +
     "Noktaların büyük çoğunluğu sıfır çevresinde toplanmakta, hata birkaç videodaki uzak noktalardan gelmektedir. Uyum sınırları " +
     "pencereler bağımsız sayılarak hesaplandığından iyimser kabul edilmelidir."),
-  ...figure(FIG_BA, 640, "Şekil 2. Bland–Altman grafikleri: ana test, telefon/yan USB testi ve tarayıcı uygulaması (v20). Düz çizgi sapma, kesikli çizgiler uyum sınırlarıdır."),
+  ...figure(FIG_BA, 640, "Şekil 4. Bland–Altman grafikleri: ana test, telefon/yan USB testi ve tarayıcı uygulaması (v20). Düz çizgi sapma, kesikli çizgiler uyum sınırlarıdır."),
 
   H2("3.2. Tarayıcı Uygulamasının Uçtan Uca Doğrulaması"),
   P("Uygulama, 60 MCD kesiti Chrome'a sahte kamera olarak verilerek sınanmıştır. Her kesitte aynı model, aynı saniyelerde ve " +
@@ -253,10 +260,10 @@ const body = [
   P("İlk ölçümde uygulamanın hatası 4,28 BPM, aynı kesitlerde çevrimdışı modelin hatası 1,74 BPM olmuştur (Wilcoxon p = 3·10⁻⁹). " +
     "Modelin hiçbir penceresi atlanmamıştır. Saniyelik kayıtların incelenmesi farkın nedenini göstermiştir: uygulama her sonucu en son " +
     "karenin zamanına yazmakta, oysa bu sonuç model dalgasının daha geride biten bir bölümünden hesaplanmaktadır. Model 80 karede (2,7 s) " +
-    "bir çalıştığı ve dalganın kenarındaki düşük ağırlıklı kısım atıldığı için sonuç ortalama 2,2 saniye geriden gelmektedir. Şekil 3, " +
+    "bir çalıştığı ve dalganın kenarındaki düşük ağırlıklı kısım atıldığı için sonuç ortalama 2,2 saniye geriden gelmektedir. Şekil 5, " +
     "sonucun ait olduğu zaman geriye kaydırıldıkça hatanın 2,89 BPM'den 1,84 BPM'ye düştüğünü göstermektedir. Ölçümün ilk turunda " +
     "makine yükü nedeniyle yavaş çalışan kesitlerde (model süresi 2–3 s) hatanın 10–20 BPM'ye çıktığı da görülmüştür."),
-  ...figure(FIG_LAG, 470, "Şekil 3. Uygulamanın sonucunun L saniye önce biten pencereye ait olduğu varsayıldığında ortalama MAE (60 kesit). Kesikli çizgi uygulamanın kaydettiği gerçek gecikmedir."),
+  ...figure(FIG_LAG, 470, "Şekil 5. Uygulamanın sonucunun L saniye önce biten pencereye ait olduğu varsayıldığında ortalama MAE (60 kesit). Kesikli çizgi uygulamanın kaydettiği gerçek gecikmedir."),
   P("Uygulama, sürüm 20'de her sonucun ait olduğu zamanı da kaydedecek biçimde değiştirilmiştir. Bu zamana göre eşleştirildiğinde " +
     `uygulamanın hatası ${f(U.MAE_video)} BPM, çevrimdışı modelin hatası 1,72 BPM'dir (Tablo 5). Telefon ve yan USB kameralarında ` +
     "iki ölçüm arasında anlamlı fark kalmamış, yalnızca önden webcam'de küçük bir fark sürmüştür. Ayrıca model hızlı çalışıyorsa " +
