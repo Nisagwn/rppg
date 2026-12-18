@@ -205,7 +205,7 @@ const body = [
     "onnxruntime-web ile ayrı bir iş parçacığında (Web Worker) WebAssembly ya da WebGPU üzerinde çalışır. Model, son 161 karelik pencereyi " +
     "düzenli aralıklarla işler; ardışık pencerelerin çıktıları sin² ağırlığıyla üst üste eklenerek sürekli bir dalga elde edilir ve KAH " +
     "bu dalganın son 10 saniyesinden hesaplanır. Arayüz nabzı, sinyal kalitesini, dalgayı ve spektrumu birlikte gösterir (Şekil 2)."),
-  ...figure(FIG_ARCH, 620, "Şekil 1. Tarayıcı uygulamasının mimarisi. Kamera kareleri cihazdan çıkmaz; derin model varsayılan, POS yedek koldur."),
+  ...figure(FIG_ARCH, 620, "Şekil 1. Tarayıcı uygulamasının mimarisi. Kamera kareleri cihazdan çıkmaz."),
   ...figure(FIG_APP, 205, "Şekil 2. Uygulamanın ekran görüntüsü (sürüm 20). Girdi, gerçek bir kişi değil, sentetik yüz videosudur."),
 
   H2("2.6. Değerlendirme Ölçütleri"),
