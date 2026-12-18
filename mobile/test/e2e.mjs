@@ -4,7 +4,7 @@
 //   node mobile/test/e2e.mjs --video yuz_84bpm.y4m --expect 84 [--mode finger] [--seconds 35] [--shot out.png]
 //                            [--url https://nisagwn.github.io/rppg/]   # yayındaki sürümü test et
 //                            [--kamera arka]                           # yüz modunda arka kamera seçimi
-//                            [--yontem ai|klasik]                      # yüz modunda yöntem (varsayılan: ai)
+//                            [--model-hata]                            # model sunulmaz: nabız gösterilmemeli, yeniden Başlat düzeltmeli
 //                            [--crop kirpinti.json]                    # modelin gördüğü son kırpıntı
 //                            [--frames kareler.json]                   # modelin girdisi: bellekteki tüm kırpıntılar
 //                            [--params a=1&b=2]                        # uygulamaya ek URL parametreleri
@@ -42,8 +42,10 @@ if (!chrome) throw new Error("Chrome bulunamadı; CHROME ortam değişkenini aya
 const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
   ".png": "image/png", ".wasm": "application/wasm", ".onnx": "application/octet-stream",
   ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json", ".json": "application/json" };
+let modelBlocked = Boolean(args["model-hata"]);
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (modelBlocked && /\.onnx$/.test(path)) { res.writeHead(404); return res.end(); }
   if (args.model && /^\/model\/[^/]+\.onnx$/.test(path)) {   // aday model karşılaştırması: dosyayı değiştirmeden
     res.writeHead(200, { "content-type": types[".onnx"] });
     return res.end(readFileSync(resolve(args.model)));
@@ -66,7 +68,7 @@ const proc = spawn(chrome, [
   `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`,
   "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${video}`,
   "--autoplay-policy=no-user-gesture-required", "--window-size=412,915", "--no-first-run", "--no-default-browser-check",
-  `${args.url || `http://127.0.0.1:${port}/index.html`}?autotest=${mode}${args.kamera ? `&kamera=${args.kamera}` : ""}${args.yontem ? `&yontem=${args.yontem}` : ""}${args.params ? `&${args.params}` : ""}`,
+  `${args.url || `http://127.0.0.1:${port}/index.html`}?autotest=${mode}${args.kamera ? `&kamera=${args.kamera}` : ""}${args.params ? `&${args.params}` : ""}`,
 ], { stdio: "ignore" });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -92,6 +94,17 @@ const cdp = (method, params = {}) => new Promise((r) => { pending.set(++id, r); 
 const evaluate = async (expr) => (await cdp("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true })).result.value;
 
 await sleep(seconds * 1000);
+let failCheck = null;
+if (args["model-hata"]) {   // 1) model yokken nabız yok; 2) model gelince Durdur + Başlat ile ölçüm geri gelir
+  failCheck = await evaluate(`({ olcum: window.__rppg.log.length, hr: document.getElementById("hr").textContent,
+    hata: window.__rppgDl.failed, durum: document.querySelector("#status span").textContent })`);
+  console.log("model yokken:", JSON.stringify(failCheck));
+  modelBlocked = false;
+  await evaluate('document.getElementById("start").click()');
+  await sleep(1500);
+  await evaluate('document.getElementById("start").click()');
+  await sleep(seconds * 1000);
+}
 const log = await evaluate("window.__rppg.log");
 if (args.diag) writeFileSync(args.diag, JSON.stringify(await evaluate("window.__rppg.diag || []")));
 const cam = await evaluate("({ facing: window.__rppg.facing, mirror: document.getElementById('stage').classList.contains('mirror'), " +
@@ -145,8 +158,9 @@ const result = { mode, expect, windows: log.length, median_last15: median,
 console.log(JSON.stringify(result, null, 1));
 if (args.result) writeFileSync(args.result, JSON.stringify(result, null, 1));
 if (args.log) writeFileSync(args.log, JSON.stringify(log));
-const dlBroken = mode === "face" && args.yontem !== "klasik" && cam?.dl?.failed;   // klasiğe sessizce düşmesin
+const dlBroken = mode === "face" && cam?.dl?.failed;
 if (dlBroken) console.log("model çalışmadı:", cam.dl.failed);
-const ok = !dlBroken && log.length >= (mode === "hizli" || mode === "kayit" ? 1 : 10) && Math.abs(median - expect) < 3;   // hızlı: tek sonuç
+const failOk = !failCheck || (failCheck.olcum === 0 && failCheck.hr === "--" && Boolean(failCheck.hata));
+const ok = failOk && !dlBroken && log.length >= (mode === "hizli" || mode === "kayit" ? 1 : 10) && Math.abs(median - expect) < 3;   // hızlı: tek sonuç
 console.log(ok ? "BAŞARILI" : "BAŞARISIZ");
 process.exit(ok ? 0 : 1);
