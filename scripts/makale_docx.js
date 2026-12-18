@@ -282,7 +282,23 @@ const body = [
     "fakat POS da nabzı bulamamaktadır; yani görüntüdeki nabız sinyali zayıftır. Parlaklık ve doymuş/karanlık piksel oranı hatayla " +
     "ilişkili bulunmamıştır."),
 
-  H2("3.4. Olumsuz Sonuçlar"),
+  H2("3.4. Hazır Ağırlığın Katkısı"),
+  P("Başarının ne kadarının PURE üzerinde eğitilmiş hazır ağırlıklardan geldiğini görmek için aynı ağ rastgele ağırlıklarla, " +
+    "sıfırdan eğitilmiştir (143 epoch; MCD, UBFC, PURE ve ek olarak VIPL-HR [16], 712 kişi). Ana testte iki model arasında " +
+    "anlamlı fark saptanmamıştır (Tablo 6). Telefon ve yan USB testinde ince ayarlı model daha iyidir; fark video düzeyinde " +
+    "anlamlı (p = 0,001), kişi düzeyinde ise sınırdadır (p = 0,064; 10 kişi). Hazır ağırlıkların tek başına bu testteki hatası " +
+    "7 BPM'nin üzerinde olduğundan (Tablo 3), kazancın büyük bölümü hazır ağırlıktan değil, eğitim verisinden gelmektedir."),
+  table(["Model (Viterbi ile)", "Ana test", "Telefon / yan USB"], [
+    ["FactorizePhys, hazır ağırlıktan ince ayarlı", "1,10", "1,64"],
+    ["FactorizePhys, sıfırdan", "1,19", "1,96"],
+    ["p (video / kişi düzeyi)", "0,55 / 0,87", "0,001 / 0,064"],
+  ], [4600, 2000, 2400]),
+  caption("Tablo 6. Hazır ağırlıktan başlayan ve sıfırdan eğitilen modelin MAE'si (BPM) ve eşleştirilmiş Wilcoxon testi."),
+  P("Bu karşılaştırmada tek değişken başlangıç ağırlıkları değildir: ince ayarlı model daha uzun eğitilmiş ve VIPL-HR verisini " +
+    "görmemiştir; ayrıca VIPL-HR etiketleri ince ayarlı modelin yardımıyla hizalanmıştır. Fark bulunmaması iki modelin eşdeğer olduğunu " +
+    "kanıtlamaz."),
+
+  H2("3.5. Olumsuz Sonuçlar"),
   P("Bazı deneyler iyileşme sağlamamıştır; bunlar da raporlanmıştır:"),
   bullet("**Telefon verisine ek ince ayar:** MCD'nin üç kamerasında 20 epoch ek eğitim, aynı 48 test videosunda mevcut modeli geçmemiştir " +
     "(1,33'e karşı 1,27 BPM). Telefon benzeri bozulma artırmasıyla yapılan koşuda da son model başlangıçtan kötü olmuştur."),
@@ -333,6 +349,7 @@ const REFS = [
   "B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.",
   "J. M. Bland and D. G. Altman, \"Statistical methods for assessing agreement between two methods of clinical measurement,\" The Lancet, vol. 327, no. 8476, pp. 307–310, 1986.",
   "F. Wilcoxon, \"Individual comparisons by ranking methods,\" Biometrics Bulletin, vol. 1, no. 6, pp. 80–83, 1945.",
+  "X. Niu, H. Han, S. Shan, and X. Chen, \"VIPL-HR: A multi-modal database for pulse estimation from less-constrained face video,\" in Asian Conference on Computer Vision (ACCV), 2018.",
 ];
 body.push(new Paragraph({ spacing: { before: 280, after: 120 }, children: [run("KAYNAKLAR", { bold: true })] }));
 REFS.forEach((r, i) => body.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 60 },
