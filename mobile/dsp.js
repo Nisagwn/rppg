@@ -36,38 +36,6 @@ export function resampleUniform(t, rows, fs = FS) {
   return out;
 }
 
-// rppg.methods.pos — Wang vd. 2017, 1.6 s pencereli örtüşmeli toplama (_overlap_add)
-export function pos(rgb, fs = FS, winSec = 1.6) {
-  const n = rgb.length;
-  const L = Math.max(8, Math.ceil(winSec * fs));
-  const f = (seg) => {
-    const m = [0, 1, 2].map((c) => mean(seg.map((p) => p[c])) || 1e-6);
-    const s1 = seg.map((p) => p[1] / m[1] - p[2] / m[2]);
-    const s2 = seg.map((p) => -2 * p[0] / m[0] + p[1] / m[1] + p[2] / m[2]);
-    const a = std(s1) / (std(s2) + 1e-12);
-    return s1.map((v, i) => v + a * s2[i]);
-  };
-  if (n <= L) return f(rgb);
-  const out = new Float64Array(n), wsum = new Float64Array(n);
-  const hann = Array.from({ length: L }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (L - 1)));
-  const step = Math.max(1, Math.floor(L / 2));
-  const starts = [];
-  for (let s = 0; s <= n - L; s += step) starts.push(s);
-  if (starts[starts.length - 1] !== n - L) starts.push(n - L);
-  for (const s of starts) {
-    let h = f(rgb.slice(s, s + L));
-    const hm = mean(h);
-    h = h.map((v) => v - hm);
-    const sd = std(h);
-    if (sd > 1e-12) h = h.map((v) => v / sd);
-    for (let i = 0; i < L; i++) {
-      out[s + i] += h[i] * hann[i];
-      wsum[s + i] += hann[i];
-    }
-  }
-  return Array.from(out, (v, i) => v / (wsum[i] || 1));
-}
-
 // rppg.filtering.detrend_tarvainen — (I + λ² D2ᵀD2) z_trend = x, beşli bant sistem Cholesky ile
 export function detrendTarvainen(x, lam = 100) {
   const n = x.length;
@@ -246,11 +214,10 @@ export function motionConfidence(m, history, floor = 0.1) {
   return Math.min(1, Math.max(floor, c / 0.8)); // hareketsizken c ≈ 0.8 -> 1'e ölçekle
 }
 
-// Bir analiz penceresi: RGB örnekleri (zaman damgalı) -> BVP, spektrum
-export function analyzeWindow(t, rgb, { method = "pos", channel = 1 } = {}) {
+// Parmak modunun analiz penceresi: RGB örnekleri (zaman damgalı) -> BVP, spektrum
+export function analyzeWindow(t, rgb, channel = 1) {
   const u = resampleUniform(t, rgb, FS);
-  const raw = method === "pos" ? pos(u) : u.map((p) => p[channel]);
-  const bvp = preprocessBvp(raw);
+  const bvp = preprocessBvp(u.map((p) => p[channel]));
   const spec = spectrumBpm(bvp);
   return { bvp, spec, n: u.length };
 }

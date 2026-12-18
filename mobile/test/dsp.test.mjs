@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
-  BPM_GRID, OnlineHRTracker, bandpass, detrendTarvainen, peakBpm, pos, preprocessBvp,
+  BPM_GRID, OnlineHRTracker, bandpass, detrendTarvainen, peakBpm, preprocessBvp,
   resampleUniform, spectrumBpm,
 } from "../dsp.js";
 
@@ -23,10 +23,6 @@ const corr = (a, b) => {
   }
   return sab / Math.sqrt(saa * sbb);
 };
-
-test("POS Python ile aynı", () => {
-  assert.ok(maxAbsDiff(pos(fx.rgb), fx.pos) < 1e-9);
-});
 
 test("Tarvainen detrend Python ile aynı", () => {
   assert.ok(maxAbsDiff(detrendTarvainen(fx.pos), fx.detrend) < 1e-7);

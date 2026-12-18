@@ -1,12 +1,10 @@
 import { selectModel } from "./model_selection.js";
 // rPPG Nabız — telefon uygulaması.
 // Yüz modu:   ön ya da arka kamera (⇄ düğmesi) -> pico yüz tespiti (Markuš vd. 2013; piksel karşılaştırmalı karar ağaçları,
-//             Viola–Jones ailesinden klasik yöntem) -> 4 ROI (alın, yanaklar, tüm yüz) + YCrCb cilt maskesi
-//             -> cilt piksellerinin RGB ortalaması -> POS -> detrend + bant geçiren -> spektrum
-//             -> hareket güvenli çevrimiçi Bayes takibi (Viterbi'nin çevrimiçi eşi).
-//             ROI'ler ortalama füzyonla birleşir: gerçek veride (UBFC, MCD-rPPG) en iyi sonucu veren hat.
-//             Eğitilmiş model (FactorizePhys): yüz kutusu x1.5 -> 72x72 RGB -> 30 fps ızgara -> FactorizePhys
-//             (5. tur ince ayarlı, ONNX, Web Worker'da) -> örtüşen parçaların birleşimi -> aynı spektrum + takip.
+//             Viola–Jones ailesinden klasik yöntem) -> yüz kutusu x1.5 -> 72x72 RGB -> 30 fps ızgara -> FactorizePhys
+//             (5. tur ince ayarlı, ONNX, Web Worker'da) -> örtüşen parçaların birleşimi -> detrend + bant geçiren
+//             -> spektrum -> hareket güvenli çevrimiçi Bayes takibi (Viterbi'nin çevrimiçi eşi).
+//             Model açılamazsa nabız gösterilmez. 4 ROI'nin cilt ortalamaları yalnızca teşhis kaydı içindir.
 // Parmak modu: arka kamera + flaş, merkez bölgenin G/R kanalı (temaslı PPG).
 import {
   BPM_GRID, OnlineHRTracker, analyzeWindow, motionConfidence, preprocessBvp, spectrumBpm, windowSnr,
@@ -37,7 +35,7 @@ const els = {
   plotBvp: $("plot-bvp"), plotSpec: $("plot-spec"), plotHist: $("plot-hist"),
 };
 const params = new URLSearchParams(location.search);
-const VERSION = "v20";
+const VERSION = "v21";
 const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
@@ -54,10 +52,9 @@ window.__rppg = state; // tarayıcı testleri ve hata ayıklama için
 const FACING_KEY = "rppg.facing";
 state.facing = params.get("kamera") === "arka" ? "environment" : params.get("kamera") === "on" ? "user"
   : (() => { try { return localStorage.getItem(FACING_KEY) || "user"; } catch { return "user"; } })();
-// Yüz modunda her zaman eğitilmiş model kullanılır. Klasik POS yalnızca model açılamazsa otomatik yedektir
-// (karşılaştırma testleri için ?yontem=klasik ile zorlanabilir).
-state.method = params.get("yontem") === "klasik" ? "pos" : "ai";
-const methodName = () => (state.mode === "finger" ? "parmak" : state.method === "ai" && !dl.failed ? "model" : "klasik (POS)");
+// Yüz modunda yalnızca eğitilmiş model kullanılır; açılamazsa ölçüm yapılmaz (v21'e kadar POS yedeği vardı, telefonda
+// hatası ~15 BPM olduğu için kaldırıldı).
+const methodName = () => (state.mode === "finger" ? "parmak" : "model");
 const camName = () => (state.mode === "finger" ? "arka (parmak)" : state.facing === "user" ? "ön" : "arka");
 
 // ------------------------------------------------------------------ yardımcılar
@@ -278,7 +275,7 @@ function processFrame(tSec) {
         motion = g.reduce((a, v2, i) => a + Math.abs(v2 - state.prevGray[i]), 0) / g.length;
       }
       state.prevGray = g;
-      if (state.method === "ai" && !dl.failed) {
+      if (!dl.failed) {
         dlCapture(tSec);
         if (!quick.on) dlSchedule();
       }
@@ -337,13 +334,19 @@ function analyze() {
 
 // Dönüş: ölçüm yapılmadıysa nedeni ("kare_az", "yuz_yok", "isinma", "model_isinma"), yapıldıysa undefined
 function analyzeStep() {
+  if (state.mode === "face" && dl.failed) {      // model yoksa tahmin gösterme
+    els.progressWrap.hidden = true;
+    els.hr.textContent = els.snr.textContent = els.conf.textContent = "--";
+    setStatus("Model açılamadı, nabız ölçülemiyor — interneti kontrol edip Durdur ve Başlat'a basın", "bad");
+    return "model_hata";
+  }
   const S = state.samples;
   if (S.length < 10) return "kare_az";
   const tEnd = S[S.length - 1].t;
   const win = S.filter((s) => s.t >= tEnd - WIN_SEC);
   const valid = win.filter((s) => s.rgb);
   const fps = (state.frameTimes.length - 1) / (state.frameTimes[state.frameTimes.length - 1] - state.frameTimes[0] || 1);
-  els.fps.textContent = state.mode === "face" && state.method === "ai" && dl.ms ? `${fps.toFixed(0)} fps · model ${dl.ms.toFixed(0)} ms${dl.ep === "webgpu" ? " (GPU)" : ` × ${dl.threads || 1}`}` : `${fps.toFixed(0)} fps`;
+  els.fps.textContent = state.mode === "face" && dl.ms ? `${fps.toFixed(0)} fps · model ${dl.ms.toFixed(0)} ms${dl.ep === "webgpu" ? " (GPU)" : ` × ${dl.threads || 1}`}` : `${fps.toFixed(0)} fps`;
 
   const lostMsg = state.mode === "face" ? "Yüz bulunamadı — çerçeveye girin, ışığı artırın" : "Parmağınızı kamera ve flaşın üzerine koyun";
   if (valid.length < win.length * 0.7) {
@@ -364,7 +367,7 @@ function analyzeStep() {
 
   const t = valid.map((s) => s.t), rgb = valid.map((s) => s.rgb);
   let res, tData = tEnd;                         // tData: ölçülen pencerenin gerçek sonu (model dalgası geriden gelir)
-  if (state.mode === "face" && state.method === "ai" && !dl.failed) {
+  if (state.mode === "face") {
     const ser = dlSeries(WIN_SEC), dspan = ser ? ser.t[ser.t.length - 1] - ser.t[0] : 0;
     if (dspan < MIN_SEC) {                         // model dalgası henüz 8 s'ye ulaşmadı
       els.progressWrap.hidden = false;
@@ -375,10 +378,8 @@ function analyzeStep() {
     const bvp = preprocessBvp(ser.x);
     res = { bvp, spec: spectrumBpm(bvp) };
     tData = ser.t[ser.t.length - 1];
-  } else if (state.mode === "face") {
-    res = analyzeWindow(t, rgb, { method: "pos" });
   } else {                                          // parmak: G ve R kanalından SNR'si yüksek olan
-    const cands = [1, 0].map((ch) => analyzeWindow(t, rgb, { method: "channel", channel: ch }));
+    const cands = [1, 0].map((ch) => analyzeWindow(t, rgb, ch));
     const snrOf = (r) => windowSnr(BPM_GRID, r.spec, BPM_GRID[r.spec.indexOf(Math.max(...r.spec))]);
     res = snrOf(cands[0]) >= snrOf(cands[1]) ? cands[0] : cands[1];
   }
@@ -397,9 +398,8 @@ function analyzeStep() {
   els.hr.textContent = reliable ? hr.toFixed(0) : "--";
   els.snr.textContent = `${snr.toFixed(1)} dB`;
   els.conf.textContent = state.mode === "face" ? conf.toFixed(2) : "—";
-  const fallback = state.mode === "face" && state.method === "ai" && dl.failed ? " · model açılamadı, yedek yöntem (POS)" : "";
   const hint = level === "good" ? "" : faceHint();     // sinyal zayıfsa olası nedeni söyle
-  setStatus((conf < 0.4 ? "Hareket algılandı — sabit durun" : hint ? `${label} · ${hint}` : label) + fallback,
+  setStatus(conf < 0.4 ? "Hareket algılandı — sabit durun" : hint ? `${label} · ${hint}` : label,
     conf < 0.4 ? "fair" : level);
 
   state.log.push({ t: tEnd - state.t0, t_dalga: +(tData - state.t0).toFixed(2), hr, snr, conf, reliable, mode: state.mode, method: methodName(), cam: camName(), lock: state.camLock || "-" });
@@ -501,7 +501,11 @@ const savedEp = () => { try { return localStorage.getItem(EP_KEY) || ""; } catch
 const saveEp = (ep) => { try { localStorage.setItem(EP_KEY, ep); } catch { /* gizli sekme */ } };
 
 function dlInit() {
-  if (dl.worker || dl.failed) return;
+  if (dl.failed) {                              // önceki deneme başarısız: Başlat'a yeniden basılınca baştan dene
+    dl.worker?.terminate();
+    Object.assign(dl, { worker: null, ready: false, failed: "", busy: false });
+  }
+  if (dl.worker) return;
   const saved = savedEp();
   const ep = forcedEp || (saved === "webgpu" ? "webgpu" : "wasm");
   dl.compare = !forcedEp && !saved && "gpu" in navigator;
@@ -689,7 +693,7 @@ function quickStart(record = false) {
 function quickStep() {
   if (quick.phase !== "kayit") return "hizli_hesap";
   const F = dl.frames;
-  if (dl.failed) { quickFail(`Model açılamadı (${dl.failed}); canlı ölçümü deneyin`); return "hizli_hata"; }
+  if (dl.failed) { quickFail(`Model açılamadı (${dl.failed}); interneti kontrol edip tekrar deneyin`); return "hizli_hata"; }
   if (!F.length || !state.camLock) {
     setStatus(state.camLock ? "Yüz aranıyor…" : "Kamera ayarlanıyor…", "fair");
     return "hizli_kayit";
@@ -905,7 +909,7 @@ async function start() {
     }
 
     if (state.mode === "face") {
-      if (state.method === "ai") dlInit();
+      dlInit();
       try {
         await loadFaceDetector();
       } catch {
