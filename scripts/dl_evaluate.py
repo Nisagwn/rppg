@@ -271,7 +271,8 @@ def write_report(a, t, info, w, t_clean=None, ref_q=None):
          *training_lines(hist.get("ayarlar") if hist else None, loss), ""]
     if hist:
         h = [x for x in hist["history"] if x.get("val_mae") is not None]
-        L += [f"Eğitim: {hist['epoch']} epoch (500 adım × 8 parça). Doğrulama MAE: başlangıç "
+        cfg = hist.get("ayarlar") or {}           # eski koşularda yok: hepsi 500 × 8 idi
+        L += [f"Eğitim: {hist['epoch']} epoch ({cfg.get('steps', 500)} adım × {cfg.get('bs', 8)} parça). Doğrulama MAE: başlangıç "
               f"{h[0]['val_mae']:.2f} → en iyi {hist['best']['val_mae']:.2f} BPM (epoch {hist['best']['epoch']}).", ""]
     L += [f"## Ortalama MAE (BPM) — {len(w)} test videosu", "", *md_header(t)]
     for name, r in t.iterrows():
