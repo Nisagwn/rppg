@@ -53,6 +53,8 @@ Sunumdan önce: uygulama telefonda açık ve kamera izni verilmiş olsun, ekran 
 - **Hazır model kullandın, katkın ne?** Hazır model telefonda 7,47 BPM yanılıyor; bizim veriyle 1,64. Aynı ağı sıfırdan
   eğittiğimde de 1,96. Ayrıca etiket kaymalarını buldum ve modeli tarayıcıya taşıyıp uçtan uca ölçtüm.
 - **Görüntü işleme nerede?** Yüz tespiti, kırpma ve ölçekleme, renk kanalları (POS), süzgeçleme, frekans analizi.
+- **Daha yeni bir model denedin mi?** Evet, 2026 tarihli FacePhys'i bizim veriyle ince ayarladım. Telefon/USB'de 2,97 BPM verdi,
+  benimki 1,64; bu yüzden modeli değiştirmedim.
 - **Gerçek telefonda test ettin mi?** Telefon kamerasıyla çekilmiş kayıtlarla test ettim; uygulamayı gerçek telefonlarda
   yeni kişilerle sistematik olarak ölçmedim. Sıradaki adım bu.
 - **Tıbbi amaçla kullanılır mı?** Hayır, klinik doğrulaması yok.

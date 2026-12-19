@@ -14,7 +14,11 @@ sinyal işlemeyle başlayıp derin öğrenmeye uzanıyor; sonunda telefonun tara
 
 ---
 
-## Güncel durum — 18 Aralık 2026
+## Güncel durum — 19 Aralık 2026
+
+**2026 tarihli FacePhys de tur5'i geçmedi (10. tur H).** Bizim veriyle ince ayar hatasını yarıya indirdi (telefon/USB 5,93 → 2,97 BPM),
+ama tur5 1,64'te (kişi düzeyinde p = 0,004). Ana testte 1,46'ya karşı 1,10. Uygulama modeli değişmedi.
+[Deney, lisans ve logo](docs/16_facephys_deneyi.md) · [sonuç](results/derin_ogrenme/kaggle_tur10_H/SONUCLAR.md)
 
 **Hazır ağırlık şart görünmüyor (7. tur C).** FactorizePhys bizim veriyle sıfırdan eğitildiğinde ana testte **1,19 BPM** verdi
 (tur5: 1,10; fark saptanmadı, p = 0,55). Telefon/USB'de tur5 önde (1,64 / 1,96), uygulama modeli değişmedi.
