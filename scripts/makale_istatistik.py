@@ -9,8 +9,8 @@ Makale tabloları ve şekilleri: kişi düzeyinde belirsizlik, korelasyon ve Bla
    sonucun ait olduğu pencereye göre (t_dalga).
 
 Belirsizlik: aynı kişinin videoları ve pencereleri bağımsız değildir. MAE kişi başına ortalanır; %95 güven aralığı
-kişiler üzerinden yeniden örnekleme (küme bootstrap, 10 000 tekrar). Bland–Altman pencere düzeyinde; uyum sınırları
-ortalama fark ± 1,96 SS (pencereler bağımsız sayıldığından sınırlar iyimserdir, metinde belirtilir).
+kişiler üzerinden yeniden örnekleme (küme bootstrap, 10 000 tekrar). Bland–Altman şeklindeki uyum sınırları tekrarlı
+ölçüme göredir (makale_karsilastirma.repeated_loa); tablo_istatistik.csv pencereleri bağımsız sayan eski sınırları tutar.
 
     python scripts/makale_istatistik.py --out results/makale
 """
@@ -91,11 +91,13 @@ def app_windows(run_dir, s0=30.0):
 
 def bland_altman(ax, w, title):
     mean, diff = (w.tahmin + w.referans) / 2, w.tahmin - w.referans
-    b, s = diff.mean(), diff.std(ddof=1)
+    from makale_karsilastirma import repeated_loa
+    q = repeated_loa(w)                                   # tekrarlı ölçüm: kişiler arası + kişi içi varyans
+    b, lo, hi = q["sapma"], q["alt"], q["üst"]
     ax.scatter(mean, diff, s=4, alpha=0.35, color="#2563eb", linewidths=0)
-    for y, ls in ((b, "-"), (b + 1.96 * s, "--"), (b - 1.96 * s, "--")):
+    for y, ls in ((b, "-"), (hi, "--"), (lo, "--")):
         ax.axhline(y, color="#111827", lw=0.9, ls=ls)
-    ax.text(0.99, 0.97, f"sapma {b:+.2f}\nuyum sınırları {b - 1.96 * s:+.2f} / {b + 1.96 * s:+.2f}",
+    ax.text(0.99, 0.97, f"sapma {b:+.2f}\nuyum sınırları {lo:+.2f} / {hi:+.2f}".replace(".", ","),
             transform=ax.transAxes, ha="right", va="top", fontsize=8)
     ax.set_title(title, fontsize=10)
     ax.set_xlabel("(tahmin + referans) / 2 (BPM)", fontsize=9)

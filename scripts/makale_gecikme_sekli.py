@@ -49,7 +49,7 @@ def main():
     med_delay = float(np.median(delays))
     fig, ax = plt.subplots(figsize=(6, 3.2), dpi=200)
     ax.plot(lags, c.mean(0), color="#2563eb", lw=2, label="ortalama MAE (60 kesit)")
-    ax.axvline(med_delay, color="#dc2626", ls="--", lw=1.2, label=f"kaydedilen gecikme medyanı {med_delay:.1f} s")
+    ax.axvline(med_delay, color="#dc2626", ls="--", lw=1.2, label=f"kaydedilen gecikme medyanı {med_delay:.1f} s".replace(".", ","))
     ax.set_xlabel("sonucun ait olduğu varsayılan geçmiş zaman, L (s)")
     ax.set_ylabel("pencere MAE (BPM)")
     ax.grid(alpha=0.25); ax.legend(fontsize=8)
