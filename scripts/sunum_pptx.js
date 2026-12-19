@@ -91,7 +91,7 @@ s.addChart(pres.charts.BAR, [
   catAxisLabelFontSize: 16, catAxisLabelColor: C.text1, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" },
   showLegend: true, legendPos: "b", legendFontSize: 15, legendColor: C.text1, legendFontFace: "+mn-lt", lang: "tr-TR" });
 [["10 ölçümün 9'undan fazlası", "telefon testinde en fazla 5 atım yanılıyor (%" + (+ST["Telefon / yan USB"]["≤5BPM%"]).toFixed(1).replace(".", ",") + ")"],
- ["Sistematik sapma yok", "ortalama sapma her testte 1 atımın altında"],
+ ["Ortalama sapma küçük", "her testte 1 atımın altında"],
  ["Küçük test kümesi", "18 ve 10 kişi; tek kişi ortalamayı etkileyebilir"]].forEach(([h, t], i) => {
   T(s, [{ text: h, options: { bold: true, fontSize: 20, color: C.accent1, breakLine: true } }, { text: t, options: { fontSize: 17 } }], 9.15, 1.95 + i * 1.55, 3.5, 1.3);
 });
