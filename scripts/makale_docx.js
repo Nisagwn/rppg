@@ -20,6 +20,7 @@ const FIG_ARCH = arg("sekil-mimari", path.join(ROOT, "results", "makale", "sekil
 const FIG_BA = path.join(ROOT, "results", "makale", "sekil_bland_altman.png");
 const FIG_LAG = path.join(ROOT, "results", "makale", "sekil_gecikme.png");
 const FIG_APP = path.join(ROOT, "results", "makale", "sekil_uygulama.png");
+const LOGO_FP = path.join(ROOT, "results", "makale", "logo_facephys.png");   // FacePhys lisansı gösterilmesini şart koşar
 const FIG_WAVE = path.join(ROOT, "results", "makale", "sekil_ornek_dalga.png");
 
 // ---------------------------------------------------------------- istatistikler
@@ -315,6 +316,12 @@ const body = [
     "yalnız 11'i ölçütleri geçmiştir. ±5 saniyelik taramada hem model hem POS ile ortak bir kayma bulunamamış; veri eğitimde kullanılmamıştır."),
   bullet("**Eğitim teknikleri:** MMRPhys modelinde spektral kayıp, ağırlıkların hareketli ortalaması, nabız dengeli örnekleme ve yüz " +
     "kutusu kaydırma birlikte denendiğinde hiçbir testte anlamlı kazanç görülmemiştir."),
+  bullet("**Daha yeni bir mimari (FacePhys):** 2026 tarihli FacePhys modeli [17], Bölüm 3.4'teki sıfırdan eğitimle aynı veri setleriyle " +
+    "ince ayarlanmıştır. Hazır modelin hatası ana testte 2,76'dan 1,46 BPM'ye, telefon/USB testinde 5,93'ten 2,97 BPM'ye inmiş, ancak " +
+    "uygulamadaki model (1,10 ve 1,64 BPM) geçilememiştir. Telefon/USB farkı kişi düzeyinde de anlamlıdır (p = 0,004); ana testte " +
+    "kişi düzeyinde anlamlı fark saptanmamıştır (p = 0,37). Tek tohum ve tek öğrenme oranı denendiğinden sonuç, mimarinin genel olarak " +
+    "daha zayıf olduğunu göstermez."),
+  ...figure(LOGO_FP, 150, "FacePhys logosu, modelin lisans koşulu gereği gösterilmiştir [17]."),
 
   H1("4. Tartışma ve Sonuçlar"),
   P("Bu çalışmada açık veri setleriyle ince ayarlanan bir FactorizePhys modeli, telefonun tarayıcısında çalışan bir uygulamaya " +
@@ -357,6 +364,7 @@ const REFS = [
   "J. M. Bland and D. G. Altman, \"Statistical methods for assessing agreement between two methods of clinical measurement,\" The Lancet, vol. 327, no. 8476, pp. 307–310, 1986.",
   "F. Wilcoxon, \"Individual comparisons by ranking methods,\" Biometrics Bulletin, vol. 1, no. 6, pp. 80–83, 1945.",
   "X. Niu, H. Han, S. Shan, and X. Chen, \"VIPL-HR: A multi-modal database for pulse estimation from less-constrained face video,\" in Asian Conference on Computer Vision (ACCV), 2018.",
+  "J. Tang, K. Wang, Y. Wang, X. Liu, Y. Fan, J. Ji, Y. Shi, and D. McDuff, \"FacePhys: State of the heart learning,\" in Advances in Neural Information Processing Systems (NeurIPS), 2026.",
 ];
 body.push(new Paragraph({ spacing: { before: 280, after: 120 }, children: [run("KAYNAKLAR", { bold: true })] }));
 REFS.forEach((r, i) => body.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 60 },
