@@ -550,3 +550,18 @@ yazıldı. Son epoch + Viterbi, video ortalaması MAE; p: video / kişi (`script
 - **Sınırlar:** tek tohum, tek öğrenme oranı. H'nin gördüğü kare sayısı C'nin yaklaşık üçte biri (96 bin × 320'ye karşı 572 bin × 160);
   doğrulama hatası son 25 epochta 1,64–1,74 arasında yatay. Sonuç "FacePhys kötü" değil, "bu tarifle tur5'i geçmedi" demektir.
   Girdinin 36×36'ya küçülmesi telefon/USB farkının nedeni olabilir, sınanmadı.
+
+### 3.31 Makalenin yeniden yazımı: kişi düzeyinde, düzeltilmiş istatistikler (19 Aralık 2026)
+
+`scripts/makale_karsilastirma.py` kayıtlı CSV'lerden kişi düzeyinde %95 GA, 13 karşılaştırmada Holm düzeltmeli Wilcoxon ve tekrarlı
+ölçüme uygun Bland–Altman sınırları (Bland ve Altman 2007) üretir. Yeni model koşusu yok. [Tablo](../results/makale/tablo_karsilastirma.csv)
+
+- **Telefon/USB kazancı sağlam:** tur5 / PURE hazır 1,64 / 7,47 (düzeltilmiş p = 0,023).
+- **Ana test kazancı kişi düzeyinde anlamlı değil:** 1,10 / 2,57, p = 0,074 (düzeltilmiş 0,32). MCD önden 3,03 → 0,86; UBFC 1,42 → 1,70.
+- **Viterbi yalnız telefon/USB'de yararlı:** 2,74 → 1,64 (düzeltilmiş p = 0,039); UBFC'de 1,09 → 1,70.
+- **Etiket kayması düzeltmesinin katkısı gösterilemedi:** 2. → 3. tur telefon/USB 1,90 → 1,71, kişi düzeyinde p = 0,49.
+- **Uygulama / çevrimdışı (v20):** 1,78 / 1,72; kesit p = 0,030, kişi p = 0,084.
+
+Önceki anlatımdaki düzeltmeler: ana testte küçük bir pozitif sapma var (kişi ortalaması +0,48 BPM, GA 0,05–1,04), "sapma yok" denemez.
+v19'da 9 model penceresi atlanmıştı, "hiç atlanmadı" yanlıştı. 4,28 → 1,78 düşüşünün tamamı zamanlamadan değil: yükün kalkmasıyla 2,89'a,
+doğru zaman eşleştirmesiyle 1,78'e indi. Test kümeleri model seçiminde de kullanıldığı için hatalar iyimser olabilir; makaleye yazıldı.

@@ -27,7 +27,7 @@ ama tur5 1,64'te (kişi düzeyinde p = 0,004). Ana testte 1,46'ya karşı 1,10. 
 **Uygulama v20: uygulamanın hatası çevrimdışı modele indi.** Aynı 60 MCD kesitinde uygulama 4,28, aynı model
 çevrimdışı 1,74 BPM ölçülüyordu. Saniyelik kayıtlar, uygulamanın gösterdiği nabzın ~2,2 s önceki pencereye ait
 olduğunu gösterdi (model 80 karede bir çalışıyor). Sonuç artık ait olduğu zamanla kaydediliyor; doğru eşleştirmeyle
-uygulama **1,78**, çevrimdışı 1,72 BPM. Model hızlıysa 40 karede bir çalışıyor (gecikme 2,2 → 1,8 s).
+uygulama **1,78**, çevrimdışı 1,72 BPM. 4,28'in bir kısmı ölçüm sırasındaki bilgisayar yüküydü (yük kalkınca 2,89; doğru zamanla 1,78). Model hızlıysa 40 karede bir çalışıyor (gecikme 2,2 → 1,8 s).
 [Araştırma günlüğü 3.25](docs/07_arastirma_gunlugu.md) · [ölçüm](results/mobil_dogrulama_v20_hop80/SONUCLAR.md)
 
 
