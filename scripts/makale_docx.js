@@ -9,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const {
   AlignmentType, BorderStyle, Document, Footer, ImageRun, Math: OMath, MathFraction, MathRun, MathSum, MathRadical,
-  MathSubScript, Packer, PageNumber, Paragraph, ShadingType, Table, TableCell, TableRow, TextRun, VerticalAlign,
+  MathSubScript, MathSuperScript, Packer, PageNumber, Paragraph, ShadingType, Table, TableCell, TableRow, TextRun, VerticalAlign,
   WidthType,
 } = require("docx");
 
@@ -18,6 +18,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ?
 const OUT = arg("out", path.join(ROOT, "docs", "makale.docx"));
 const FIG_ARCH = arg("sekil-mimari", path.join(ROOT, "results", "makale", "sekil_mimari.png"));
 const FIG_BA = path.join(ROOT, "results", "makale", "sekil_bland_altman.png");
+const FIG_YONTEM = path.join(ROOT, "results", "makale", "sekil_yontemler.png");
 const FIG_LAG = path.join(ROOT, "results", "makale", "sekil_gecikme.png");
 const FIG_APP = path.join(ROOT, "results", "makale", "sekil_uygulama.png");
 const LOGO_FP = path.join(ROOT, "results", "makale", "logo_facephys.png");   // FacePhys lisansı gösterilmesini şart koşar
@@ -26,8 +27,9 @@ const FIG_WAVE = path.join(ROOT, "results", "makale", "sekil_ornek_dalga.png");
 // ---------------------------------------------------------------- istatistikler
 function readCsv(p) {
   const [head, ...lines] = fs.readFileSync(p, "utf8").trim().split(/\r?\n/);
-  const cols = head.split(",");
-  return lines.map((l) => Object.fromEntries(l.split(",").map((v, i) => [cols[i], isNaN(+v) ? v : +v])));
+  const split = (l) => l.match(/("[^"]*"|[^,]*)(,|$)/g).map((v) => v.replace(/,$/, "").replace(/^"|"$/g, ""));   // tırnaklı virgül
+  const cols = split(head);
+  return lines.map((l) => Object.fromEntries(split(l).slice(0, cols.length).map((v, i) => [cols[i], v === "" || isNaN(+v) ? v : +v])));
 }
 const ST = Object.fromEntries(readCsv(path.join(ROOT, "results", "makale", "tablo_istatistik.csv")).map((r) => [r["küme"], r]));
 const f = (x, n = 2) => x.toFixed(n).replace(".", ",");
@@ -37,15 +39,17 @@ const sg = (x, n = 2) => (x >= 0 ? "+" : "−") + f(Math.abs(x), n);
 const FONT = "Times New Roman";
 const run = (text, o = {}) => new TextRun({ text, font: FONT, size: o.size || 24, bold: o.bold, italics: o.italics,
   superScript: o.sup, subScript: o.sub });
-// "**kalın**" ve "_italik_" işaretli basit metin
+// "**kalın**", "x_{alt}" ve "[@anahtar]" (atıf; numara ilk geçiş sırasına göre) işaretli basit metin
+const CITED = [];
 function rich(text, o = {}) {
+  text = text.replace(/\[@(\w+)\]/g, (_, k) => { if (!CITED.includes(k)) CITED.push(k); return `[${CITED.indexOf(k) + 1}]`; });
   const parts = [];
-  const re = /(\*\*[^*]+\*\*|_[^_]+_)/g;
+  const re = /(\*\*[^*]+\*\*|_\{[^}]+\})/g;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(run(text.slice(last, m.index), o));
     const s = m[0];
-    parts.push(s.startsWith("**") ? run(s.slice(2, -2), { ...o, bold: true }) : run(s.slice(1, -1), { ...o, italics: true }));
+    parts.push(s.startsWith("**") ? run(s.slice(2, -2), { ...o, bold: true }) : run(s.slice(2, -1), { ...o, sub: true }));
     last = m.index + s.length;
   }
   if (last < text.length) parts.push(run(text.slice(last), o));
@@ -82,7 +86,7 @@ function table(header, rows, widths, o = {}) {
     margins: { top: 40, bottom: 40, left: 80, right: 80 },
     shading: isHead ? { type: ShadingType.CLEAR, color: "auto", fill: "F2F2F2" } : undefined,
     borders: { top: isHead ? BORDER : NONE, bottom: isHead || ri === rows.length - 1 ? BORDER : NONE, left: NONE, right: NONE },
-    children: [new Paragraph({ alignment: i === 0 ? AlignmentType.LEFT : AlignmentType.CENTER,
+    children: [new Paragraph({ keepNext: true, alignment: i === 0 ? AlignmentType.LEFT : AlignmentType.CENTER,
       children: rich(String(text), { size: 20, bold: isHead || (o.boldRows || []).includes(ri) }) })],
   });
   return new Table({
@@ -101,8 +105,21 @@ const frac = (a, b) => new MathFraction({ numerator: a, denominator: b });
 const sub = (b, s) => new MathSubScript({ children: [mr(b)], subScript: [mr(s)] });
 
 // ---------------------------------------------------------------- içerik
-const A = ST["Ana test"], K = ST["Telefon / yan USB"], U = ST["Uygulama v20 (60 kesit)"];
-const AU = ST["Ana test — UBFC"], AM = ST["Ana test — MCD önden"];
+const csv = (n) => readCsv(path.join(ROOT, "results", "makale", n));
+const ANA = "Ana test", TEL = "Telefon / yan USB", UYG = "Uygulama v20 (60 kesit)";
+const A = ST[ANA], K = ST[TEL], U = ST[UYG];
+const CMP = csv("tablo_karsilastirma.csv");
+const LOA = Object.fromEntries(csv("tablo_uyum_sinirlari.csv").map((r) => [r["küme"], r]));
+const SABIT = Object.fromEntries(csv("tablo_sabit_tahmin.csv").map((r) => [r["küme"], r]));
+const APP = Object.fromEntries(csv("tablo_uygulama.csv").map((r) => [r.kamera, r]));
+const pv = (p) => (p < 0.001 ? "<0,001" : p < 0.1 ? f(p, 3) : f(p, 2));
+const ozGa = (s) => `${f(s["MAE_kişi"])} [${f(s.GA_alt)}–${f(s["GA_üst"])}]`;
+const cmpRow = (ad, test, y) => {
+  const r = CMP.find((q) => q.test === test && q["yöntem"] === y);
+  if (!r) throw new Error(`tabloda yok: ${test} / ${y}`);
+  return [ad, f(r.MAE), ozGa(r), pv(r["p_kişi"]), pv(r["p_kişi_Holm"])];
+};
+const sumT = (body, from = "t=1") => new MathSum({ children: body, subScript: [mr(from)], superScript: [mr("T")] });
 
 const body = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 },
@@ -113,263 +130,436 @@ const body = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 280 }, children: [run("230541066@firat.edu.tr", { size: 18 })] }),
 
   new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 120 }, children: [run("Öz", { size: 28, bold: true })] }),
-  P("Uzaktan fotopletismografi (remote photoplethysmography, rPPG), yüz videosundaki gözle görülmeyen renk değişimlerinden " +
-    "nabız dalgasını ve kalp atım hızını (KAH) kestirir. Bu çalışmada klasik sinyal işlemeyle başlayıp derin öğrenmeye uzanan ve " +
-    "sonunda telefonun tarayıcısında, internete görüntü göndermeden, gerçek zamanlı çalışan bir rPPG sistemi geliştirilmiştir. " +
-    "Sistem yüzü bulur, 72 × 72 piksellik yüz kırpıntılarını FactorizePhys ağına verir, kestirilen kan hacmi nabız (BVP) dalgasından " +
-    "10 saniyelik pencerelerde KAH hesaplar. Model; MCD-rPPG, UBFC-rPPG ve PURE veri setlerinden 634 kişilik, 39,4 saatlik veriyle " +
-    "kişi ayrımı gözetilerek ince ayarlanmıştır. Eğitimde hiç kullanılmayan kişilerde ortalama mutlak hata (MAE), ana testte " +
-    `(28 video, 18 kişi) ${f(A.MAE_video)} atım/dakika (BPM), telefon ve yan USB kamerası testinde (28 video, 10 kişi) ` +
-    `${f(K.MAE_video)} BPM'dir; aynı testlerde klasik POS yöntemi 3,54 ve 15,63 BPM hata vermiştir.`),
-  P("Tarayıcı uygulaması 60 MCD kesitinde sahte kamera girdisiyle uçtan uca sınanmıştır. İlk ölçümde uygulamanın hatası (4,28 BPM), " +
-    "aynı modelin aynı saniyelerdeki çevrimdışı hatasının (1,74 BPM) iki katından fazla çıkmıştır. Saniyelik kayıtlar, uygulamanın " +
-    "gösterdiği değerin yaklaşık 2,2 saniye önceki bir pencereye ait olduğunu ortaya koymuştur. Sonuç ait olduğu zamanla " +
-    `eşleştirildiğinde uygulamanın hatası ${f(U.MAE_video)} BPM'ye inmiş ve çevrimdışı modele yaklaşmıştır. Kalan hatanın büyük kısmının ` +
-    "etiketten değil, modelin başın döndüğü ve yüzün kısmen örtüldüğü durumlardaki zayıflığından geldiği ve birkaç kişide toplandığı " +
-    "gösterilmiştir. Çalışma klinik doğrulama değildir; sonuçlar açık veri setleri ve önceden kaydedilmiş videolarla sınırlıdır."),
+  P("Uzaktan fotopletismografi (remote photoplethysmography, rPPG), yüz videosundaki küçük renk değişimlerinden kalp atım hızını (KAH) " +
+    "kestirir. Derin öğrenme modellerinin başarımı çoğunlukla kaydedilmiş videolarda raporlanır; aynı modelin canlı bir uygulama içinde " +
+    "ne kadar doğru çalıştığı ise daha az bilinmektedir. Bu çalışmada FactorizePhys ağı 634 kişinin 39,4 saatlik verisiyle ince " +
+    "ayarlanmış, telefon tarayıcısında çalışan ve görüntüyü cihazdan çıkarmayan bir uygulamaya aktarılmış ve iki ortamdaki başarım aynı " +
+    "kayıtlar üzerinde karşılaştırılmıştır. Eğitimde bulunmayan kişilerde ortalama mutlak hata (MAE), ana testte (28 video, 18 kişi) " +
+    `${f(A.MAE_video)}, telefon ve yan USB kamera testinde (28 video, 10 kişi) ${f(K.MAE_video)} atım/dakika (BPM) bulunmuştur. Hazır ` +
+    "ağırlıklara göre kazanç telefon ve yan kamerada belirgindir (7,47 BPM'den; düzeltilmiş p = 0,023), ana testte ise kişi düzeyinde " +
+    "anlamlı değildir. Uygulama, 60 kayıt kesitinin sahte kamera girdisi olarak verilmesiyle sınanmıştır. Uygulamanın görünen hatasının " +
+    "(2,89 BPM) önemli bir bölümünün, gösterilen değerin yaklaşık 2,2 saniye önce biten bir pencereye ait olmasından kaynaklandığı " +
+    `belirlenmiştir. Sonuç ait olduğu pencereyle eşleştirildiğinde hata ${f(U.MAE_video)} BPM'ye inmiş ve çevrimdışı modele ` +
+    `(${f(APP.Hepsi.cevrimdisi)} BPM) yaklaşmıştır. Bulgular, gerçek zamanlı rPPG sistemlerinde her kestirimin hangi zaman aralığına ait ` +
+    "olduğunun kaydedilmesi gerektiğini göstermektedir. Testler kayıtlı videolarla ve az sayıda kişiyle yapılmıştır; çalışma klinik " +
+    "doğrulama niteliği taşımaz."),
   new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 240 },
-    children: [run("Anahtar kelimeler: ", { bold: true }), run("uzaktan fotopletismografi, kalp atım hızı, derin öğrenme, FactorizePhys, " +
-      "tarayıcıda çıkarım, Bland–Altman analizi")] }),
+    children: [run("Anahtar kelimeler: ", { bold: true }), run("uzaktan fotopletismografi, kalp atım hızı, derin öğrenme, görüntü işleme, " +
+      "tarayıcıda çıkarım, uçtan uca doğrulama")] }),
 
+  new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 120 },
+    children: [run("Deep Learning-Based Contactless Heart Rate Measurement in a Smartphone Browser: Development and End-to-End Validation", { size: 26, bold: true })] }),
+  new Paragraph({ alignment: AlignmentType.JUSTIFIED, keepNext: true, spacing: { after: 120 }, children: [run("Abstract", { size: 28, bold: true })] }),
+  P("Remote photoplethysmography (rPPG) estimates heart rate from subtle colour changes in facial video. Deep learning models are mostly " +
+    "evaluated offline on recorded videos, and less is known about how accurately the same model performs inside a live application. In " +
+    "this study, a FactorizePhys network was fine-tuned on 39.4 hours of video from 634 subjects, deployed in a smartphone browser " +
+    "application that keeps all images on the device, and evaluated in both settings on the same recordings. On subjects unseen during " +
+    `training, the mean absolute error (MAE) was ${A.MAE_video.toFixed(2)} beats per minute (BPM) on the main test set (28 videos, 18 ` +
+    `subjects) and ${K.MAE_video.toFixed(2)} BPM on phone and side-view USB camera recordings (28 videos, 10 subjects). The gain over the ` +
+    "pretrained weights was clear for phone and side-view cameras (from 7.47 BPM; adjusted p = 0.023) but not significant at the subject " +
+    "level on the main test set. The application was tested by feeding 60 recorded clips as a virtual camera. A substantial part of its " +
+    "apparent error (2.89 BPM) arose because each displayed value belonged to a window that had ended about 2.2 seconds earlier. When " +
+    `matched to the correct window, the error decreased to ${U.MAE_video.toFixed(2)} BPM, close to that of the offline model ` +
+    `(${APP.Hepsi.cevrimdisi.toFixed(2)} BPM). These findings indicate that real-time rPPG systems should record the time interval to which each ` +
+    "estimate belongs. The tests used recorded videos and a small number of subjects, and do not constitute clinical validation."),
+  new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 240 },
+    children: [run("Keywords: ", { bold: true }), run("remote photoplethysmography, heart rate, deep learning, image processing, in-browser " +
+      "inference, end-to-end validation")] }),
+
+  // ------------------------------------------------------------ 1
   H1("1. Giriş"),
-  P("Fotopletismografi (PPG), deri altındaki kan hacmi değişimlerini optik olarak izleyen bir ölçüm tekniğidir. Parmak ucuna takılan " +
-    "oksimetreler ışık kaynağını ve algılayıcıyı cilde temas ettirir. Uzaktan PPG ise sıradan bir RGB kamerayla yüz derisinden yansıyan " +
-    "ışıktaki küçük değişimleri gözlemler; ortam ışığı ve tüketici kamerasıyla bu sinyalin ölçülebileceği gösterilmiştir [1]. Temas " +
-    "gerektirmemesi, rPPG'yi telefonla hızlı ölçüm, uzaktan sağlık izleme ve sürücü izleme gibi uygulamalar için çekici kılar."),
-  P("Nabızla ilişkili renk değişimi piksel değerlerinin yalnızca küçük bir kısmıdır. Baş hareketi, yüz ifadesi, aydınlatma değişimi, " +
-    "kamera pozlaması ve video sıkıştırması bu sinyali kolayca bastırır. Klasik yöntemler (CHROM, POS) renk kanallarını nabız dışı " +
-    "değişimleri bastıracak biçimde birleştirir [2], [3]. Derin öğrenme yöntemleri ise yüz videosundan BVP dalgasını uçtan uca " +
-    "kestirir; FactorizePhys bu yöntemlerden biridir ve uzamsal, zamansal ve kanal bilgisini matris ayrıştırmasıyla birlikte ele alır [4]."),
-  P("Yayınlanan çalışmalar çoğunlukla modelin çevrimdışı, tüm video üzerinde hesaplanan hatasını raporlar. Oysa bir telefon " +
-    "uygulamasında model canlı kameradan gelen karelerle, sınırlı işlem gücüyle ve gecikmeyle çalışır. Bu çalışmada modelin çevrimdışı " +
-    "başarımı ile aynı modelin tarayıcıdaki uçtan uca başarımı aynı videolar ve aynı saniyeler üzerinde karşılaştırılmıştır. Çalışmanın " +
-    "katkıları şunlardır:"),
-  numbered("Açık veri setleriyle ince ayarlanan bir FactorizePhys modelinin, kişi ayrımı gözetilmiş iki test kümesinde kişi düzeyinde " +
-    "güven aralığı ve Bland–Altman analiziyle raporlanması."),
-  numbered("Modelin telefon tarayıcısında, internete görüntü göndermeden çalışan bir uygulamaya aktarılması ve önceden kaydedilmiş " +
-    "videolarla uçtan uca doğrulanması."),
-  numbered("Uygulama ile çevrimdışı model arasındaki hata farkının kaynağının (sonucun zaman kayması) ölçülmesi ve giderilmesi; " +
-    "kalan hatanın etiket, görüntü ve model kaynaklarına ayrılması."),
+  H2("1.1. Problem ve Motivasyon"),
+  P("Fotopletismografi (PPG), doku içindeki kan hacmi değişimini ışığın soğurulmasındaki değişimden izleyen optik bir yöntemdir ve " +
+    "parmak ucu oksimetrelerinin temelini oluşturur [@allen]. Uzaktan PPG, aynı değişimi cilde dokunmadan, bir kamerayla yüzden yansıyan " +
+    "ışıkta arar. Bu sinyalin ortam ışığında ve tüketici kameralarıyla ölçülebildiği 2008'den beri bilinmektedir [@verkruysse], [@poh]. " +
+    "Ek donanım gerektirmemesi, yöntemi uzaktan sağlık izleme gibi uygulamalar için çekici kılmaktadır [@mcduff]."),
+  P("Yöntemin temel güçlüğü sinyalin zayıflığıdır. Nabza bağlı renk değişimi, piksel değerinin çok küçük bir bölümüdür; baş hareketi, " +
+    "yüz ifadesi, aydınlatma ve pozlama değişimi ile video sıkıştırması bu değişimi kolayca bastırabilir. Telefonla yapılan ölçümde " +
+    "bunlara sınırlı işlem gücü, değişken kare hızı ve kullanıcının kamerayı tutuş açısı eklenir."),
 
+  H2("1.2. İlgili Çalışmalar"),
+  P("**Sinyal işleme tabanlı yöntemler.** İlk çalışmalar yeşil kanalın doğrudan kullanılmasına [@verkruysse] ve bağımsız bileşen " +
+    "analizine [@poh] dayanır. CHROM [@dehaan] ve POS [@wang], cilt yansımasının optik modelinden yola çıkarak renk kanallarını " +
+    "aydınlatma ve hareket kaynaklı değişimi bastıracak biçimde birleştirir. Bu yöntemler eğitim verisi gerektirmez, ancak yüzün yandan " +
+    "görüldüğü kayıtlarda başarımları belirgin biçimde düşmektedir [@egorov]."),
+  P("**Derin öğrenme yöntemleri.** DeepPhys [@chen] evrişimli dikkat ağlarıyla, PhysNet [@yu19] uzamsal-zamansal evrişimle nabız " +
+    "sinyalini videodan uçtan uca kestirmiştir. PhysFormer [@yu22] uzun erimli zamansal ilişkileri dönüştürücü mimarisiyle modeller. " +
+    "FactorizePhys [@joshi24] uzamsal, zamansal ve kanal dikkatini negatif olmayan matris ayrıştırmasıyla birlikte hesaplar; MMRPhys " +
+    "[@joshi25] bu yaklaşımı hedef sinyale bağlı bir kısıtla genişletir. FacePhys [@tang] ise durum uzayı modellerini kullanır. " +
+    "rPPG-Toolbox [@toolbox] bu tür yöntemlerin ortak koşullarda karşılaştırılmasını sağlayan açık bir yazılımdır."),
+  P("**Cihaz üzerinde çalışma.** MTTS-CAN [@liu20] mobil işlemcilerde gerçek zamanlı çalışan bir ağ, EfficientPhys [@liu23] ise basit ve " +
+    "hızlı bir mimari önermiştir. MMRPhys'in tarayıcıda çalışan bir gösterimi de bulunmaktadır [@joshi25]. Dolayısıyla bir rPPG " +
+    "modelinin cihaz üzerinde gerçek zamanlı çalıştırılabildiği bilinmektedir."),
+  P("**Etiket kalitesi.** Zhan ve ark. [@zhan], referans sinyalin faz ve spektral içerik gibi özelliklerinin evrişimli ağların eğitiminde " +
+    "beklenenden daha kritik olabileceğini bildirmiştir. Bu çalışmada kullanılan MCD-rPPG veri setinin yazarları da önden kamerada " +
+    "eşzamanlamanın yan kameralara göre belirgin biçimde daha iyi olduğunu göstermiş, farkı en azından kısmen POS yönteminin " +
+    "yetersizliğine bağlamıştır [@egorov]."),
+
+  H2("1.3. Araştırma Soruları ve Katkılar"),
+  P("Kaydedilmiş video üzerindeki değerlendirme, canlı uygulamanın koşullarını tam olarak yansıtmaz: uygulamada kareler düzensiz gelir, " +
+    "model gecikmeyle çalışır ve gelecekteki kareler kullanılamaz. Bu farkın ölçülen doğruluğa etkisi ayrıca incelenmelidir. " +
+    "Çalışma üç soruya yanıt aramaktadır:"),
+  numbered("Açık veri setleriyle yapılan ince ayar, eğitimde bulunmayan kişilerde ve farklı kamera açılarında hatayı ne ölçüde düşürür?"),
+  numbered("Aynı model, aynı kayıtlarda, tarayıcı uygulaması içinde çevrimdışı koşudakiyle aynı doğruluğa ulaşır mı; ulaşmıyorsa fark " +
+    "nereden kaynaklanır?"),
+  numbered("Kalan hata referans sinyalden mi, modelden mi gelmektedir ve kişiler arasında nasıl dağılmaktadır?"),
+  P("Çalışmanın başlıca katkısı, çevrimdışı model ile tarayıcı uygulamasını aynı kayıtların aynı saniyelerinde karşılaştıran bir " +
+    "uçtan uca doğrulama düzeni ve bu düzenle ortaya çıkarılan zaman eşleştirme hatasıdır. Buna ek olarak, MCD-rPPG'nin yan " +
+    "kameralarındaki etiket kayması ölçülmüş, sonuçlar kişi düzeyinde belirsizlikleriyle verilmiş ve iyileşme sağlamayan deneyler de " +
+    "raporlanmıştır."),
+
+  // ------------------------------------------------------------ 2
   H1("2. Materyal ve Metot"),
-  H2("2.1. Veri Setleri"),
-  P("Eğitimde üç açık veri seti kullanılmıştır. **MCD-rPPG** [5], her kişiyi aynı anda önden webcam, telefon (Iriun) ve yan USB " +
-    "kamerasıyla, dinlenme ve egzersiz sonrası koşullarda kaydeder; referans parmak PPG'sidir. **UBFC-rPPG** [6] 42 kişinin önden webcam " +
-    "kayıtlarını ve oksimetre dalgasını içerir. **PURE** [7] 10 kişinin altı farklı baş hareketi senaryosunda kaydedilmiş oturumlarından " +
-    "oluşur. Yüzün karelerin yarısından azında bulunduğu videolar çıkarıldıktan sonra eğitim verisi 3.098 video, 634 kişi ve 39,4 saattir " +
-    "(MCD 3.006 video, her videonun ilk 45 saniyesi; UBFC 34 kişi; PURE 58 oturum)."),
-  P("Test kişileri eğitimde ve doğrulamada hiç kullanılmamıştır. Üç test kümesi Tablo 1'de verilmiştir. Aynı kişinin birden çok " +
-    "videosu bulunduğundan video ve pencere sayısı bağımsız örnek sayısı olarak yorumlanmamış; belirsizlik kişi düzeyinde hesaplanmıştır."),
+  H2("2.1. Kuramsal Temel"),
+  P("Kameranın k. cilt pikselinde t anında kaydettiği renk vektörü, iki renkli yansıma modeline göre Denklem 1 ile ifade edilir [@wang]:"),
+  eq([sub("C", "k"), mr("(t)=I(t)·("), sub("v", "s"), mr("(t)+"), sub("v", "d"), mr("(t))+"), sub("v", "n"), mr("(t)")], 1),
+  P("Burada I(t) aydınlatma şiddetini, v_{s}(t) cilt yüzeyinden doğrudan yansıyan bileşeni, v_{d}(t) doku içinden dönen ve kan hacmiyle değişen " +
+    "bileşeni, v_{n}(t) algılayıcı gürültüsünü gösterir. rPPG'nin amacı, doku içinden dönen bileşendeki nabız değişimini diğer terimlerden " +
+    "ayırmaktır. Karşılaştırma yöntemi olarak kullanılan POS [@wang], zamansal ortalamasına bölünmüş renk kanallarını (Rₙ, Gₙ, Bₙ) cilt " +
+    "tonuna dik bir düzleme izdüşürür ve iki izdüşümü standart sapmalarının oranıyla birleştirir:"),
+  eq([sub("S", "1"), mr("="), sub("G", "n"), mr("−"), sub("B", "n"), mr(",   "), sub("S", "2"), mr("=−2"), sub("R", "n"), mr("+"),
+    sub("G", "n"), mr("+"), sub("B", "n"), mr(",   h="), sub("S", "1"), mr("+"),
+    frac([mr("σ("), sub("S", "1"), mr(")")], [mr("σ("), sub("S", "2"), mr(")")]), sub("S", "2")], 2),
+  P("Derin öğrenme yöntemi ise bu ayrımı sabit bir izdüşümle değil, veriden öğrenilen doğrusal olmayan bir fonksiyonla yapar."),
+
+  H2("2.2. Veri Setleri ve Veri Ayrımı"),
+  P("Eğitimde üç açık veri seti kullanılmıştır. **MCD-rPPG** [@egorov] 600 kişiyi önden web kamerası, telefon kamerası (Iriun) ve yan " +
+    "USB kamerasıyla, dinlenme durumunda ve egzersizden sonra kaydeder; referans parmak PPG'sidir. **UBFC-rPPG** [@bobbia] 42 kişinin " +
+    "önden web kamerası kayıtlarını ve oksimetre dalgasını içerir. **PURE** [@stricker], 10 kişinin altı baş hareketi senaryosundaki " +
+    "kayıtlarından oluşur. Yüzün karelerin yarısından azında bulunduğu videolar çıkarıldıktan sonra eğitim ve doğrulama havuzu 3.098 " +
+    "video, 634 kişi ve 39,4 saattir: MCD'den 3.006 video (her videonun ilk 45 saniyesi), UBFC'den 34 kişi ve PURE'dan 58 oturum. " +
+    "Kişilerin yaklaşık %10'u doğrulamaya ayrılmıştır."),
+  P("Ayrım video değil kişi düzeyinde yapılmış, test kişileri eğitimde ve doğrulamada hiç kullanılmamıştır. Üç test kümesi Tablo 1'de " +
+    "verilmiştir. Telefon/yan USB testi ve uygulama testi, ana testteki 10 MCD kişisinin kayıtlarını kullandığından üç küme " +
+    "birbirinden bağımsız değildir. MCD test kayıtları eğitimdekilerle aynı kamera türlerinden ve aynı kayıt ortamından geldiği için bu " +
+    "testler yeni kişilere genellemeyi ölçer, yeni bir ortama ya da cihaza genellemeyi ölçmez."),
   table(["Test kümesi", "İçerik", "Video", "Kişi"], [
-    ["Ana test", "8 UBFC kişisi + 10 MCD kişisinin önden webcam kayıtları (dinlenme ve egzersiz sonrası)", "28", "18"],
-    ["Telefon / yan USB", "Aynı 10 MCD kişisinin telefon ve yan USB kamerası kayıtları (yüz filtresinden geçen)", "28", "10"],
+    ["Ana test", "8 UBFC kişisi ve 10 MCD kişisinin önden web kamerası kayıtları (dinlenme ve egzersiz sonrası)", "28", "18"],
+    ["Telefon / yan USB", "Aynı 10 MCD kişisinin telefon (19 video) ve yan USB kamera (9 video) kayıtları; yüzü yeterli karede bulunanlar", "28", "10"],
     ["Uygulama testi", "10 MCD kişisi × 3 kamera × 2 durum; her videonun 30–70. saniyeleri", "60 kesit", "10"],
   ], [1900, 5300, 1100, 900]),
   caption("Tablo 1. Test kümeleri. Test kişileri eğitim ve doğrulamada kullanılmamıştır."),
 
-  H2("2.2. Ön İşleme ve Etiket Düzeltmeleri"),
-  P("Yüz, Haar kaskadı [8] ile 30 karede bir bulunur; kutu 1,5 kat büyütülerek 72 × 72 piksele küçültülür. Videolar kare zaman " +
-    "damgalarıyla 30 Hz'e yeniden örneklenir; bu adım önemlidir, çünkü MCD'nin bazı videoları 24 fps'dir ve kareler 30 fps sayılırsa " +
-    "zaman 1,25 kat hızlanır. Referans PPG dalgası aynı zaman eksenine enterpole edilir."),
-  P("Veri hazırlığı sırasında iki etiket sorunu bulunmuş ve düzeltilmiştir. Birincisi, MCD'nin parmak PPG'si UBFC ve PURE'a göre ters " +
-    "işaretlidir (ön eğitimli modelin çıktısıyla korelasyon yaklaşık −0,75); eğitimde işaret çevrilmiştir. İkincisi, MCD'nin yan " +
-    "kameralarında etiket görüntüye göre sabit bir süre kayıktır: 150'şer videonun ortalama korelasyon eğrisinde önden kameraya göre " +
-    "telefon 4, yan USB 8 kare (yaklaşık 270 ms, nabız periyodunun yarısı) geridedir. Bu kayma düzeltilmeden eğitilen modelde etiket yan " +
-    "kamerada fiilen ters işaretli kalmaktadır."),
+  H2("2.3. Ön İşleme ve Etiket Düzeltmeleri"),
+  P("Yüz, Haar kaskadı [@viola] ile 30 karede bir bulunur; yüz kutusu 1,5 kat büyütülür ve kırpıntı 72 × 72 piksele küçültülür. Videolar, " +
+    "kare zaman damgaları kullanılarak 30 Hz'e yeniden örneklenir ve referans dalga aynı zaman eksenine enterpole edilir. Zaman " +
+    "damgalarının kullanılması gereklidir: MCD'deki bazı videolar 24 kare/saniyedir ve bunların 30 kare/saniye varsayılması nabzı 1,25 " +
+    "kat yüksek gösterir."),
+  P("Veri hazırlığında iki etiket sorunu belirlenmiştir. Birincisi, MCD'nin parmak PPG'si UBFC ve PURE'a göre ters işaretlidir: hazır " +
+    "modelin çıktısıyla korelasyon MCD'de yaklaşık −0,75, UBFC'de +0,86'dır. Eğitimde MCD etiketinin işareti çevrilmiştir. İkincisi, yan " +
+    "kameralarda etiket görüntüye göre kayıktır. Her kamera için 150 videonun ortalama çapraz korelasyon eğrisi, önden kameraya göre " +
+    "telefonda 4 kare (yaklaşık 130 ms), yan USB kamerada 8 kare (yaklaşık 270 ms) kayma göstermiştir. İkinci değer, nabız periyodunun " +
+    "yarısına yakındır; düzeltilmediğinde etiket bu kamerada fiilen ters işaretli kalır. Etiketler bu sabit kaymalar kadar geciktirilmiştir."),
+  P("Her iki sorun da güç spektrumunu, dolayısıyla etiketten hesaplanan nabzı etkilemez. Bu nedenle yalnız nabız değerine bakan bir " +
+    "kalite kontrolünde görünmezler; dalga biçimini hedefleyen bir kayıp fonksiyonunda ise çelişkili eğitim hedefi oluştururlar."),
 
-  H2("2.3. Derin Model ve Eğitim"),
-  P("Model FactorizePhys'tir [4]: 3B evrişimli bir kodlayıcı ve uzamsal-zamansal-kanal dikkatini matris ayrıştırmasıyla hesaplayan " +
-    "bir modülden oluşur. Girdi 161 kare × 72 × 72 RGB'dir (ağ kare farklarını kendi içinde alır), çıktı 160 örneklik (yaklaşık 5,3 s) " +
-    "BVP dalgasıdır. Model, rPPG-Toolbox'ın [9] PURE üzerinde eğitilmiş ağırlıklarından başlatılmış ve ardışık ince ayar turlarıyla " +
-    "geliştirilmiştir; uygulamada kullanılan model beşinci turun son epoch ağırlıklarıdır. Eğitim ayarları Tablo 2'de verilmiştir."),
+  H2("2.4. Derin Model ve Eğitim"),
+  P("Kullanılan model FactorizePhys'tir [@joshi24]. Üç boyutlu evrişimli bir kodlayıcıdan ve dikkat haritasını negatif olmayan matris " +
+    "ayrıştırmasıyla hesaplayan bir modülden oluşur; toplam 52.169 parametresi vardır. Ağ, 161 ardışık RGB karenin farklarından 160 " +
+    "örneklik (yaklaşık 5,3 saniye) bir kan hacmi nabız (BVP) dalgası üretir. Eğitimde, kestirilen dalga x ile referans dalga y " +
+    "arasındaki Pearson korelasyonuna dayanan kayıp en aza indirilmiştir (T = 160):"),
+  eq([mr("L=1−"), frac([sumT([mr("("), sub("x", "t"), mr("−x̄)("), sub("y", "t"), mr("−ȳ)")])],
+    [new MathRadical({ children: [sumT([mr("("), sub("x", "t"), mr("−x̄)²")]), sumT([mr("("), sub("y", "t"), mr("−ȳ)²")])] })])], 3),
+  P("Bu kayıp genlikten bağımsızdır, ancak dalganın fazına ve işaretine duyarlıdır; Bölüm 2.3'teki etiket düzeltmeleri bu nedenle önem taşır."),
+  P("Eğitim, rPPG-Toolbox'ın [@toolbox] PURE üzerinde eğitilmiş ağırlıklarından başlatılmış ve ardışık aşamalarla sürdürülmüştür: önce 160 " +
+    "MCD kişisiyle kısa bir eğitim, ardından 590 MCD kişisine genişletilen eğitim (toplam 200 epoch) ve düzeltilmiş etiketlerle iki ek " +
+    "ince ayar (100'er epoch). Uygulamada kullanılan model son aşamanın son epoch ağırlıklarıdır; bu aşamanın ayarları Tablo 2'dedir. " +
+    "Doğrulama hatası 29 videoya dayandığından epoch'tan epoch'a oynamaktadır; bu nedenle en düşük doğrulama hatalı epoch yerine son " +
+    "epoch kullanılmıştır."),
   table(["Ayar", "Değer"], [
-    ["Kayıp fonksiyonu", "Negatif Pearson korelasyonu"],
-    ["Optimizasyon", "AdamW, cosine öğrenme oranı"],
-    ["Eğitim süresi", "100 epoch × 500 adım × 8 parça (160 kare)"],
-    ["Veri artırma", "Yatay çevirme, hız 0,8–1,25×, parlaklık ×0,8–1,2"],
-    ["Model seçimi", "Son epoch (doğrulama kümesi küçük olduğundan en iyi epoch seçimi gürültülüdür)"],
+    ["Kayıp fonksiyonu", "1 − Pearson korelasyonu (Denklem 3)"],
+    ["Optimizasyon", "AdamW [@adamw], ağırlık sönümü 10⁻⁴, gradyan normu sınırı 5"],
+    ["Öğrenme oranı", "10⁻⁴, kosinüs azalma"],
+    ["Eğitim süresi", "100 epoch × 500 adım × 8 parça (her parça 160 kare)"],
+    ["Veri artırma", "Yatay çevirme, 0,8–1,25 kat hız değişimi, 0,8–1,2 kat parlaklık"],
     ["Donanım", "Kaggle, NVIDIA T4 GPU"],
   ], [2600, 6400]),
-  caption("Tablo 2. Beşinci tur ince ayarının hiperparametreleri."),
+  caption("Tablo 2. Son ince ayar aşamasının hiperparametreleri."),
 
-  H2("2.4. Nabız Kestirimi"),
-  P("Modelin ürettiği dalganın yavaş eğilimi Tarvainen yöntemiyle giderilir, dalga 0,7–3,5 Hz (42–210 BPM) aralığında 3. dereceden " +
-    "Butterworth bant geçiren süzgeçten geçirilir. KAH, 10 saniyelik " +
-    "pencerelerde 1 saniyelik adımlarla güç spektrumunun tepesinden bulunur. Tek tek pencerelerde gürültü tepeleri yanlış seçilebildiği " +
-    "için çevrimdışı değerlendirmede Viterbi algoritmasıyla [10] ardışık pencereler arasında fizyolojik olarak ani olmayan frekans yolu " +
-    "seçilir. Canlı uygulama geleceği bilmediğinden aynı fikrin çevrimiçi biçimini (ileri yönlü olasılık takibi) kullanır. Referans KAH " +
-    "parmak PPG'sinden aynı pencerelerde spektrum tepesiyle hesaplanır."),
+  H2("2.5. Dalgadan Nabız Kestirimi"),
+  P("Dalganın yavaş eğilimi Tarvainen yöntemiyle [@tarvainen] giderilir, ardından 0,7–3,5 Hz (42–210 BPM) aralığında üçüncü dereceden " +
+    "Butterworth bant geçiren süzgeç uygulanır. Güç spektrumu 10 saniyelik pencerelerde, 1 saniyelik adımlarla ve 0,5 BPM aralıklı bir " +
+    "ızgarada hesaplanır. Pencereler tek tek ele alındığında gürültü tepeleri yanlış seçilebildiğinden, çevrimdışı değerlendirmede nabız " +
+    "dizisi Viterbi algoritmasıyla [@forney] bütün kayıt üzerinden seçilir:"),
+  eq([new MathSuperScript({ children: [mr("f")], superScript: [mr("*")] }), mr(" = arg "), new MathSubScript({ children: [mr("max")], subScript: [mr("f")] }), mr(" [ "),
+    sumT([mr("log("), sub("P", "t"), mr("("), sub("f", "t"), mr(")+ε)")]), mr(" − "),
+    sumT([frac([mr("("), sub("f", "t"), mr("−"), sub("f", "t−1"), mr(")²")], [mr("2σ²")])], "t=2"), mr(" ]")], 4),
+  P("Burada Pₜ(f) t. pencerenin en büyük değerine bölünmüş güç spektrumu, T pencere sayısı, ε = 10⁻⁶ ve σ = 4 BPM'dir. İkinci terim, " +
+    "ardışık pencereler arasındaki ani nabız değişimlerini cezalandırır. Viterbi bütün kaydı gerektirdiğinden canlı uygulamada " +
+    "kullanılamaz; uygulama aynı gözlem ve geçiş modelini yalnız geçmiş veriyle güncelleyen ileri yönlü bir Bayes süzgeci kullanır. " +
+    "Referans nabız, parmak PPG'sinden aynı pencerelerde spektrum tepesiyle hesaplanır."),
 
-  H2("2.5. Tarayıcı Uygulaması"),
-  P("Uygulama, telefonda kurulum gerektirmeyen bir web uygulamasıdır (PWA) ve bütün görüntü işleme cihazda yapılır (Şekil 1). Yüz, hızlı " +
-    "pico dedektörüyle [11] aranır; bulunamazsa (yan açı, telefon görüntüsü) YuNet [12] devreye girer. Model ONNX biçimindedir ve " +
-    "onnxruntime-web ile ayrı bir iş parçacığında (Web Worker) WebAssembly ya da WebGPU üzerinde çalışır. Model, son 161 karelik pencereyi " +
-    "düzenli aralıklarla işler; ardışık pencerelerin çıktıları sin² ağırlığıyla üst üste eklenerek sürekli bir dalga elde edilir ve KAH " +
-    "bu dalganın son 10 saniyesinden hesaplanır. Arayüz nabzı, sinyal kalitesini, dalgayı ve spektrumu birlikte gösterir (Şekil 2)."),
+  H2("2.6. Tarayıcı Uygulaması"),
+  P("Uygulama, telefonda kurulum gerektirmeyen bir web uygulamasıdır ve bütün görüntü işleme cihazda yapılır (Şekil 1). Yüz önce hızlı " +
+    "pico dedektörüyle [@markus] aranır; bulunamazsa YuNet [@yunet] devreye girer. Model ONNX biçimine dönüştürülmüş (252 KB) ve " +
+    "onnxruntime-web ile ayrı bir iş parçacığında, WebAssembly ya da WebGPU üzerinde çalıştırılmıştır. Model 161 karelik pencereyi " +
+    "düzenli aralıklarla işler. Ardışık çıktılar, i. örnekte wᵢ = sin²(π(i + ½)/160) ağırlığıyla üst üste eklenir; böylece parça " +
+    "ortaları öne çıkar ve bağlamı kısa olan kenarlar bastırılır. Nabız, bu birleşik dalganın son 10 saniyesinden hesaplanır. Arayüz " +
+    "nabzı, sinyal kalitesini, dalgayı ve spektrumu birlikte gösterir (Şekil 2)."),
   ...figure(FIG_ARCH, 620, "Şekil 1. Tarayıcı uygulamasının mimarisi. Kamera kareleri cihazdan çıkmaz."),
-  ...figure(FIG_APP, 205, "Şekil 2. Uygulamanın ekran görüntüsü (sürüm 20). Girdi, gerçek bir kişi değil, sentetik yüz videosudur."),
+  ...figure(FIG_APP, 180, "Şekil 2. Uygulamanın ekran görüntüsü (sürüm 20). Girdi, gerçek bir kişi değil, sentetik yüz videosudur."),
 
-  H2("2.6. Değerlendirme Ölçütleri"),
-  P("Pencere başına tahmin edilen KAH ŷᵢ ve referans KAH yᵢ olmak üzere ortalama mutlak hata (MAE), kök ortalama kare hata (RMSE) ve " +
-    "Pearson korelasyonu (r) Denklem 1–3 ile hesaplanır:"),
-  eq([mr("MAE="), frac([mr("1")], [mr("N")]), sumN([mr("|"), sub("ŷ", "i"), mr("−"), sub("y", "i"), mr("|")])], 1),
-  eq([mr("RMSE="), new MathRadical({ children: [frac([mr("1")], [mr("N")]), sumN([mr("("), sub("ŷ", "i"), mr("−"), sub("y", "i"), mr(")²")])] })], 2),
+  H2("2.7. Değerlendirme Düzeni ve İstatistiksel Analiz"),
+  P("Pencere başına kestirilen nabız ŷᵢ, referans nabız yᵢ ve pencere sayısı N olmak üzere ortalama mutlak hata (MAE), kök ortalama kare " +
+    "hata (RMSE) ve Pearson korelasyonu (r) hesaplanmıştır:"),
+  eq([mr("MAE="), frac([mr("1")], [mr("N")]), sumN([mr("|"), sub("ŷ", "i"), mr("−"), sub("y", "i"), mr("|")])], 5),
+  eq([mr("RMSE="), new MathRadical({ children: [frac([mr("1")], [mr("N")]), sumN([mr("("), sub("ŷ", "i"), mr("−"), sub("y", "i"), mr(")²")])] })], 6),
   eq([mr("r="), frac([sumN([mr("("), sub("ŷ", "i"), mr("−ȳ̂)("), sub("y", "i"), mr("−ȳ)")])],
-    [new MathRadical({ children: [sumN([mr("("), sub("ŷ", "i"), mr("−ȳ̂)²")]), sumN([mr("("), sub("y", "i"), mr("−ȳ)²")])] })])], 3),
-  P("Aynı kişiye ait pencereler bağımsız olmadığından MAE ayrıca önce kişi başına ortalanmış, %95 güven aralığı (GA) kişiler üzerinden " +
-    "10.000 tekrarlı küme bootstrap ile [13] hesaplanmıştır. Tahmin ile referansın uyumu Bland–Altman analiziyle [14] incelenmiştir: " +
-    "farkların ortalaması (sapma) ve ortalama ± 1,96 standart sapma (uyum sınırları). İki yöntem aynı videolarda video başına " +
-    "eşleştirilmiş Wilcoxon işaretli sıra testiyle [15] karşılaştırılmış, p < 0,05 anlamlı kabul edilmiştir."),
+    [new MathRadical({ children: [sumN([mr("("), sub("ŷ", "i"), mr("−ȳ̂)²")]), sumN([mr("("), sub("y", "i"), mr("−ȳ)²")])] })])], 7),
+  P("Aynı kişinin pencereleri ve videoları bağımsız gözlem değildir. Bu nedenle video başına MAE'lerin ortalamasının yanında kişi başına " +
+    "MAE de verilmiş ve %95 güven aralığı (GA) kişiler üzerinden 10.000 tekrarlı bootstrap ile [@efron] hesaplanmıştır. Yöntemler, kişi " +
+    "başına MAE üzerinde eşleştirilmiş Wilcoxon işaretli sıra testiyle [@wilcoxon] karşılaştırılmış; Tablo 3 ve Tablo 5'teki 13 " +
+    "karşılaştırma tek bir aile sayılarak p değerleri Holm yöntemiyle [@holm] düzeltilmiştir. Anlamlılık sınırı 0,05'tir. Anlamlı fark " +
+    "bulunmaması eşdeğerlik olarak yorumlanmamıştır."),
+  P("Kestirim ile referansın uyumu Bland–Altman analiziyle [@ba86] incelenmiştir. Uyum sınırları, tekrarlı ölçümlere uygun biçimde, farkın " +
+    "kişiler arası ve kişi içi varyans bileşenlerinin toplamından hesaplanmıştır [@ba07]. Alt ölçüt olarak, bütün pencerelere kümenin " +
+    "referans medyanını yazan sabit bir kestirici de değerlendirilmiştir; hatası bu ölçütten yüksek olan bir yöntem, o koşulda " +
+    "kullanılabilir nabız bilgisi sağlamıyor demektir."),
+  P("**Uçtan uca test.** Uygulama testinin 60 kesiti, masaüstü bilgisayardaki Chrome tarayıcısına sahte kamera olarak gerçek zamanlı " +
+    "verilmiştir. Aynı model, aynı saniyelerde ve uygulamanın yüz bulma yöntemiyle hazırlanmış kırpıntılarda çevrimdışı olarak da " +
+    "çalıştırılmıştır. Böylece iki ölçüm arasındaki farkın büyük ölçüde canlı hattan (kare akışı, zamanlama ve çevrimiçi izleme) " +
+    "kaynaklanması sağlanmıştır."),
 
+  // ------------------------------------------------------------ 3
   H1("3. Deneysel Bulgular"),
   H2("3.1. Çevrimdışı Test Sonuçları"),
-  P("Tablo 3, ince ayarlanan modeli aynı test videolarında klasik POS yöntemiyle ve PURE üzerinde eğitilmiş hazır FactorizePhys " +
-    "ağırlıklarıyla karşılaştırır. İnce ayar, özellikle telefon ve yan USB kameralarında belirleyicidir: hazır model bu kameralarda " +
-    "7,47 BPM hata verirken ince ayarlı model 1,64 BPM vermektedir. Bu kazancın önemli bir kısmı, eğitimde aynı kamera türlerinin " +
-    "bulunmasından ve 2.2'deki etiket düzeltmelerinden gelmektedir."),
-  table(["Yöntem (Viterbi ile)", "Ana test", "Telefon / yan USB"], [
-    ["POS (klasik)", "3,54", "15,63"],
-    ["FactorizePhys, PURE hazır ağırlık", "2,57", "7,47"],
-    ["FactorizePhys, ince ayarlı (bu çalışma)", f(A.MAE_video), f(K.MAE_video)],
-  ], [4600, 2000, 2400], { boldRows: [2] }),
-  caption("Tablo 3. Video başına pencere MAE'lerinin ortalaması (BPM). POS'un telefon/USB değeri modelle aynı yüz kırpıntısı üzerinde hesaplanmıştır."),
-  P("Şekil 3, telefon ve yan USB testinden tipik bir kaydı göstermektedir. En iyi kayıt değil, hatası 28 videonun medyanına (0,97 BPM) " +
-    "en yakın telefon kaydı seçilmiştir. Kestirilen dalganın biçimi parmak PPG'sinden yer yer ayrılsa da iki spektrumun tepesi birbirine " +
-    "yakındır ve kestirilen nabız referansı izlemektedir."),
-  ...figure(FIG_WAVE, 560, "Şekil 3. Telefon kamerasıyla tipik bir kayıt (MAE 0,96 BPM): (a) nabız dalgası, (b) güç spektrumu, (c) nabzın zamanla değişimi. Turuncu: parmak PPG'si, yeşil: yüz videosu. (a)'da dalgalar görsel karşılaştırma için sabit bir kaymayla (333 ms) hizalanmıştır."),
-  P("Tablo 4 ince ayarlı modelin ayrıntılı istatistiklerini verir. Kişi düzeyindeki MAE video ortalamasına yakındır, ancak güven " +
-    "aralıkları test kümesinin küçüklüğünü yansıtmaktadır: ana testte kişi başına MAE " +
-    `${f(A.MAE_kişi)} BPM (%95 GA ${f(A.GA_alt)}–${f(A.GA_üst)}), telefon/USB testinde ${f(K.MAE_kişi)} BPM ` +
-    `(%95 GA ${f(K.GA_alt)}–${f(K.GA_üst)}) olmuştur. Ana testte UBFC kişilerinin hatası (${f(AU.MAE_video)} BPM) MCD kişilerinden ` +
-    `(${f(AM.MAE_video)} BPM) yüksektir; UBFC'nin iki videosunda referans sinyalin kendisi düşük kalitelidir.`),
-  table(["Küme", "Kişi / pencere", "MAE (video ort.)", "Kişi MAE [%95 GA]", "RMSE", "r", "≤5 BPM", "Sapma [uyum sınırları]"],
-    ["Ana test", "Telefon / yan USB", "Uygulama v20 (60 kesit)"].map((k) => {
-      const s = ST[k];
-      return [k.replace(" (60 kesit)", ""), `${s["kişi"]} / ${s.pencere}`, f(s.MAE_video), `${f(s.MAE_kişi)} [${f(s.GA_alt)}–${f(s.GA_üst)}]`,
-        f(s.RMSE), f(s.r, 3), `%${f(s["≤5BPM%"], 1)}`, `${sg(s.BA_sapma)} [${sg(s.BA_alt)}, ${sg(s.BA_üst)}]`];
-    }), [1500, 1150, 700, 1750, 750, 750, 900, 2000]),
-  caption("Tablo 4. İnce ayarlı modelin istatistikleri (BPM). GA: kişiler üzerinden küme bootstrap. Uygulama satırı 3.2'deki düzeltilmiş eşleştirmeyle."),
-  P("Şekil 4'teki Bland–Altman grafikleri sistematik bir sapma olmadığını göstermektedir (sapma her kümede 1 BPM'nin altında). " +
-    "Noktaların büyük çoğunluğu sıfır çevresinde toplanmakta, hata birkaç videodaki uzak noktalardan gelmektedir. Uyum sınırları " +
-    "pencereler bağımsız sayılarak hesaplandığından iyimser kabul edilmelidir."),
-  ...figure(FIG_BA, 640, "Şekil 4. Bland–Altman grafikleri: ana test, telefon/yan USB testi ve tarayıcı uygulaması (v20). Düz çizgi sapma, kesikli çizgiler uyum sınırlarıdır."),
+  P("Tablo 3 ve Şekil 3, ince ayarlı modeli POS ve hazır FactorizePhys ağırlıklarıyla karşılaştırmaktadır. Telefon ve yan USB " +
+    "kameralarında ince ayar belirleyicidir: hazır ağırlıkların 7,47 BPM olan hatası 1,64 BPM'ye inmiş, 28 videonun 27'sinde 0,5 BPM'den " +
+    "fazla iyileşme görülmüş, hiçbirinde aynı ölçüde kötüleşme olmamıştır. Bu testte POS'un hatası (15,63 BPM), sabit kestiricininkinden " +
+    `(${f(SABIT[TEL].MAE)} BPM) de yüksektir; yani POS bu kamera açılarında kullanılabilir bir nabız bilgisi sağlamamıştır.`),
+  P("Ana testte ince ayarlı model en düşük hatayı vermiştir, ancak hazır ağırlıklara üstünlüğü kişi düzeyinde anlamlı değildir (düzeltilmiş " +
+    "p = 0,32). Alt gruplar bunun nedenini göstermektedir. MCD'nin önden kayıtlarında hata 3,03'ten 0,86 BPM'ye düşerken UBFC " +
+    "kayıtlarında düşmemiş, 1,42 yerine 1,70 BPM olmuştur. Dolayısıyla kazanç, eğitim verisinin büyük bölümünü oluşturan MCD koşullarında " +
+    "toplanmaktadır. UBFC grubunda iki videonun (subject3 ve subject4) referans sinyali düşük kalitelidir; sonuçlar bu videolar " +
+    "çıkarılmadan verilmiştir."),
+  table(["Yöntem", "MAE (video)", "MAE (kişi) [%95 GA]", "p", "p (Holm)"], [
+    ["**Ana test (28 video, 18 kişi)**", "", "", "", ""],
+    ["Sabit kestirici (referans medyanı)", f(SABIT[ANA].MAE), "–", "–", "–"],
+    cmpRow("POS, yüz kırpıntısı", ANA, "POS (yüz kırpıntısı)"),
+    cmpRow("POS, tüm yüz bölgesi", ANA, "POS (tüm yüz)"),
+    cmpRow("FactorizePhys, hazır ağırlık", ANA, "FactorizePhys, PURE hazır ağırlık"),
+    ["FactorizePhys, ince ayarlı (bu çalışma)", `**${f(A.MAE_video)}**`, `**${ozGa(A)}**`, "–", "–"],
+    ["**Telefon / yan USB (28 video, 10 kişi)**", "", "", "", ""],
+    ["Sabit kestirici (referans medyanı)", f(SABIT[TEL].MAE), "–", "–", "–"],
+    cmpRow("POS, yüz kırpıntısı", TEL, "POS (yüz kırpıntısı)"),
+    cmpRow("FactorizePhys, hazır ağırlık", TEL, "FactorizePhys, PURE hazır ağırlık"),
+    ["FactorizePhys, ince ayarlı (bu çalışma)", `**${f(K.MAE_video)}**`, `**${ozGa(K)}**`, "–", "–"],
+  ], [4000, 1250, 2350, 900, 1000]),
+  caption("Tablo 3. Yöntemlerin MAE'si (BPM). Sabit kestirici dışındaki yöntemlerin tümünde Viterbi kullanılmıştır. p: ince ayarlı modelle kişi düzeyinde eşleştirilmiş Wilcoxon testi."),
+  ...figure(FIG_YONTEM, 620, "Şekil 3. Yöntemlerin kişi başına MAE'si ve %95 güven aralığı. POS, yüz kırpıntısı üzerinde hesaplanmıştır. FacePhys ve sıfırdan eğitim sonuçları Bölüm 3.3'te ele alınmıştır."),
+  P("Şekil 4, telefon ve yan USB testinden tipik bir kaydı göstermektedir. Kayıt, hatası 28 videonun medyanına (0,97 BPM) en yakın telefon " +
+    "kaydı olarak seçilmiştir. Kestirilen dalganın biçimi parmak PPG'sinden yer yer ayrılsa da iki spektrumun tepesi birbirine yakındır ve " +
+    "kestirilen nabız referansı izlemektedir."),
+  ...figure(FIG_WAVE, 560, "Şekil 4. Telefon kamerasıyla tipik bir kayıt (MAE 0,96 BPM): (a) nabız dalgası, (b) güç spektrumu, (c) nabzın zamanla değişimi. Turuncu: parmak PPG'si, yeşil: yüz videosu. (a)'da dalgalar görsel karşılaştırma için sabit bir kaymayla (333 ms) hizalanmıştır."),
 
-  H2("3.2. Tarayıcı Uygulamasının Uçtan Uca Doğrulaması"),
-  P("Uygulama, 60 MCD kesiti Chrome'a sahte kamera olarak verilerek sınanmıştır. Her kesitte aynı model, aynı saniyelerde ve " +
-    "uygulamanın kendi yüz kutusuyla hazırlanmış kırpıntılarda çevrimdışı olarak da çalıştırılmıştır. Böylece iki ölçüm arasındaki fark " +
-    "yalnızca canlı hattan (kare akışı, zamanlama, çevrimiçi takip) kaynaklanabilir."),
-  P("İlk ölçümde uygulamanın hatası 4,28 BPM, aynı kesitlerde çevrimdışı modelin hatası 1,74 BPM olmuştur (Wilcoxon p = 3·10⁻⁹). " +
-    "Modelin hiçbir penceresi atlanmamıştır. Saniyelik kayıtların incelenmesi farkın nedenini göstermiştir: uygulama her sonucu en son " +
-    "karenin zamanına yazmakta, oysa bu sonuç model dalgasının daha geride biten bir bölümünden hesaplanmaktadır. Model 80 karede (2,7 s) " +
-    "bir çalıştığı ve dalganın kenarındaki düşük ağırlıklı kısım atıldığı için sonuç ortalama 2,2 saniye geriden gelmektedir. Şekil 5, " +
-    "sonucun ait olduğu zaman geriye kaydırıldıkça hatanın 2,89 BPM'den 1,84 BPM'ye düştüğünü göstermektedir. Ölçümün ilk turunda " +
-    "makine yükü nedeniyle yavaş çalışan kesitlerde (model süresi 2–3 s) hatanın 10–20 BPM'ye çıktığı da görülmüştür."),
-  ...figure(FIG_LAG, 470, "Şekil 5. Uygulamanın sonucunun L saniye önce biten pencereye ait olduğu varsayıldığında ortalama MAE (60 kesit). Kesikli çizgi uygulamanın kaydettiği gerçek gecikmedir."),
-  P("Uygulama, sürüm 20'de her sonucun ait olduğu zamanı da kaydedecek biçimde değiştirilmiştir. Bu zamana göre eşleştirildiğinde " +
-    `uygulamanın hatası ${f(U.MAE_video)} BPM, çevrimdışı modelin hatası 1,72 BPM'dir (Tablo 5). Telefon ve yan USB kameralarında ` +
-    "iki ölçüm arasında anlamlı fark kalmamış, yalnızca önden webcam'de küçük bir fark sürmüştür. Ayrıca model hızlı çalışıyorsa " +
-    "(çıkarım ≤ 600 ms) 80 yerine 40 karede bir çalıştırılmaktadır. Bu ayar doğruluğu değiştirmemiş (p = 0,79), ancak gecikmeyi " +
-    "2,20 s'den 1,83 s'ye, ekranda o an görülen değerin hatasını üç kamerada da 2,89'dan 2,75 BPM'ye indirmiştir (p < 0,001)."),
-  table(["Kamera", "Uygulama v20", "Çevrimdışı model", "p"], [
-    ["Önden webcam", "0,82", "0,68", "0,015"],
-    ["Telefon", "2,49", "2,49", "0,47"],
-    ["Yan USB", "2,05", "1,98", "0,57"],
-    ["Hepsi (60 kesit)", f(U.MAE_video), "1,72", "0,030"],
-  ], [3000, 2000, 2200, 1200], { boldRows: [3] }),
-  caption("Tablo 5. Aynı 60 kesitte uygulama ile çevrimdışı modelin pencere MAE'si (BPM) ve eşleştirilmiş Wilcoxon testi."),
+  H2("3.2. Referansla Uyum"),
+  P("Tablo 4 ve Şekil 5, kestirimlerin referansla uyumunu özetlemektedir. Referansa 5 BPM'den yakın pencerelerin oranı ana testte " +
+    `%${f(A["≤5BPM%"], 1)}, telefon/yan USB testinde %${f(K["≤5BPM%"], 1)}'dir. Ana testte küçük bir pozitif sapma vardır: kişi ortalamasında ` +
+    `${sg(LOA[ANA]["sapma_kişi_ort"])} BPM (%95 GA ${f(LOA[ANA].sapma_GA_alt)}–${f(LOA[ANA]["sapma_GA_üst"])}). Diğer iki kümede sapmanın ` +
+    "güven aralığı sıfırı içermektedir. Uyum sınırlarının genişliği neredeyse tümüyle kişi içi değişkenlikten gelmektedir; hata, genel bir " +
+    "kaymadan çok bazı pencerelerdeki büyük yanılmalardan oluşmaktadır. Korelasyon katsayısı bütün kişilerin pencereleri birleştirilerek " +
+    "hesaplandığından kişiler arası nabız farkını da yansıtır ve tek başına doğruluk ölçütü sayılmamalıdır."),
+  table(["Küme", "Kişi / pencere", "RMSE", "r", "≤5 BPM", "Sapma [%95 GA]", "Uyum sınırları"],
+    [ANA, TEL, UYG].map((k) => {
+      const s = ST[k], b = LOA[k];
+      return [k === UYG ? "Uygulama (sürüm 20)" : k, `${s["kişi"]} / ${s.pencere}`, f(s.RMSE), f(s.r, 3), `%${f(s["≤5BPM%"], 1)}`,
+        `${sg(b["sapma_kişi_ort"])} [${sg(b.sapma_GA_alt)}; ${sg(b["sapma_GA_üst"])}]`, `${sg(b.alt)}; ${sg(b["üst"])}`];
+    }), [2100, 1300, 750, 750, 900, 2150, 1650]),
+  caption("Tablo 4. İnce ayarlı modelin referansla uyumu (BPM). Sapma, kişi ortalamalarının ortalamasıdır. Uygulama satırı Bölüm 3.4'teki zaman eşleştirmesiyledir."),
+  ...figure(FIG_BA, 640, "Şekil 5. Bland–Altman grafikleri: ana test, telefon/yan USB testi ve tarayıcı uygulaması. Düz çizgi bütün pencerelerin ortalama farkı, kesikli çizgiler tekrarlı ölçüme göre uyum sınırlarıdır."),
 
-  H2("3.3. Kalan Hatanın Kaynağı"),
-  P("Kalan hatanın nereden geldiğini görmek için 60 kesitin her 10 saniyelik penceresinde üç bağımsız nabız karşılaştırılmıştır: " +
-    "referans PPG'nin nabzı ve sinyal-gürültü oranı, modelin nabzı ve modelden bağımsız POS'un nabzı. 1.800 pencerenin 125'inde " +
-    "(%6,9) model 5 BPM'den fazla yanılmıştır. Bu pencerelerin 96'sında etiket temiz ve POS ile model birbirinden farklıdır, yani hata " +
-    "modelden gelmektedir; 29'unda etiketin kendisi şüphelidir. Modelin nabzın iki katına ya da yarısına kilitlendiği hiçbir pencere " +
-    "yoktur."),
-  P("Hata kişiler arasında eşit dağılmamaktadır: tek bir kişi toplam hatanın %44'ünü, en kötü üç kişi %72'sini oluşturmaktadır. " +
-    "Bu kişinin önden webcam kayıtlarında model iyi çalışmakta (0,7 BPM), telefon ve yan kamerada ise baş kameraya göre dönük, saç " +
-    "yanağı kısmen örtmekte ve bir bölümde el çeneye değmektedir. Etiket bu kesitlerde temizdir (sinyal-gürültü oranı medyanı ~8 dB), " +
-    "fakat POS da nabzı bulamamaktadır; yani görüntüdeki nabız sinyali zayıftır. Parlaklık ve doymuş/karanlık piksel oranı hatayla " +
-    "ilişkili bulunmamıştır."),
+  H2("3.3. Bileşenlerin Katkısı ve Alternatif Modeller"),
+  P("Başarımın hangi bileşenden geldiğini incelemek için üç soru ele alınmıştır: zamansal izleme gerekli midir, hazır ağırlık gerekli " +
+    "midir ve daha yeni bir mimari daha iyi sonuç verir mi? Sonuçlar Tablo 5'tedir."),
+  table(["Model", "MAE (video)", "MAE (kişi) [%95 GA]", "p", "p (Holm)"], [
+    ["**Ana test**", "", "", "", ""],
+    ["Bu çalışma", `**${f(A.MAE_video)}**`, `**${ozGa(A)}**`, "–", "–"],
+    cmpRow("Bu çalışma, Viterbi olmadan", ANA, "Bu çalışma, Viterbi'siz"),
+    cmpRow("FactorizePhys, sıfırdan eğitilmiş", ANA, "FactorizePhys, sıfırdan"),
+    cmpRow("FacePhys, hazır ağırlık", ANA, "FacePhys, hazır ağırlık"),
+    cmpRow("FacePhys, ince ayarlı", ANA, "FacePhys, ince ayarlı"),
+    ["**Telefon / yan USB**", "", "", "", ""],
+    ["Bu çalışma", `**${f(K.MAE_video)}**`, `**${ozGa(K)}**`, "–", "–"],
+    cmpRow("Bu çalışma, Viterbi olmadan", TEL, "Bu çalışma, Viterbi'siz"),
+    cmpRow("FactorizePhys, sıfırdan eğitilmiş", TEL, "FactorizePhys, sıfırdan"),
+    cmpRow("FacePhys, hazır ağırlık", TEL, "FacePhys, hazır ağırlık"),
+    cmpRow("FacePhys, ince ayarlı", TEL, "FacePhys, ince ayarlı"),
+  ], [4000, 1250, 2350, 900, 1000]),
+  caption("Tablo 5. Bileşen ve mimari karşılaştırması (BPM). p değerleri, aynı testte \"bu çalışma\" satırıyla kişi düzeyinde karşılaştırmadır."),
+  P("**Zamansal izleme.** Viterbi, telefon ve yan USB testinde hatayı 2,74'ten 1,64 BPM'ye düşürmüştür (düzeltilmiş p = 0,039). Ana testte " +
+    "anlamlı bir etkisi yoktur; UBFC kayıtlarında ortalama hata artmıştır (1,09'dan 1,70 BPM'ye). İzleme, tek tek pencerelerin güvenilmez " +
+    "olduğu kayıtlarda yarar sağlamakta, diğer kayıtlarda ise gereksiz bir kısıt oluşturabilmektedir."),
+  P("**Başlangıç ağırlığı.** Aynı ağ, rastgele ağırlıklardan başlanarak MCD, UBFC, PURE ve ek olarak VIPL-HR [@niu] verileriyle (712 " +
+    "kişi, 143 epoch) eğitilmiştir. İki testte de ince ayarlı modelle arasında düzeltme sonrası anlamlı fark bulunmamıştır. Sıfırdan " +
+    "eğitilen modelin telefon/yan USB hatası (1,96 BPM) hazır ağırlıklarınkinden (7,47 BPM) çok düşük olduğundan, kazancın büyük bölümü " +
+    "başlangıç ağırlığından değil eğitim verisinden geliyor görünmektedir. Bununla birlikte iki eğitim; süre, öğrenme oranı ve VIPL-HR " +
+    "verisi bakımından da farklıdır ve VIPL-HR etiketlerinin hizalanmasında ince ayarlı modelden yararlanılmıştır."),
+  P("**Daha yeni bir mimari.** FacePhys [@tang], sıfırdan eğitimle aynı veri setleriyle ince ayarlanmıştır. Hatası hazır ağırlıklarına göre " +
+    "telefon/yan USB testinde 5,93'ten 2,97 BPM'ye inmiş, ancak bu çalışmadaki modelden yüksek kalmıştır (düzeltilmiş p = 0,031). Ana " +
+    "testte anlamlı fark yoktur. FacePhys tek bir öğrenme oranıyla ve daha az eğitim örneğiyle denendiğinden bu sonuç, mimarinin genel " +
+    "olarak daha zayıf olduğunu göstermez."),
+  ...figure(LOGO_FP, 150, "FacePhys logosu, modelin lisans koşulu gereği gösterilmiştir [@tang]."),
+  P("**Etiket düzeltmesi.** Kayma düzeltmesinden önceki ve sonraki eğitim aşamaları arasında telefon/yan USB hatası 1,90'dan 1,71 BPM'ye " +
+    "düşmüştür, ancak fark anlamlı değildir (kişi düzeyinde p = 0,49) ve iki aşamanın eğitim verisi tümüyle aynı değildir. Kaymanın " +
+    "varlığı ölçümle ortaya konmuş olmakla birlikte, düzeltmenin doğruluğa katkısı bu çalışmada gösterilememiştir."),
 
-  H2("3.4. Hazır Ağırlığın Katkısı"),
-  P("Başarının ne kadarının PURE üzerinde eğitilmiş hazır ağırlıklardan geldiğini görmek için aynı ağ rastgele ağırlıklarla, " +
-    "sıfırdan eğitilmiştir (143 epoch; MCD, UBFC, PURE ve ek olarak VIPL-HR [16], 712 kişi). Ana testte iki model arasında " +
-    "anlamlı fark saptanmamıştır (Tablo 6). Telefon ve yan USB testinde ince ayarlı model daha iyidir; fark video düzeyinde " +
-    "anlamlı (p = 0,001), kişi düzeyinde ise sınırdadır (p = 0,064; 10 kişi). Hazır ağırlıkların tek başına bu testteki hatası " +
-    "7 BPM'nin üzerinde olduğundan (Tablo 3), kazancın büyük bölümü hazır ağırlıktan değil, eğitim verisinden gelmektedir."),
-  table(["Model (Viterbi ile)", "Ana test", "Telefon / yan USB"], [
-    ["FactorizePhys, hazır ağırlıktan ince ayarlı", "1,10", "1,64"],
-    ["FactorizePhys, sıfırdan", "1,19", "1,96"],
-    ["p (video / kişi düzeyi)", "0,55 / 0,87", "0,001 / 0,064"],
-  ], [4600, 2000, 2400]),
-  caption("Tablo 6. Hazır ağırlıktan başlayan ve sıfırdan eğitilen modelin MAE'si (BPM) ve eşleştirilmiş Wilcoxon testi."),
-  P("Bu karşılaştırmada tek değişken başlangıç ağırlıkları değildir: ince ayarlı model daha uzun eğitilmiş ve VIPL-HR verisini " +
-    "görmemiştir; ayrıca VIPL-HR etiketleri ince ayarlı modelin yardımıyla hizalanmıştır. Fark bulunmaması iki modelin eşdeğer olduğunu " +
-    "kanıtlamaz."),
+  H2("3.4. Tarayıcı Uygulamasının Uçtan Uca Doğrulaması"),
+  P("Uygulamanın ilk ölçümünde (sürüm 19) hata 4,28 BPM bulunmuştur; karşılaştırılabilen 59 kesitte çevrimdışı modelin hatası 1,74 BPM'dir. Saniyelik " +
+    "kayıtlar bu farkın iki ayrı nedenine işaret etmiştir."),
+  P("**İşlem yükü.** İlk ölçümün bir bölümünde bilgisayarda başka işler de çalışmaktaydı. Model süresinin 800 ms'ye ulaştığı ya da aştığı " +
+    "9 kesitte ortalama hata 8,84 BPM, kalan 51 kesitte 3,57 BPM olmuştur. Ölçüm bilgisayar boştayken yinelendiğinde (sürüm 20; yavaş " +
+    "kalan 5 kesit yeniden ölçülmüştür) aynı değerlendirme kuralıyla hata 2,89 BPM'ye inmiştir."),
+  P("**Zaman eşleştirmesi.** Uygulama her sonucu son karenin zamanına yazmaktaydı. Oysa model 80 karede (2,7 saniye) bir çalıştığı ve " +
+    "dalganın düşük ağırlıklı kenarı atıldığı için sonuç, son kareden daha önce biten bir dalga bölümüne aittir. Şekil 6'da, sonucun ait " +
+    "olduğu varsayılan zaman geriye kaydırıldıkça hatanın 2,89'dan 1,84 BPM'ye düştüğü görülmektedir. Sürüm 20, her sonucun ait olduğu " +
+    "zamanı da kaydeder; kaydedilen gecikmenin medyanı 2,2 saniyedir."),
+  ...figure(FIG_LAG, 470, "Şekil 6. Uygulama sonucunun L saniye önce biten pencereye ait olduğu varsayıldığında ortalama MAE (60 kesit). Kesikli çizgi, uygulamanın kaydettiği gecikmenin medyanıdır."),
+  P(`Sonuçlar kaydedilen zamana göre eşleştirildiğinde uygulamanın hatası ${f(U.MAE_video)} BPM, çevrimdışı modelinki ` +
+    `${f(APP.Hepsi.cevrimdisi)} BPM'dir (Tablo 6). Aradaki 0,07 BPM'lik fark kesit düzeyinde anlamlı (p = ${pv(APP.Hepsi.p_kesit)}), kişi ` +
+    `düzeyinde anlamlı değildir (p = ${pv(APP.Hepsi["p_kişi"])}) ve uygulama açısından önemsiz büyüklüktedir. Fark önden web kamerasında ` +
+    "belirginleşmekte, telefon ve yan USB kameralarında görülmemektedir."),
+  table(["Kamera", "Kesit", "Uygulama", "Çevrimdışı model", "p (kesit)", "p (kişi)"],
+    [["webcam (önden)", "Önden web kamerası"], ["telefon", "Telefon"], ["USB (yan)", "Yan USB"], ["Hepsi", "Hepsi"]].map(([k, ad]) => {
+      const r = APP[k];
+      return [ad, String(r.kesit), f(r.uygulama), f(r.cevrimdisi), pv(r.p_kesit), pv(r["p_kişi"])];
+    }), [2600, 900, 1400, 2000, 1200, 1200], { boldRows: [3] }),
+  caption("Tablo 6. Aynı 60 kesitte uygulama ile çevrimdışı modelin MAE'si (BPM) ve eşleştirilmiş Wilcoxon testi (çoklu karşılaştırma düzeltmesi yapılmamıştır)."),
+  P("Zaman eşleştirmesi ölçümün doğru yapılmasını sağlar, ancak kullanıcının gördüğü gecikmeyi ortadan kaldırmaz. Modelin 80 yerine 40 " +
+    "karede bir çalıştırılması gecikmeyi 2,20'den 1,83 saniyeye, ekranda o an görülen değerin hatasını da 2,89'dan 2,75 BPM'ye " +
+    "düşürmüştür (kesit düzeyinde p < 0,001). Bu ayar, çıkarımın en fazla 600 ms sürdüğü cihazlarda kullanılmaktadır."),
 
-  H2("3.5. Olumsuz Sonuçlar"),
-  P("Bazı deneyler iyileşme sağlamamıştır; bunlar da raporlanmıştır:"),
-  bullet("**Telefon verisine ek ince ayar:** MCD'nin üç kamerasında 20 epoch ek eğitim, aynı 48 test videosunda mevcut modeli geçmemiştir " +
-    "(1,33'e karşı 1,27 BPM). Telefon benzeri bozulma artırmasıyla yapılan koşuda da son model başlangıçtan kötü olmuştur."),
-  bullet("**Sıfırdan eğitilen MMRPhys:** Yalnızca PURE ile eğitilen MMRPhys, standart PURE → UBFC-rPPG protokolünde 0,74 BPM ile resmî " +
-    "hazır FactorizePhys ağırlıklarına (0,68 BPM) yaklaşmış, ancak telefon/USB testinde uygulamadaki modelden kötü kalmıştır."),
-  bullet("**Sürüş veri seti (PhysDrive):** Etiketin görüntüyle zaman eşleşmesi oturum başına ölçülmüş, 238 eğitim/doğrulama oturumunun " +
-    "yalnız 11'i ölçütleri geçmiştir. ±5 saniyelik taramada hem model hem POS ile ortak bir kayma bulunamamış; veri eğitimde kullanılmamıştır."),
-  bullet("**Eğitim teknikleri:** MMRPhys modelinde spektral kayıp, ağırlıkların hareketli ortalaması, nabız dengeli örnekleme ve yüz " +
-    "kutusu kaydırma birlikte denendiğinde hiçbir testte anlamlı kazanç görülmemiştir."),
-  bullet("**Daha yeni bir mimari (FacePhys):** 2026 tarihli FacePhys modeli [17], Bölüm 3.4'teki sıfırdan eğitimle aynı veri setleriyle " +
-    "ince ayarlanmıştır. Hazır modelin hatası ana testte 2,76'dan 1,46 BPM'ye, telefon/USB testinde 5,93'ten 2,97 BPM'ye inmiş, ancak " +
-    "uygulamadaki model (1,10 ve 1,64 BPM) geçilememiştir. Telefon/USB farkı kişi düzeyinde de anlamlıdır (p = 0,004); ana testte " +
-    "kişi düzeyinde anlamlı fark saptanmamıştır (p = 0,37). Tek tohum ve tek öğrenme oranı denendiğinden sonuç, mimarinin genel olarak " +
-    "daha zayıf olduğunu göstermez."),
-  ...figure(LOGO_FP, 150, "FacePhys logosu, modelin lisans koşulu gereği gösterilmiştir [17]."),
+  H2("3.5. Kalan Hatanın Kaynağı"),
+  P("60 kesitin her 10 saniyelik penceresinde üç nabız karşılaştırılmıştır: referans, çevrimdışı model ve modelden bağımsız çalışan POS. " +
+    "Çevrimdışı model 1.800 pencerenin 125'inde (%6,9) 5 BPM'den fazla yanılmıştır. Bunların 29'unda referans şüphelidir (sinyal-gürültü " +
+    "oranı 0 dB'nin altındadır ya da model ile POS birbirine yakın, referanstan uzaktır). Kalan 96 pencerede referansla ilgili bir sorun " +
+    "belirlenmemiş, hata modele atfedilmiştir. Modelin nabzın iki katına ya da yarısına kilitlendiği pencere görülmemiştir."),
+  P("Hata kişiler arasında eşit dağılmamaktadır: bir kişi toplam hatanın %44'ünü, en yüksek hatalı üç kişi %72'sini oluşturmaktadır. " +
+    "Hatası en yüksek kişide referans temizdir (sinyal-gürültü oranı medyanı yaklaşık 8 dB). Bu kişinin önden kamera kesitlerinde hata " +
+    "0,71 ve 2,68 BPM iken telefon kesitlerinde 8,26 ve 20,88 BPM'ye çıkmaktadır. Telefon ve yan kamera kayıtlarında baş kameraya dönük " +
+    "değildir, saç yanağı kısmen örtmektedir ve bir bölümde el yüze değmektedir. Bu gözlemler, hatanın yan açı ve kısmi örtülmeyle " +
+    "ilişkili olabileceğini düşündürmektedir; tek bir kişiye dayandığı için nedensel bir sonuç olarak değerlendirilmemelidir. Parlaklık " +
+    "ile doymuş ve karanlık piksel oranı hatayla ilişkili bulunmamıştır."),
 
-  H1("4. Tartışma ve Sonuçlar"),
-  P("Bu çalışmada açık veri setleriyle ince ayarlanan bir FactorizePhys modeli, telefonun tarayıcısında çalışan bir uygulamaya " +
-    `aktarılmıştır. Eğitimde kullanılmayan kişilerde model ana testte ${f(A.MAE_video)} BPM, telefon ve yan USB kamerasında ` +
-    `${f(K.MAE_video)} BPM hata vermiş, klasik POS yöntemini belirgin biçimde geçmiştir. Bland–Altman analizi sistematik bir sapma ` +
-    "göstermemiştir."),
-  P("Çalışmanın en öğretici bulgusu uygulama doğrulamasından gelmiştir. Uygulamanın hatası başlangıçta modelin iki katından fazla " +
-    "görünmüş ve bu fark kolayca \"telefonda model kötü çalışıyor\" diye yorumlanabilirdi. Ayrıntılı kayıtlar farkın büyük kısmının " +
-    "modelden değil, sonucun zamanlamasından ve değerlendirmedeki eşleştirmeden geldiğini göstermiştir. Doğru eşleştirmeyle uygulama " +
-    "çevrimdışı modelle neredeyse aynı doğrulukta çalışmaktadır. Bu, gerçek zamanlı rPPG sistemlerinin değerlendirilmesinde sonucun " +
-    "hangi zamana ait olduğunun açıkça kaydedilmesi gerektiğini göstermektedir. Kullanıcı açısından da gösterilen nabız, 10 saniyelik " +
-    "pencerenin ortası ve işleme gecikmesi nedeniyle yaklaşık 7 saniye önceki anı yansıtmaktadır; oksimetreyle anlık karşılaştırmada " +
-    "bu hesaba katılmalıdır."),
-  P("Kalan hata etiketten değil, modelin baş döndüğünde ve yüz kısmen örtüldüğünde zayıflamasından gelmekte ve birkaç kişide " +
-    "toplanmaktadır. Test kümesi 10 MCD kişisi ve 8 UBFC kişisiyle sınırlı olduğundan tek bir kişi ortalamayı belirgin biçimde " +
-    "etkilemektedir; bu nedenle sonuçlar kişi düzeyinde güven aralığıyla birlikte verilmiştir."),
-  P("Çalışmanın sınırlılıkları şunlardır: (i) bütün testler açık veri setleri ve önceden kaydedilmiş videolarla yapılmıştır; gerçek " +
-    "telefonlarda, yeni katılımcılarla canlı ölçüm yapılmamıştır. (ii) Uygulama testi masaüstü bilgisayarda yapılmıştır; yavaş " +
-    "telefonlarda model süresi uzadığında hatanın arttığı görülmüştür. (iii) Her deney tek bir eğitim tohumuyla yapılmıştır. (iv) Test " +
-    "kişilerinin cilt tonu çeşitliliği sınırlıdır. Sistem bir araştırma prototipidir ve klinik tanı amacıyla kullanılmamalıdır."),
-  P("Gelecek çalışmada öncelik, sürekli dalga kaydeden bir oksimetreyle telefonla kayıt alınarak yeni katılımcı verisi toplamaktır. " +
-    "Özellikle baş hareketi, elde tutulan telefon ve yüzün kısmen örtüldüğü koşullar modelin en zayıf olduğu durumlardır. Ayrıca farklı " +
-    "telefonlarda model süresi ölçülmeli ve uygulama yavaş cihazlara göre uyarlanmalıdır."),
+  H2("3.6. İyileşme Sağlamayan Diğer Deneyler"),
+  bullet("**Telefon verisine ek ince ayar:** MCD'nin üç kamerasında 20 epoch ek eğitim, 48 videoluk ayrı bir karşılaştırmada mevcut modeli " +
+    "geçmemiştir (1,27'ye karşı 1,33 BPM)."),
+  bullet("**Yalnız PURE ile eğitilen MMRPhys** [@joshi25]**:** UBFC-rPPG'nin 42 kişisinde 0,74 BPM ile, yine PURE ile eğitilmiş hazır " +
+    "FactorizePhys'e (0,68 BPM) yaklaşmış, ancak bu çalışmanın ana testinde 12,1 BPM hata vermiştir. Tek bir çapraz veri seti " +
+    "karşılaştırmasındaki başarım, farklı koşullara genelleme için yeterli gösterge değildir."),
+  bullet("**PhysDrive** [@physdrive]**:** Etiket ile görüntünün zaman eşleşmesi oturum bazında incelenmiş, 238 eğitim ve doğrulama " +
+    "oturumunun yalnız 11'i ölçütleri karşılamıştır. Kullanılan kopyada güvenilir bir eğitim hedefi oluşturulamadığından veri eğitime " +
+    "alınmamıştır."),
+  bullet("**Ek eğitim teknikleri:** MMRPhys üzerinde spektral kayıp, ağırlıkların hareketli ortalaması, nabız dengeli örnekleme ve yüz kutusu " +
+    "kaydırma birlikte denenmiş, hiçbir testte anlamlı kazanç görülmemiştir."),
+
+  // ------------------------------------------------------------ 4
+  H1("4. Tartışma"),
+  H2("4.1. Bulguların Yorumu"),
+  P("Birinci araştırma sorusunun yanıtı kayıt koşuluna bağlıdır. İnce ayar, hazır modelin yetersiz kaldığı telefon ve yan kameralarda " +
+    "hatayı yaklaşık dörtte bire düşürmüştür. Önden kayıtlarda kazanç MCD kişileriyle sınırlıdır, UBFC'de görülmemiştir. Aynı ağın " +
+    "sıfırdan eğitildiğinde de benzer sonuç vermesi, eğitim verisinde hedef kamera açılarının bulunmasının başlangıç ağırlığından daha " +
+    "belirleyici olduğu yorumunu desteklemektedir. Bu sonuç, yeni bir kamera türünde ya da ortamda aynı başarımın elde edileceği anlamına " +
+    "gelmez."),
+  P("İkinci soruya ilişkin bulgu yöntemseldir. Uygulamanın hatası ilk ölçümde çevrimdışı modelin iki katından fazla görünmüştür; bu " +
+    "sonuç kolaylıkla modelin canlı koşullarda yetersiz kaldığı biçiminde yorumlanabilirdi. İnceleme, farkın büyük bölümünün işlem " +
+    "yüküyle ve kestirimin yanlış zaman aralığıyla karşılaştırılmasıyla açıklandığını göstermiştir. Nabız sabitken birkaç saniyelik " +
+    "kayma fark edilmez; nabız değişirken ise hata olarak ortaya çıkar. Bu nedenle gerçek zamanlı rPPG çalışmalarında kestirimin ait " +
+    "olduğu zaman aralığının ve kullanılan eşleştirme kuralının raporlanması önerilir. Ekranda görülen değer, 10 saniyelik pencerenin " +
+    "ortası ve işleme gecikmesi birlikte düşünüldüğünde yaklaşık 7 saniye önceki nabzı temsil eder; oksimetreyle anlık karşılaştırmada " +
+    "bu göz önünde bulundurulmalıdır."),
+  P("Üçüncü soruda, kalan hatanın çoğunun referanstan değil modelden geldiği ve birkaç kişide toplandığı görülmüştür. Bu dağılım, yalnız " +
+    "ortalama hata vermenin yanıltıcı olabileceğini göstermektedir: uygulama testindeki 10 kişinin 7'sinde hata 1,3 BPM'nin altındayken " +
+    "bir kişide 7,8 BPM'dir. Sistem belirli kişilerde ve koşullarda güvenilir olmayabilir."),
+
+  H2("4.2. Literatürle Karşılaştırma"),
+  P("MCD-rPPG'nin yazarları, 10 saniyelik bölümlerde önden ve yan kameralar için sırasıyla POS'ta 3,80 ve 16,40 BPM, karşılaştırdıkları " +
+    "modellerin en iyisinde 2,82 ve 7,33 BPM MAE bildirmiştir [@egorov]. Bu çalışmada aynı veri setinden seçilen 10 kişide, benzer biçimde " +
+    "zamansal izleme kullanılmadan, önden kamerada 1,35, telefon ve yan USB kameralarında 2,74 BPM elde edilmiştir. Test kişileri, eğitim " +
+    "verisi, kırpma ve referans hesabı farklı olduğundan bu değerler bir üstünlük kanıtı değildir. Bununla birlikte POS'un önden olmayan " +
+    "kameralarda başarısız olduğu iki çalışmada da görülmektedir (16,40 ve 15,63 BPM)."),
+  P("Yan kameralardaki eşzamanlama sorunu da iki çalışmada ortaktır. Veri setinin yazarları bu kameralardaki düşük uyumu en azından kısmen " +
+    "POS'un sınırlılığına bağlamıştır [@egorov]. Burada çok sayıda videonun ortalama korelasyon eğrisinin kameraya özgü sabit bir gecikmede " +
+    "tepe yapması, buna ek olarak sistematik bir kayma bulunduğuna işaret etmektedir. Bu bulgu, referans sinyalin fazının eğitim için " +
+    "önemli olabileceğini bildiren Zhan ve ark. [@zhan] ile uyumludur; ancak düzeltmenin doğruluğa etkisi burada istatistiksel olarak " +
+    "gösterilememiştir."),
+
+  H2("4.3. Sınırlılıklar"),
+  bullet("**Örneklem:** Testlerde toplam 18 farklı kişi vardır ve telefon/yan USB testi 10 kişiye dayanmaktadır. Güven aralıkları geniştir " +
+    "ve küçük farkları saptama gücü düşüktür."),
+  bullet("**Test kümesinin yeniden kullanılması:** Aynı test kümeleri geliştirme boyunca farklı eğitim aşamalarını karşılaştırmak ve " +
+    "uygulama modelini seçmek için de kullanılmıştır. Bu nedenle raporlanan hatalar iyimser olabilir; kesin değerlendirme için daha " +
+    "önce hiç kullanılmamış bir test kümesi gereklidir."),
+  bullet("**Gerçek kullanım:** Uygulama masaüstü bilgisayarda, kayıtlı videolarla sınanmıştır. Gerçek telefonlarda yeni katılımcılarla ölçüm " +
+    "yapılmamıştır. İşlem yükü altında hatanın arttığı görüldüğünden yavaş telefonlarda başarım daha düşük olabilir."),
+  bullet("**Tekrar sayısı:** Her eğitim tek bir rastgele tohumla yapılmıştır; eğitimler arası değişkenlik bilinmemektedir."),
+  bullet("**Kişi çeşitliliği:** Başarım cilt tonuna göre incelenmemiştir. Önceki bir üst analizde en koyu cilt tipinde başarımın anlamlı " +
+    "biçimde düştüğü bildirilmiştir [@nowara]."),
+  bullet("**Klinik kapsam:** Sistem bir araştırma prototipidir. Ritim bozukluğu olan kişilerde ayrıca sınanmamıştır ve tanı amacıyla " +
+    "kullanılmamalıdır."),
+
+  // ------------------------------------------------------------ 5
+  H1("5. Sonuç"),
+  P("Bu çalışmada açık veri setleriyle ince ayarlanan bir FactorizePhys modeli telefon tarayıcısında çalışan bir uygulamaya aktarılmış ve " +
+    `çevrimdışı model ile uygulama aynı kayıtlarda karşılaştırılmıştır. Model, eğitimde bulunmayan kişilerde ana testte ${f(A.MAE_video)}, ` +
+    `telefon ve yan USB kameralarında ${f(K.MAE_video)} BPM hata vermiştir. Kestirimler ait oldukları zamanla eşleştirildiğinde uygulamanın ` +
+    `hatası (${f(U.MAE_video)} BPM) çevrimdışı modelinkine (${f(APP.Hepsi.cevrimdisi)} BPM) yakındır. Bu sonuç, modelin tarayıcıya ` +
+    "aktarılmasının sınanan koşullarda belirgin bir doğruluk kaybına yol açmadığını, zaman eşleştirmesinin göz ardı edilmesinin ise hatayı " +
+    "olduğundan büyük gösterebileceğini ortaya koymaktadır."),
+  P("Gelecek çalışmada öncelik, gerçek telefonlarla ve sürekli dalga kaydeden bir referans cihazla yeni katılımcılardan veri " +
+    "toplanmasıdır. Bu veri hem bağımsız bir test kümesi oluşturacak hem de baş dönüklüğü, kısmi örtülme ve cilt tonunun etkisinin " +
+    "sistematik olarak incelenmesini sağlayacaktır. Ana modelin birden çok tohumla eğitilmesi ve farklı telefonlarda çıkarım süresinin " +
+    "ölçülmesi de önerilmektedir."),
+
+  H3("Veri, Kod ve Etik Bilgisi"),
+  P("Çalışmada yeni katılımcı verisi toplanmamış, araştırmacıların kullanımına sunulmuş mevcut veri setlerinden yararlanılmıştır. " +
+    "Makalede veri setlerindeki kişilerin yüz görüntüsüne yer verilmemiştir. Kaynak kod, uygulama ve sonuç tabloları " +
+    "https://github.com/Nisagwn/rppg adresindedir. FacePhys'ten türetilen ağırlıklar lisans koşulları nedeniyle paylaşılmamıştır."),
 ];
 
-const REFS = [
-  "W. Verkruysse, L. O. Svaasand, and J. S. Nelson, \"Remote plethysmographic imaging using ambient light,\" Optics Express, vol. 16, no. 26, pp. 21434–21445, 2008.",
-  "G. de Haan and V. Jeanne, \"Robust pulse rate from chrominance-based rPPG,\" IEEE Transactions on Biomedical Engineering, vol. 60, no. 10, pp. 2878–2886, 2013.",
-  "W. Wang, A. C. den Brinker, S. Stuijk, and G. de Haan, \"Algorithmic principles of remote PPG,\" IEEE Transactions on Biomedical Engineering, vol. 64, no. 7, pp. 1479–1491, 2017.",
-  "J. Joshi, S. S. Agaian, and Y. Cho, \"FactorizePhys: Matrix factorization for multidimensional attention in remote physiological sensing,\" in Advances in Neural Information Processing Systems 37, 2024.",
-  "K. Egorov, S. Botman, P. Blinov, G. Zubkova, A. Ivaschenko, A. Kolsanov, and A. Savchenko, \"Gaze into the heart: A multi-view video dataset for rPPG and health biomarkers estimation,\" in Proceedings of the 33rd ACM International Conference on Multimedia, 2025.",
-  "S. Bobbia, R. Macwan, Y. Benezeth, A. Mansouri, and J. Dubois, \"Unsupervised skin tissue segmentation for remote photoplethysmography,\" Pattern Recognition Letters, vol. 124, pp. 82–90, 2019.",
-  "R. Stricker, S. Müller, and H.-M. Gross, \"Non-contact video-based pulse rate measurement on a mobile service robot,\" in Proceedings of the 23rd IEEE International Symposium on Robot and Human Interactive Communication (RO-MAN), pp. 1056–1062, 2014.",
-  "P. Viola and M. Jones, \"Rapid object detection using a boosted cascade of simple features,\" in Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2001.",
-  "X. Liu et al., \"rPPG-Toolbox: Deep remote PPG toolbox,\" in Advances in Neural Information Processing Systems 36 (Datasets and Benchmarks Track), 2023.",
-  "G. D. Forney, \"The Viterbi algorithm,\" Proceedings of the IEEE, vol. 61, no. 3, pp. 268–278, 1973.",
-  "N. Markuš, M. Frljak, I. S. Pandžić, J. Ahlberg, and R. Forchheimer, \"Object detection with pixel intensity comparisons organized in decision trees,\" arXiv preprint arXiv:1305.4537, 2013.",
-  "W. Wu, H. Peng, and S. Yu, \"YuNet: A tiny millisecond-level face detector,\" Machine Intelligence Research, vol. 20, no. 5, pp. 656–665, 2023.",
-  "B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.",
-  "J. M. Bland and D. G. Altman, \"Statistical methods for assessing agreement between two methods of clinical measurement,\" The Lancet, vol. 327, no. 8476, pp. 307–310, 1986.",
-  "F. Wilcoxon, \"Individual comparisons by ranking methods,\" Biometrics Bulletin, vol. 1, no. 6, pp. 80–83, 1945.",
-  "X. Niu, H. Han, S. Shan, and X. Chen, \"VIPL-HR: A multi-modal database for pulse estimation from less-constrained face video,\" in Asian Conference on Computer Vision (ACCV), 2018.",
-  "J. Tang, K. Wang, Y. Wang, X. Liu, Y. Fan, J. Ji, Y. Shi, and D. McDuff, \"FacePhys: State of the heart learning,\" in Advances in Neural Information Processing Systems (NeurIPS), 2026.",
-];
-body.push(new Paragraph({ spacing: { before: 280, after: 120 }, children: [run("KAYNAKLAR", { bold: true })] }));
-REFS.forEach((r, i) => body.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 60 },
-  indent: { left: 454, hanging: 454 }, children: [run(`[${i + 1}]\t${r}`, { size: 20 })],
-  tabStops: [{ type: "left", position: 454 }] })));
+// Anahtar -> kaynak; numaralar metindeki ilk atıf sırasına göre verilir ([@anahtar])
+const REFS = {
+  allen: "J. Allen, \"Photoplethysmography and its application in clinical physiological measurement,\" Physiological Measurement, vol. 28, no. 3, pp. R1–R39, 2007.",
+  verkruysse: "W. Verkruysse, L. O. Svaasand, and J. S. Nelson, \"Remote plethysmographic imaging using ambient light,\" Optics Express, vol. 16, no. 26, pp. 21434–21445, 2008.",
+  poh: "M.-Z. Poh, D. J. McDuff, and R. W. Picard, \"Non-contact, automated cardiac pulse measurements using video imaging and blind source separation,\" Optics Express, vol. 18, no. 10, pp. 10762–10774, 2010.",
+  mcduff: "D. McDuff, \"Camera measurement of physiological vital signs,\" ACM Computing Surveys, vol. 55, no. 9, pp. 1–40, 2023.",
+  dehaan: "G. de Haan and V. Jeanne, \"Robust pulse rate from chrominance-based rPPG,\" IEEE Transactions on Biomedical Engineering, vol. 60, no. 10, pp. 2878–2886, 2013.",
+  wang: "W. Wang, A. C. den Brinker, S. Stuijk, and G. de Haan, \"Algorithmic principles of remote PPG,\" IEEE Transactions on Biomedical Engineering, vol. 64, no. 7, pp. 1479–1491, 2017.",
+  egorov: "K. Egorov, S. Botman, P. Blinov, G. Zubkova, A. Ivaschenko, A. Kolsanov, and A. Savchenko, \"Gaze into the heart: A multi-view video dataset for rPPG and health biomarkers estimation,\" in Proceedings of the 33rd ACM International Conference on Multimedia, pp. 13053–13059, 2025.",
+  chen: "W. Chen and D. McDuff, \"DeepPhys: Video-based physiological measurement using convolutional attention networks,\" in European Conference on Computer Vision (ECCV), pp. 356–373, 2018.",
+  yu19: "Z. Yu, X. Li, and G. Zhao, \"Remote photoplethysmograph signal measurement from facial videos using spatio-temporal networks,\" in British Machine Vision Conference (BMVC), 2019.",
+  yu22: "Z. Yu, Y. Shen, J. Shi, H. Zhao, P. Torr, and G. Zhao, \"PhysFormer: Facial video-based physiological measurement with temporal difference transformer,\" in IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 4176–4186, 2022.",
+  joshi24: "J. Joshi, S. S. Agaian, and Y. Cho, \"FactorizePhys: Matrix factorization for multidimensional attention in remote physiological sensing,\" in Advances in Neural Information Processing Systems 37, 2024.",
+  joshi25: "J. Joshi and Y. Cho, \"Efficient and robust multidimensional attention in remote physiological sensing through target signal constrained factorization,\" arXiv preprint arXiv:2505.07013, 2025.",
+  tang: "J. Tang, K. Wang, Y. Wang, X. Liu, Y. Fan, J. Ji, Y. Shi, and D. McDuff, \"FacePhys: State of the heart learning,\" in Advances in Neural Information Processing Systems (NeurIPS), 2026.",
+  toolbox: "X. Liu et al., \"rPPG-Toolbox: Deep remote PPG toolbox,\" in Advances in Neural Information Processing Systems 36 (Datasets and Benchmarks Track), 2023.",
+  liu20: "X. Liu, J. Fromm, S. Patel, and D. McDuff, \"Multi-task temporal shift attention networks for on-device contactless vitals measurement,\" in Advances in Neural Information Processing Systems 33, 2020.",
+  liu23: "X. Liu, B. Hill, Z. Jiang, S. Patel, and D. McDuff, \"EfficientPhys: Enabling simple, fast and accurate camera-based cardiac measurement,\" in IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), pp. 4997–5006, 2023.",
+  zhan: "Q. Zhan, W. Wang, and G. de Haan, \"Analysis of CNN-based remote-PPG to understand limitations and sensitivities,\" Biomedical Optics Express, vol. 11, no. 3, pp. 1268–1283, 2020.",
+  bobbia: "S. Bobbia, R. Macwan, Y. Benezeth, A. Mansouri, and J. Dubois, \"Unsupervised skin tissue segmentation for remote photoplethysmography,\" Pattern Recognition Letters, vol. 124, pp. 82–90, 2019.",
+  stricker: "R. Stricker, S. Müller, and H.-M. Gross, \"Non-contact video-based pulse rate measurement on a mobile service robot,\" in Proceedings of the 23rd IEEE International Symposium on Robot and Human Interactive Communication (RO-MAN), pp. 1056–1062, 2014.",
+  viola: "P. Viola and M. Jones, \"Rapid object detection using a boosted cascade of simple features,\" in Proceedings of the IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR), vol. 1, pp. I-511–I-518, 2001.",
+  adamw: "I. Loshchilov and F. Hutter, \"Decoupled weight decay regularization,\" in International Conference on Learning Representations (ICLR), 2019.",
+  tarvainen: "M. P. Tarvainen, P. O. Ranta-aho, and P. A. Karjalainen, \"An advanced detrending method with application to HRV analysis,\" IEEE Transactions on Biomedical Engineering, vol. 49, no. 2, pp. 172–175, 2002.",
+  forney: "G. D. Forney, \"The Viterbi algorithm,\" Proceedings of the IEEE, vol. 61, no. 3, pp. 268–278, 1973.",
+  markus: "N. Markuš, M. Frljak, I. S. Pandžić, J. Ahlberg, and R. Forchheimer, \"Object detection with pixel intensity comparisons organized in decision trees,\" arXiv preprint arXiv:1305.4537, 2013.",
+  yunet: "W. Wu, H. Peng, and S. Yu, \"YuNet: A tiny millisecond-level face detector,\" Machine Intelligence Research, vol. 20, no. 5, pp. 656–665, 2023.",
+  efron: "B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.",
+  wilcoxon: "F. Wilcoxon, \"Individual comparisons by ranking methods,\" Biometrics Bulletin, vol. 1, no. 6, pp. 80–83, 1945.",
+  holm: "S. Holm, \"A simple sequentially rejective multiple test procedure,\" Scandinavian Journal of Statistics, vol. 6, pp. 65–70, 1979.",
+  ba86: "J. M. Bland and D. G. Altman, \"Statistical methods for assessing agreement between two methods of clinical measurement,\" The Lancet, vol. 327, no. 8476, pp. 307–310, 1986.",
+  ba07: "J. M. Bland and D. G. Altman, \"Agreement between methods of measurement with multiple observations per individual,\" Journal of Biopharmaceutical Statistics, vol. 17, no. 4, pp. 571–582, 2007.",
+  niu: "X. Niu, H. Han, S. Shan, and X. Chen, \"VIPL-HR: A multi-modal database for pulse estimation from less-constrained face video,\" in Asian Conference on Computer Vision (ACCV), pp. 562–576, 2018.",
+  physdrive: "J. Wang, X. Yang, Q. Hu, J. Tang, C. Liu, D. He, Y. Wang, Y. Chen, and K. Wu, \"PhysDrive: A multimodal remote physiological measurement dataset for in-vehicle driver monitoring,\" arXiv preprint arXiv:2507.19172, 2025.",
+  nowara: "E. M. Nowara, D. McDuff, and A. Veeraraghavan, \"A meta-analysis of the impact of skin type and gender on non-contact photoplethysmography measurements,\" in IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), pp. 1148–1155, 2020.",
+};
+for (const k of Object.keys(REFS)) if (!CITED.includes(k)) throw new Error(`atıf yapılmayan kaynak: ${k}`);
+body.push(new Paragraph({ keepNext: true, spacing: { before: 280, after: 120 }, children: [run("KAYNAKLAR", { bold: true })] }));
+CITED.forEach((k, i) => {
+  if (!REFS[k]) throw new Error(`kaynakçada yok: ${k}`);
+  body.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 60 },
+    indent: { left: 454, hanging: 454 }, children: [run(`[${i + 1}]\t${REFS[k]}`, { size: 20 })],
+    tabStops: [{ type: "left", position: 454 }] }));
+});
 
 const doc = new Document({
   creator: "Nisa Güven", title: "Telefon Tarayıcısında Çalışan Derin Öğrenme Tabanlı Temassız Nabız Ölçümü", language: "tr-TR",
