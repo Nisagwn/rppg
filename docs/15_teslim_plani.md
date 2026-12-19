@@ -28,7 +28,7 @@ ekran görüntüsü olarak sunulmaz.
 ## Yapılacaklar
 
 1. [ ] Makaleyi baştan sona oku; ad, e-posta ve bölüm bilgisini kontrol et.
-2. [ ] 16 kaynağın her birini yayıncı sayfasından doğrula (yazar, yıl, cilt, sayfa).
+2. [ ] 17 kaynağın her birini yayıncı sayfasından doğrula (yazar, yıl, cilt, sayfa).
 3. [ ] Hocanın sitesindeki teslim şartlarına bak: tarih, dosya adı, sayfa sınırı.
 4. [ ] Sunumu süre tutarak en az üç kez prova et; hedef 4 dakika 30 saniye.
 5. [ ] Canlı denemeyi sunumda kullanılacak telefonla ve mümkünse aynı sınıfta dene.
