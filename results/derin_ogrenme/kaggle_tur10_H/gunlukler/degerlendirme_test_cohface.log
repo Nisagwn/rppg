@@ -1,0 +1,50 @@
+test: 32 video
+
+video düzeyi:
+                                  video_MAE  video_RMSE   n
+yöntem                                                     
+7. tur C son epoch                     0.62        1.18  32
+5. tur                                 0.76        1.40  32
+H en iyi epoch                         1.05        2.08  32
+FacePhys ince ayarlı (10. tur H)       1.26        2.38  32
+FacePhys hazır (RLAP)                  4.20        8.19  32
+FactorizePhys PURE (hazır)             9.75       15.52  32
+POS (yüz kırpıntısı)                  11.81       16.13  32
+grup                                      COHFACE  Hepsi  ≤5 BPM %  Medyan
+yöntem                                                                    
+5. tur+Viterbi                               1.37   1.37     94.64    0.80
+FacePhys ince ayarlı (10. tur H)+Viterbi     1.44   1.44     95.68    1.11
+H en iyi epoch+Viterbi                       1.52   1.52     94.79    1.02
+5. tur                                       1.53   1.53     93.90    0.84
+7. tur C son epoch                           1.55   1.55     94.35    0.87
+FacePhys ince ayarlı (10. tur H)             1.61   1.61     94.49    1.14
+7. tur C son epoch+Viterbi                   1.66   1.66     92.86    0.86
+H en iyi epoch                               1.70   1.70     93.75    1.06
+FacePhys hazır (RLAP)+Viterbi                5.77   5.77     68.15    4.00
+FacePhys hazır (RLAP)                        6.62   6.62     67.26    5.18
+FactorizePhys PURE (hazır)+Viterbi           9.29   9.29     49.55    7.65
+POS (yüz kırpıntısı)+Viterbi                12.12  12.12     33.33   10.92
+FactorizePhys PURE (hazır)                  12.67  12.67     43.75   11.60
+POS (yüz kırpıntısı)                        13.78  13.78     36.90   14.16
+
+referansı temiz 32 video:
+grup                                      COHFACE  Hepsi  ≤5 BPM %  Medyan
+yöntem                                                                    
+5. tur+Viterbi                               1.37   1.37     94.64    0.80
+FacePhys ince ayarlı (10. tur H)+Viterbi     1.44   1.44     95.68    1.11
+H en iyi epoch+Viterbi                       1.52   1.52     94.79    1.02
+5. tur                                       1.53   1.53     93.90    0.84
+7. tur C son epoch                           1.55   1.55     94.35    0.87
+FacePhys ince ayarlı (10. tur H)             1.61   1.61     94.49    1.14
+7. tur C son epoch+Viterbi                   1.66   1.66     92.86    0.86
+H en iyi epoch                               1.70   1.70     93.75    1.06
+FacePhys hazır (RLAP)+Viterbi                5.77   5.77     68.15    4.00
+FacePhys hazır (RLAP)                        6.62   6.62     67.26    5.18
+FactorizePhys PURE (hazır)+Viterbi           9.29   9.29     49.55    7.65
+POS (yüz kırpıntısı)+Viterbi                12.12  12.12     33.33   10.92
+FactorizePhys PURE (hazır)                  12.67  12.67     43.75   11.60
+POS (yüz kırpıntısı)                        13.78  13.78     36.90   14.16
+rapor: /kaggle/working/cikti/test_cohface/SONUCLAR.md
+
+/kaggle/working/rppg/scripts/dl_common.py:96: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.as_tensor(np.ascontiguousarray(frames_uint8), device=device).float()

@@ -1,0 +1,15 @@
+yöntem,COHFACE,Hepsi,≤5 BPM %,Medyan
+5. tur+Viterbi,1.37,1.37,94.64,0.8
+FacePhys ince ayarlı (10. tur H)+Viterbi,1.44,1.44,95.68,1.11
+H en iyi epoch+Viterbi,1.52,1.52,94.79,1.02
+5. tur,1.53,1.53,93.9,0.84
+7. tur C son epoch,1.55,1.55,94.35,0.87
+FacePhys ince ayarlı (10. tur H),1.61,1.61,94.49,1.14
+7. tur C son epoch+Viterbi,1.66,1.66,92.86,0.86
+H en iyi epoch,1.7,1.7,93.75,1.06
+FacePhys hazır (RLAP)+Viterbi,5.77,5.77,68.15,4.0
+FacePhys hazır (RLAP),6.62,6.62,67.26,5.18
+FactorizePhys PURE (hazır)+Viterbi,9.29,9.29,49.55,7.65
+POS (yüz kırpıntısı)+Viterbi,12.12,12.12,33.33,10.92
+FactorizePhys PURE (hazır),12.67,12.67,43.75,11.6
+POS (yüz kırpıntısı),13.78,13.78,36.9,14.16

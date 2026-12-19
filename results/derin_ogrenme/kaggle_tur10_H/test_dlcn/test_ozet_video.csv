@@ -1,0 +1,8 @@
+yöntem,video_MAE,video_RMSE,n
+H en iyi epoch,2.28,7.26,152
+FacePhys hazır (RLAP),2.44,7.75,152
+FacePhys ince ayarlı (10. tur H),2.5,7.55,152
+5. tur,2.62,6.28,152
+7. tur C son epoch,2.69,6.89,152
+FactorizePhys PURE (hazır),4.69,12.38,152
+POS (yüz kırpıntısı),9.57,19.03,152

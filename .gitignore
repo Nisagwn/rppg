@@ -22,3 +22,6 @@ results/**/kismi_sonuclar.csv
 
 # Claude Code yerel ayarları
 .claude/
+
+# FacePhys'ten ince ayarlı ağırlıklar: lisans gereği herkese açık depoya konmaz
+results/derin_ogrenme/kaggle_tur10_H/*.pth

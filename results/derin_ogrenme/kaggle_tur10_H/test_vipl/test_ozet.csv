@@ -1,0 +1,15 @@
+yöntem,VIPL (source1),VIPL (source3),Hepsi,≤5 BPM %,Medyan
+H en iyi epoch+Viterbi,3.48,3.27,3.37,84.45,1.26
+FacePhys ince ayarlı (10. tur H)+Viterbi,3.49,3.26,3.37,84.21,1.27
+7. tur C son epoch+Viterbi,3.64,3.5,3.57,83.05,1.18
+H en iyi epoch,4.04,3.65,3.83,82.66,1.38
+FacePhys ince ayarlı (10. tur H),4.06,3.81,3.93,82.64,1.35
+FacePhys hazır (RLAP)+Viterbi,3.55,4.59,4.1,80.96,1.47
+FactorizePhys PURE (hazır)+Viterbi,4.24,4.8,4.53,77.47,1.47
+POS (yüz kırpıntısı)+Viterbi,5.61,4.1,4.81,76.07,1.57
+7. tur C son epoch,5.43,5.03,5.22,78.71,1.56
+5. tur+Viterbi,5.34,5.13,5.23,75.57,1.76
+FacePhys hazır (RLAP),4.55,6.75,5.71,77.68,1.88
+FactorizePhys PURE (hazır),6.13,6.41,6.28,73.53,3.18
+POS (yüz kırpıntısı),8.29,7.16,7.69,70.04,4.6
+5. tur,8.09,8.46,8.28,69.98,4.68

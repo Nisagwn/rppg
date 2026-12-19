@@ -1,0 +1,50 @@
+test: 152 video
+
+video düzeyi:
+                                  video_MAE  video_RMSE    n
+yöntem                                                      
+H en iyi epoch                         2.28        7.26  152
+FacePhys hazır (RLAP)                  2.44        7.75  152
+FacePhys ince ayarlı (10. tur H)       2.50        7.55  152
+5. tur                                 2.62        6.28  152
+7. tur C son epoch                     2.69        6.89  152
+FactorizePhys PURE (hazır)             4.69       12.38  152
+POS (yüz kırpıntısı)                   9.57       19.03  152
+grup                                      DLCN gece dinlenme  DLCN gece egzersiz  Hepsi  ≤5 BPM %  Medyan
+yöntem                                                                                                   
+FacePhys ince ayarlı (10. tur H)+Viterbi                1.55                3.28   2.42     92.04    0.85
+FacePhys hazır (RLAP)+Viterbi                           1.56                3.29   2.43     91.73    0.94
+H en iyi epoch+Viterbi                                  1.79                3.25   2.52     92.01    0.84
+5. tur+Viterbi                                          1.93                3.73   2.83     87.72    1.10
+7. tur C son epoch+Viterbi                              1.88                3.91   2.90     88.60    1.03
+FacePhys ince ayarlı (10. tur H)                        1.99                4.11   3.05     90.41    0.94
+H en iyi epoch                                          2.01                4.44   3.23     90.19    0.93
+FacePhys hazır (RLAP)                                   2.50                5.05   3.77     87.97    1.19
+7. tur C son epoch                                      3.17                5.65   4.41     84.81    1.61
+FactorizePhys PURE (hazır)+Viterbi                      2.58                6.59   4.58     82.86    1.31
+5. tur                                                  3.80                6.06   4.93     82.46    2.15
+FactorizePhys PURE (hazır)                              4.88                8.08   6.48     77.04    3.10
+POS (yüz kırpıntısı)+Viterbi                            5.99               14.71  10.35     68.42    2.56
+POS (yüz kırpıntısı)                                    9.04               15.26  12.15     64.25    7.82
+
+referansı temiz 152 video:
+grup                                      DLCN gece dinlenme  DLCN gece egzersiz  Hepsi  ≤5 BPM %  Medyan
+yöntem                                                                                                   
+FacePhys ince ayarlı (10. tur H)+Viterbi                1.55                3.28   2.42     92.04    0.85
+FacePhys hazır (RLAP)+Viterbi                           1.56                3.29   2.43     91.73    0.94
+H en iyi epoch+Viterbi                                  1.79                3.25   2.52     92.01    0.84
+5. tur+Viterbi                                          1.93                3.73   2.83     87.72    1.10
+7. tur C son epoch+Viterbi                              1.88                3.91   2.90     88.60    1.03
+FacePhys ince ayarlı (10. tur H)                        1.99                4.11   3.05     90.41    0.94
+H en iyi epoch                                          2.01                4.44   3.23     90.19    0.93
+FacePhys hazır (RLAP)                                   2.50                5.05   3.77     87.97    1.19
+7. tur C son epoch                                      3.17                5.65   4.41     84.81    1.61
+FactorizePhys PURE (hazır)+Viterbi                      2.58                6.59   4.58     82.86    1.31
+5. tur                                                  3.80                6.06   4.93     82.46    2.15
+FactorizePhys PURE (hazır)                              4.88                8.08   6.48     77.04    3.10
+POS (yüz kırpıntısı)+Viterbi                            5.99               14.71  10.35     68.42    2.56
+POS (yüz kırpıntısı)                                    9.04               15.26  12.15     64.25    7.82
+rapor: /kaggle/working/cikti/test_dlcn/SONUCLAR.md
+
+/kaggle/working/rppg/scripts/dl_common.py:96: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.as_tensor(np.ascontiguousarray(frames_uint8), device=device).float()

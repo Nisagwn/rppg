@@ -1,0 +1,15 @@
+yöntem,MMPD (telefon),Hepsi,≤5 BPM %,Medyan
+H en iyi epoch+Viterbi,10.42,10.42,64.51,5.33
+FacePhys ince ayarlı (10. tur H)+Viterbi,10.47,10.47,63.96,4.7
+FacePhys hazır (RLAP)+Viterbi,10.65,10.65,60.58,5.88
+H en iyi epoch,11.39,11.39,61.49,6.68
+5. tur+Viterbi,11.48,11.48,59.07,6.23
+FacePhys ince ayarlı (10. tur H),11.72,11.72,60.71,8.18
+7. tur C son epoch+Viterbi,11.79,11.79,58.2,6.75
+FactorizePhys PURE (hazır)+Viterbi,12.94,12.94,56.85,6.25
+FacePhys hazır (RLAP),14.02,14.02,53.55,11.01
+7. tur C son epoch,14.43,14.43,52.45,11.54
+FactorizePhys PURE (hazır),15.52,15.52,50.02,12.5
+5. tur,15.83,15.83,51.16,13.88
+POS (yüz kırpıntısı)+Viterbi,18.13,18.13,41.98,13.07
+POS (yüz kırpıntısı),20.06,20.06,37.44,17.73

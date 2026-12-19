@@ -1,0 +1,51 @@
+12 video yüz bulunma oranı <%50 olduğu için dışarıda
+test: 28 video
+
+video düzeyi:
+                                  video_MAE  video_RMSE   n
+yöntem                                                     
+5. tur                                 0.71        1.63  28
+7. tur C son epoch                     0.73        1.57  28
+H en iyi epoch                         1.10        2.65  28
+FacePhys ince ayarlı (10. tur H)       1.66        3.47  28
+FacePhys hazır (RLAP)                  3.48        6.06  28
+FactorizePhys PURE (hazır)             7.34       16.40  28
+POS (yüz kırpıntısı)                  21.57       29.99  28
+grup                                      MCD dinlenme (USB)  MCD dinlenme (telefon)  MCD egzersiz (USB)  MCD egzersiz (telefon)  Hepsi  ≤5 BPM %  Medyan
+yöntem                                                                                                                                                   
+5. tur+Viterbi                                          2.30                    2.16                1.09                    1.07   1.64     92.84    0.97
+7. tur C son epoch+Viterbi                              2.19                    2.83                1.40                    1.30   1.96     91.26    1.04
+5. tur                                                  3.71                    3.89                1.69                    1.64   2.74     89.59    1.05
+FacePhys ince ayarlı (10. tur H)+Viterbi                3.13                    3.96                2.48                    2.18   2.97     85.92    1.49
+H en iyi epoch+Viterbi                                  3.43                    3.87                2.63                    2.16   3.00     85.71    1.52
+7. tur C son epoch                                      4.25                    4.11                1.96                    2.26   3.17     87.23    1.53
+H en iyi epoch                                          3.96                    4.85                3.44                    3.27   3.92     81.83    2.04
+FacePhys ince ayarlı (10. tur H)                        4.22                    5.28                3.02                    3.28   4.05     81.79    2.06
+FacePhys hazır (RLAP)+Viterbi                           6.86                    6.74                7.20                    4.24   5.93     65.80    5.43
+FactorizePhys PURE (hazır)+Viterbi                      6.37                    8.43                9.07                    6.83   7.58     59.21    5.43
+FacePhys hazır (RLAP)                                   9.26                   10.52               10.42                    7.98   9.37     59.08    8.88
+FactorizePhys PURE (hazır)                              9.80                   13.27               14.16                   11.43  12.12     49.59   11.12
+POS (yüz kırpıntısı)+Viterbi                           12.29                   14.25               15.67                   18.53  15.63     33.05   13.66
+POS (yüz kırpıntısı)                                   16.01                   16.31               20.23                   18.43  17.58     31.97   16.41
+
+referansı temiz 28 video:
+grup                                      MCD dinlenme (USB)  MCD dinlenme (telefon)  MCD egzersiz (USB)  MCD egzersiz (telefon)  Hepsi  ≤5 BPM %  Medyan
+yöntem                                                                                                                                                   
+5. tur+Viterbi                                          2.30                    2.16                1.09                    1.07   1.64     92.84    0.97
+7. tur C son epoch+Viterbi                              2.19                    2.83                1.40                    1.30   1.96     91.26    1.04
+5. tur                                                  3.71                    3.89                1.69                    1.64   2.74     89.59    1.05
+FacePhys ince ayarlı (10. tur H)+Viterbi                3.13                    3.96                2.48                    2.18   2.97     85.92    1.49
+H en iyi epoch+Viterbi                                  3.43                    3.87                2.63                    2.16   3.00     85.71    1.52
+7. tur C son epoch                                      4.25                    4.11                1.96                    2.26   3.17     87.23    1.53
+H en iyi epoch                                          3.96                    4.85                3.44                    3.27   3.92     81.83    2.04
+FacePhys ince ayarlı (10. tur H)                        4.22                    5.28                3.02                    3.28   4.05     81.79    2.06
+FacePhys hazır (RLAP)+Viterbi                           6.86                    6.74                7.20                    4.24   5.93     65.80    5.43
+FactorizePhys PURE (hazır)+Viterbi                      6.37                    8.43                9.07                    6.83   7.58     59.21    5.43
+FacePhys hazır (RLAP)                                   9.26                   10.52               10.42                    7.98   9.37     59.08    8.88
+FactorizePhys PURE (hazır)                              9.80                   13.27               14.16                   11.43  12.12     49.59   11.12
+POS (yüz kırpıntısı)+Viterbi                           12.29                   14.25               15.67                   18.53  15.63     33.05   13.66
+POS (yüz kırpıntısı)                                   16.01                   16.31               20.23                   18.43  17.58     31.97   16.41
+rapor: /kaggle/working/cikti/test_kamera/SONUCLAR.md
+
+/kaggle/working/rppg/scripts/dl_common.py:96: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.as_tensor(np.ascontiguousarray(frames_uint8), device=device).float()
