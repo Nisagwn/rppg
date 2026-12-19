@@ -1,6 +1,6 @@
 # FacePhys deneyi (10. tur, H)
 
-Soru: FacePhys (Wang vd., "FacePhys: State of the Heart Learning", NeurIPS 2026) bizim verimizle ince ayarlanınca
+Soru: FacePhys (Tang vd., "FacePhys: State of the Heart Learning", NeurIPS 2026) bizim verimizle ince ayarlanınca
 uygulamadaki tur5'i geçer mi?
 
 ## Uyarlama

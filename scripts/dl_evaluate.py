@@ -243,7 +243,7 @@ def write_report(a, t, info, w, t_clean=None, ref_q=None):
                 "kullanılmadı")
         loss = "SmoothL1 (standartlaştırılmış tahmin ve etiket; TSFM eğitimde etiketi kısıt olarak kullanır)"
     elif arch == "facephys":
-        what = ("FacePhys (Wang vd., NeurIPS 2026; FacePhys Academic Community License, https://facephys.com) "
+        what = ("FacePhys (Tang vd., NeurIPS 2026; FacePhys Academic Community License, https://facephys.com) "
                 + ("resmî RLAP ağırlığından ince ayarlandı" if init else "rastgele başlatılarak eğitildi"))
         loss = "negatif Pearson"
     else:

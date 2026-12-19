@@ -1,6 +1,6 @@
 # FacePhys ince ayarlı (10. tur H) — Test Sonuçları
 
-FacePhys (Wang vd., NeurIPS 2026; FacePhys Academic Community License, https://facephys.com) resmî RLAP ağırlığından ince ayarlandı. Eğitimde yalnızca test **dışı** kişiler kullanıldı; test kümesi `test`. Test kişileri eğitim ve doğrulamada hiç kullanılmadı.
+FacePhys (Tang vd., NeurIPS 2026; FacePhys Academic Community License, https://facephys.com) resmî RLAP ağırlığından ince ayarlandı. Eğitimde yalnızca test **dışı** kişiler kullanıldı; test kümesi `test`. Test kişileri eğitim ve doğrulamada hiç kullanılmadı.
 
 **Karar (koşudan önce yazılan kurala göre): tur5'i geçmedi, uygulama modeli değişmez.** Telefon/USB'de 2,97'ye karşı 1,64 BPM
 (kişi düzeyinde p = 0,004, kötü yönde). Bütün karşılaştırmalar: `wilcoxon.csv` (`scripts/tur10h_karsilastir.py`), yorum:

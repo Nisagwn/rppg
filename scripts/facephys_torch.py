@@ -1,5 +1,5 @@
 """
-FacePhys (Wang vd., "FacePhys: State of the Heart Learning", NeurIPS 2026) modelinin PyTorch uyarlaması.
+FacePhys (Tang vd., "FacePhys: State of the Heart Learning", NeurIPS 2026) modelinin PyTorch uyarlaması.
 
 Kaynak: https://github.com/FacePhys/FacePhys-Release (FACEPHYS_COMMIT), Keras/JAX. Copyright (c) 2025-2026 FacePhys Team.
 Bu dosya ve bundan türeyen ağırlıklar "FacePhys Academic Community License" altındadır (scripts/FACEPHYS_LICENSE.txt):
