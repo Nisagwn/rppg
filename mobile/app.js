@@ -32,7 +32,7 @@ const els = {
   histList: $("hist-list"), histClear: $("hist-clear"),
   refBox: $("ref-box"), refIn: $("ref-in"), refSave: $("ref-save"), refStats: $("ref-stats"), raw: $("raw"), reset: $("reset"),
   modeFace: $("mode-face"), modeFinger: $("mode-finger"), flip: $("flip"), flipLabel: $("flip-label"),
-  plotBvp: $("plot-bvp"), plotSpec: $("plot-spec"), plotHist: $("plot-hist"),
+  wave: $("wave"), advanced: $("advanced"), plotBvp: $("plot-bvp"), plotSpec: $("plot-spec"), plotHist: $("plot-hist"),
 };
 const params = new URLSearchParams(location.search);
 const VERSION = "v21";
@@ -430,9 +430,7 @@ function analyzeStep() {
   state.lastBvp = res.bvp;
   els.csv.disabled = els.raw.disabled = false;
   els.reset.disabled = false;
-  drawLine(els.plotBvp, res.bvp.slice(-150), { color: "#60a5fa" });
-  drawSpectrum(els.plotSpec, res.spec, hr);
-  drawLine(els.plotHist, state.log.map((r) => r.hr), { color: "#ef4444", range: [40, 180], labels: true });
+  drawPlots(res.bvp, res.spec, hr, state.log.slice(state.sessionStartLogIndex).map((r) => r.hr));
 }
 
 // ------------------------------------------------------------------ çizim
@@ -442,6 +440,20 @@ function fitCanvas(c) {
   const ctx = c.getContext("2d");
   ctx.clearRect(0, 0, c.width, c.height);
   return { ctx, w: c.width, h: c.height, dpr };
+}
+
+// Spektrum ve nabız çizgisi "Gelişmiş" kapalıyken çizilemez (tuval boyutu 0); açılınca son veriyle çizilir.
+let lastPlots = null;
+function drawAdvanced() {
+  if (!lastPlots || !els.advanced.open) return;
+  drawSpectrum(els.plotSpec, lastPlots.spec, lastPlots.hr);
+  drawLine(els.plotHist, lastPlots.hrs, { color: "#ef4444", range: [40, 180], labels: true });
+}
+function drawPlots(bvp, spec, hr, hrs) {
+  lastPlots = { spec, hr, hrs };
+  els.wave.hidden = false;
+  drawLine(els.plotBvp, bvp.slice(-150), { color: "#60a5fa" });
+  drawAdvanced();
 }
 
 function drawLine(c, y, { color, range, labels } = {}) {
@@ -807,9 +819,7 @@ function quickFinish() {
   showRef();
   state.lastBvp = bvp;
   els.csv.disabled = els.reset.disabled = false;
-  drawLine(els.plotBvp, bvp.slice(-150), { color: "#60a5fa" });
-  drawSpectrum(els.plotSpec, whole, hr);
-  drawLine(els.plotHist, hrs, { color: "#ef4444", range: [40, 180], labels: true });
+  drawPlots(bvp, whole, hr, hrs);
   quickEnd();
 }
 
@@ -1268,6 +1278,10 @@ els.quick.addEventListener("click", () => quickStart(false));
 els.rec.addEventListener("click", () => quickStart(true));
 els.recDl.addEventListener("click", downloadRec);
 els.histClear.addEventListener("click", () => saveHistory([]));
+els.advanced.addEventListener("toggle", () => {
+  if (lastPlots) drawAdvanced();
+  else if (els.advanced.open) [els.plotSpec, els.plotHist].forEach((c) => fitCanvas(c));   // sıfırlandıysa eski çizimi sil
+});
 els.diag.addEventListener("click", downloadDiag);
 els.refSave.addEventListener("click", saveRef);
 els.refIn.addEventListener("keydown", (e) => { if (e.key === "Enter") saveRef(); });
@@ -1290,7 +1304,9 @@ els.reset.addEventListener("click", () => {
   els.recDl.disabled = true;
   els.refBox.hidden = true;
   els.refIn.value = "";
-  [els.plotBvp, els.plotSpec, els.plotHist].forEach((c) => fitCanvas(c));
+  lastPlots = null;
+  els.wave.hidden = true;
+  if (els.advanced.open) [els.plotSpec, els.plotHist].forEach((c) => fitCanvas(c));
   state.raw = [];
   els.csv.disabled = els.raw.disabled = els.reset.disabled = true;
 });

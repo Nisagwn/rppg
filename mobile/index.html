@@ -42,11 +42,6 @@
       <div class="meta">
         <div class="status" id="status"><i class="dot"></i><span>Hazır</span></div>
         <div class="progress" id="progress-wrap" hidden><div id="progress"></div></div>
-        <dl>
-          <div><dt>SNR</dt><dd id="snr">--</dd></div>
-          <div><dt>Hareket güveni</dt><dd id="conf">--</dd></div>
-          <div><dt>Kare hızı</dt><dd id="fps">--</dd></div>
-        </dl>
       </div>
     </section>
 
@@ -55,23 +50,12 @@
       <p class="hint" id="quick-hint">Tek sonuç verir, kendisi durur.</p>
       <button id="start" class="primary secondary" aria-describedby="start-hint">Canlı izle</button>
       <p class="hint" id="start-hint">Nabzı sürekli gösterir, siz durdurursunuz.</p>
-      <button id="rec" class="primary secondary">Araştırma kaydı (60 s)</button>
     </div>
 
-    <section class="plots">
-      <figure>
-        <figcaption>Nabız dalgası (son 5 s)</figcaption>
-        <canvas id="plot-bvp"></canvas>
-      </figure>
-      <figure>
-        <figcaption>Spektrum (42–210 BPM)</figcaption>
-        <canvas id="plot-spec"></canvas>
-      </figure>
-      <figure>
-        <figcaption>Nabız geçmişi</figcaption>
-        <canvas id="plot-hist"></canvas>
-      </figure>
-    </section>
+    <figure id="wave" class="wave" hidden>
+      <figcaption>Nabız dalgası (son 5 s)</figcaption>
+      <canvas id="plot-bvp"></canvas>
+    </figure>
 
     <section class="ref" id="ref-box" hidden>
       <label for="ref-in">Oksimetre / saat (BPM)</label>
@@ -82,18 +66,37 @@
       <p id="ref-stats" class="ref-stats"></p>
     </section>
 
-    <section class="actions">
-      <button id="csv" disabled>Oturumu CSV indir</button>
-      <button id="raw" disabled>Ham veri indir</button>
-      <button id="reset" disabled>Sıfırla</button>
-      <button id="diag">Teşhis indir</button>
-      <button id="rec-dl" disabled>Kaydı indir</button>
-    </section>
-
     <details class="history" id="history">
       <summary>Ölçüm geçmişi</summary>
       <ol id="hist-list"></ol>
       <button id="hist-clear" type="button">Geçmişi temizle</button>
+    </details>
+
+    <details class="history" id="advanced">
+      <summary>Gelişmiş</summary>
+      <dl class="stats">
+        <div><dt>SNR</dt><dd id="snr">--</dd></div>
+        <div><dt>Hareket güveni</dt><dd id="conf">--</dd></div>
+        <div><dt>Kare hızı</dt><dd id="fps">--</dd></div>
+      </dl>
+      <div class="plots">
+        <figure>
+          <figcaption>Spektrum (42–210 BPM)</figcaption>
+          <canvas id="plot-spec"></canvas>
+        </figure>
+        <figure>
+          <figcaption>Ölçüm boyunca nabız</figcaption>
+          <canvas id="plot-hist"></canvas>
+        </figure>
+      </div>
+      <div class="actions">
+        <button id="rec">Araştırma kaydı (60 s)</button>
+        <button id="rec-dl" disabled>Kaydı indir</button>
+        <button id="csv" disabled>Oturumu CSV indir</button>
+        <button id="raw" disabled>Ham veri indir</button>
+        <button id="diag">Teşhis indir</button>
+        <button id="reset" disabled>Sıfırla</button>
+      </div>
     </details>
 
     <details class="help">

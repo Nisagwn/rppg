@@ -94,10 +94,10 @@ h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
 .hr small { color: var(--muted); font-size: 14px; }
 .hr small b { display: block; font-size: 12px; font-weight: 500; min-height: 1.45em; }
 
-.meta dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 0; }
-.meta dl div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
-.meta dt { color: var(--muted); font-size: 11px; }
-.meta dd { margin: 0; font-variant-numeric: tabular-nums; font-size: 14px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 0; }
+.stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.stats dt { color: var(--muted); font-size: 11px; }
+.stats dd { margin: 0; font-variant-numeric: tabular-nums; font-size: 14px; }
 
 .status { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); display: inline-block; flex: none; }
@@ -117,8 +117,8 @@ button { font: inherit; }
 .primary.secondary { background: var(--panel); border: 1px solid var(--line); color: var(--text); }
 .starts .hint { margin: 6px 0 12px; text-align: center; color: var(--muted); font-size: 13px; }
 /* ölçüm sırasında yalnızca durdurma düğmesi kalır; parmak modunda 20 s'lik ölçüm yoktur */
-body.measuring #quick, body.measuring #rec, body.measuring .starts .hint, body.finger #quick, body.finger #quick-hint, body.finger #rec,
-body.measuring .history, body.measuring .help, body.measuring .actions { display: none; }
+body.measuring #quick, body.measuring .starts .hint, body.finger #quick, body.finger #quick-hint,
+body.measuring #history, body.measuring .help, body.measuring .actions { display: none; }
 .ref { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .ref label { color: var(--muted); font-size: 13px; }
 .ref-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 6px; }
@@ -132,10 +132,12 @@ body.measuring .history, body.measuring .help, body.measuring .actions { display
 .history li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
 .history li b { color: var(--text); }
 .history li span { color: var(--muted); }
-.history button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); }
+#hist-clear { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); }
 .primary:disabled { opacity: .45; cursor: default; }
 
-.plots { display: grid; gap: 10px; margin-top: 14px; }
+.plots { display: grid; gap: 10px; margin-top: 10px; }
+.plots figure { background: transparent; }
+.wave { margin-top: 12px; }
 figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
 figcaption { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
 figure canvas { width: 100%; height: 86px; display: block; }
