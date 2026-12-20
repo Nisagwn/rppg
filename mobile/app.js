@@ -26,7 +26,7 @@ const $ = (id) => document.getElementById(id);
 const els = {
   stage: $("stage"), video: $("video"), overlay: $("overlay"), work: $("work"),
   placeholder: $("placeholder"), placeholderText: $("placeholder-text"),
-  hr: $("hr"), snr: $("snr"), conf: $("conf"), fps: $("fps"), status: $("status"),
+  hr: $("hr"), hrNote: $("hr-note"), snr: $("snr"), conf: $("conf"), fps: $("fps"), status: $("status"),
   progressWrap: $("progress-wrap"), progress: $("progress"),
   start: $("start"), quick: $("quick"), rec: $("rec"), recDl: $("rec-dl"), csv: $("csv"), diag: $("diag"),
   histList: $("hist-list"), histClear: $("hist-clear"),
@@ -65,6 +65,7 @@ function syncButtons() {
   document.body.classList.toggle("measuring", measuring);
   document.body.classList.toggle("finger", finger);
   els.start.textContent = computing ? "Hesaplanıyor…" : state.running ? (quick.on ? "İptal" : "Durdur") : finger ? "Ölçümü başlat" : "Canlı izle";
+  els.quick.textContent = quick.done ? "Tekrar ölç (20 s)" : "Nabzımı ölç (20 s)";
   els.start.disabled = computing;
   els.start.classList.toggle("stop", measuring);
   els.start.classList.toggle("secondary", !finger && !measuring);
@@ -77,6 +78,14 @@ function isSkin(r, g, b) {                         // rppg/roi.py skin_mask (Ope
   const cr = (r - y) * 0.713 + 128, cb = (b - y) * 0.564 + 128;
   return y >= 40 && y <= 240 && cr >= 133 && cr <= 173 && cb >= 77 && cb <= 127;
 }
+
+// Büyük sayı ve ne olduğu: "canlı" (anlık), "ortalama" (canlı ölçümün sonucu) ya da "sonuç" (20 s'lik ölçüm)
+function setHr(hr, note = "") {
+  els.hr.textContent = hr === null ? "--" : hr.toFixed(0);
+  els.hrNote.textContent = hr === null ? "" : note;
+}
+
+const snrLevel = (snr) => (snr > 3 ? "good" : snr > QUICK_MIN_SNR ? "fair" : "bad");
 
 function setStatus(text, level = "") {
   els.status.className = `status ${level}`;
@@ -350,7 +359,8 @@ function analyze() {
 function analyzeStep() {
   if (state.mode === "face" && dl.failed) {      // model yoksa tahmin gösterme
     els.progressWrap.hidden = true;
-    els.hr.textContent = els.snr.textContent = els.conf.textContent = "--";
+    setHr(null);
+    els.snr.textContent = els.conf.textContent = "--";
     setStatus("Model açılamadı, nabız ölçülemiyor — interneti kontrol edip ölçümü yeniden başlatın", "bad");
     return "model_hata";
   }
@@ -405,11 +415,11 @@ function analyzeStep() {
 
   const hr = state.tracker.update(res.spec, 1, conf);
   const snr = windowSnr(BPM_GRID, res.spec, hr);
-  const level = snr > 3 ? "good" : snr > -1 ? "fair" : "bad";
+  const level = snrLevel(snr);
   const reliable = level !== "bad" && conf >= 0.4;
   const label = { good: "Sinyal iyi", fair: "Sinyal orta — hareketsiz kalın", bad: "Sinyal zayıf — ışığı artırın, kıpırdamayın" }[level];
 
-  els.hr.textContent = reliable ? hr.toFixed(0) : "--";
+  setHr(reliable ? hr : null, "canlı");
   els.snr.textContent = `${snr.toFixed(1)} dB`;
   els.conf.textContent = state.mode === "face" ? conf.toFixed(2) : "—";
   const hint = level === "good" ? "" : faceHint();     // sinyal zayıfsa olası nedeni söyle
@@ -499,7 +509,7 @@ const DL_BOX_SEC = 1.0, DL_BOX_MOVE = 0.2;
 // Araştırma kaydı: hızlı ölçümün 60 s'lik hâli; açık onayla kırpıntılar, kutular ve zamanlar bellekte tutulur.
 // Kullanıcı indirirse dosya dışa çıkar; elle girilen seyrek BPM'ler dalga biçimi eğitim etiketi değildir.
 const QUICK_SEC = 20, REC_SEC = 60, QUICK_KEEP_SEC = 75, QUICK_MIN_LUMA = 45, QUICK_MAX_LUMA = 235, QUICK_MIN_SNR = -1;
-const quick = { on: false, phase: "", queue: [], t0: null, total: 0, sec: QUICK_SEC, record: false, t0Epoch: 0, refSamples: [] };
+const quick = { on: false, phase: "", queue: [], t0: null, total: 0, sec: QUICK_SEC, record: false, done: false, t0Epoch: 0, refSamples: [] };
 window.__rppgQuick = quick; // tarayıcı testleri için
 const dl = { model: selectedModel.key, worker: null, ready: false, failed: "", busy: false, gen: 0, frames: [], t0: null, nextK: null,
   acc: new Map(), ms: 0, canvas: null, box: null, boxT: 0, boxUpdates: 0,
@@ -777,13 +787,14 @@ function quickFinish() {
   const tail = hrs.slice(Math.min(3, hrs.length - 1)).sort((a, b) => a - b);   // takipçinin ilk saniyeleri hariç
   const hr = tail[Math.floor(tail.length / 2)];
   const whole = spectrumBpm(bvp), snr = windowSnr(BPM_GRID, whole, hr);
-  const level = snr > 3 ? "good" : snr > QUICK_MIN_SNR ? "fair" : "bad";
+  const level = snrLevel(snr);
   const reliable = level !== "bad";
-  els.hr.textContent = reliable ? hr.toFixed(0) : "--";
+  setHr(reliable ? hr : null, "sonuç");
   els.snr.textContent = `${snr.toFixed(1)} dB`;
   els.progressWrap.hidden = true;
-  setStatus({ good: "Sonuç güvenilir", fair: "Sonuç orta güvenilir — tekrar ölçmek iyi olur",
-    bad: `Sinyal zayıf, sonuç güvenilmez (${hr.toFixed(0)}) — ışığı artırıp tekrar ölçün` }[level] + ` · ${span.toFixed(0)} s`, level);
+  setStatus({ good: "Sinyal iyi", fair: "Sinyal orta — tekrar ölçmek iyi olur",
+    bad: "Sinyal zayıf, sonuç gösterilmedi — ışığı artırıp tekrar ölçün" }[level], level);
+  quick.done = !quick.record;                   // ana düğme "Tekrar ölç" olur
   const entry = { t: span, hr, snr, conf: 1, mode: "face", method: quick.record ? "model (kayıt)" : "model (hızlı)", cam: camName(),
     lock: state.camLock || "-", reliable, at: new Date().toISOString() };
   state.log.push(entry);
@@ -943,6 +954,7 @@ async function start() {
       if (state.running && state.track === track) resetMeasurement();
     }, LOCK_AFTER_MS);
     state.sessionStartLogIndex = state.log.length;
+    quick.done = false;
     state.running = true;
     state.t0 = null;
     state.clock = null;
@@ -1007,17 +1019,22 @@ function stop(keepStatus = false) {
     setStatus("Ölçüm iptal edildi");
     return;
   }
-  const avg = avgHr();
-  if (!keepStatus) setStatus(state.log.length ? avg === null ? "Durduruldu — güvenilir sonuç yok" : `Durduruldu — ortalama ${avg.toFixed(0)} BPM` : "Hazır");
-  if (!keepStatus && state.log.length) showRef();
+  const avg = avgHr(), measured = state.log.length > state.sessionStartLogIndex;
+  if (!keepStatus) {                                 // büyük sayı son anlık değer değil, oturumun ortalaması
+    setHr(avg, "ortalama");
+    if (avg !== null) {
+      const L = lastReliable(), level = snrLevel(L.reduce((a, r) => a + r.snr, 0) / L.length);
+      setStatus(level === "good" ? "Ölçüm bitti — sinyal iyi" : "Ölçüm bitti — sinyal orta", level);
+    } else setStatus(measured ? "Ölçüm bitti — güvenilir sonuç yok" : "Sonuç çıkmadan durduruldu", measured ? "bad" : "");
+    if (measured) showRef();
+  }
   const session = state.log.slice(state.sessionStartLogIndex).filter((r) => !/^model \(/.test(r.method));
   const live = session.length;
   if (!keepStatus && live >= 10 && !quick.on) {
     const recent = session.slice(-20);
     const reliable = recent.filter((r) => r.reliable !== false);
     if (reliable.length >= 10) {
-      const hr = reliable.reduce((sum, r) => sum + r.hr, 0) / reliable.length;
-      addHistory({ hr, kind: "canlı", cam: recent.at(-1).cam, reliable: reliable.length === recent.length });
+      addHistory({ hr: avg, kind: "canlı", cam: recent.at(-1).cam, reliable: reliable.length === recent.length });
     }
   }
 }
@@ -1152,12 +1169,14 @@ function resetMeasurement() {
   state.frameNo = 0;
   state.prevGray = null;
   state.frameTimes = [];
-  els.hr.textContent = "--";
+  setHr(null);
   els.snr.textContent = els.conf.textContent = "--";
 }
 
+const lastReliable = () => state.log.slice(state.sessionStartLogIndex).filter((r) => r.reliable !== false).slice(-20);
+
 function avgHr() {
-  const last = state.log.slice(state.sessionStartLogIndex).filter((r) => r.reliable !== false).slice(-20);
+  const last = lastReliable();
   return last.length ? last.reduce((a, r) => a + r.hr, 0) / last.length : null;
 }
 
@@ -1259,6 +1278,10 @@ els.csv.addEventListener("click", downloadCsv);
 els.raw.addEventListener("click", downloadRaw);
 els.reset.addEventListener("click", () => {
   state.log = [];
+  state.sessionStartLogIndex = 0;
+  quick.done = false;
+  syncButtons();
+  setStatus("Hazır");
   state.refs = [];
   state.rec = null;
   dl.frames = [];
