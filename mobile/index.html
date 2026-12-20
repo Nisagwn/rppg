@@ -101,20 +101,26 @@
 
     <details class="help">
       <summary>Nasıl kullanılır?</summary>
+      <h3>Hangi ölçüm?</h3>
+      <ul>
+        <li><b>Nabzımı ölç (20 s):</b> yüzünüzü 20 saniye kaydeder, sonra hesaplayıp tek sonuç verir ve kendisi durur. Günlük kullanım için bunu seçin.</li>
+        <li><b>Canlı izle:</b> nabzı siz durdurana kadar sürekli gösterir. Durdurunca son güvenilir değerlerin ortalaması kalır.</li>
+        <li>Parmak modunda yalnızca canlı ölçüm vardır.</li>
+      </ul>
       <h3>Yüz modu (ön veya arka kamera)</h3>
       <ul>
         <li>Telefonu sabit tutun ya da bir yere yaslayın; yüzünüz kesikli çerçevenin içinde olsun.</li>
         <li>Görüntünün sağ altındaki <b>⇄</b> düğmesiyle arka kameraya geçebilirsiniz: başka birinin nabzını ölçmek için
           telefonu ona doğru tutun. Arka kamera genelde daha kalitelidir.</li>
         <li>Işık yüzünüze <b>önden</b> gelsin; arkanızda pencere olmasın.</li>
-        <li>Konuşmayın, kıpırdamayın. İlk değer ~8 saniyede gelir, 20–30 saniyede oturur.</li>
+        <li>Konuşmayın, kıpırdamayın. Canlı izlemede ilk değer yaklaşık 10 saniyede gelir, 20–30 saniyede oturur.</li>
         <li>Nabız, bu proje için ~600 kişilik veriyle eğitilmiş bir derin öğrenme modeliyle (FactorizePhys) ölçülür.
           İlk açılışta ONNX çalışma motoru (~14 MB) ve model ağırlıkları (toplam ~0,4 MB) bir kez indirilir;
           sonra çevrimdışı da çalışır.</li>
       </ul>
       <h3>Araştırma kaydı (60 s)</h3>
       <ul>
-        <li>Hızlı ölçüm gibi çalışır, ama 60 saniye kaydeder ve modelin gördüğü yüz kırpıntılarını saklar.</li>
+        <li><b>Gelişmiş</b> bölümündedir. 20 saniyelik ölçüm gibi çalışır, ama 60 saniye kaydeder ve modelin gördüğü yüz kırpıntılarını saklar.</li>
         <li>Araştırma kaydı açık onayla başlar. Tam video değil, modelin gördüğü 72×72 yüz kırpıntıları geçici olarak bellekte tutulur. İndirilen dosya bunlara ek olarak zamanları, yüz kutularını, BPM sonucunu ve temel kamera/tarayıcı bilgilerini içerir. Başkasının yüzünü kaydetmeden önce açık onayını alın.</li>
         <li>Kayıt sürerken oksimetrede görünen BPM değerini birkaç kez girip <b>Kaydet</b>'e basın; her örnek zamanı ile saklanır. Dosya (kare sayısına bağlı olarak yaklaşık 25–30 MB) yerelde kalır.</li>
         <li>Bu seyrek nabız değerleri BPM düzeyinde değerlendirmeye yarar; dalga biçimi eğitim etiketi değildir. Dalga eğitimi için görüntüyle senkron PPG/BVP kaydı gerekir.</li>

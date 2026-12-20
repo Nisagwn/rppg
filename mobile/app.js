@@ -35,7 +35,7 @@ const els = {
   wave: $("wave"), advanced: $("advanced"), plotBvp: $("plot-bvp"), plotSpec: $("plot-spec"), plotHist: $("plot-hist"),
 };
 const params = new URLSearchParams(location.search);
-const VERSION = "v21";
+const VERSION = "v22";
 const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
@@ -1077,13 +1077,14 @@ function addHistory(r) {
   h.push({ at: new Date().toISOString(), model: selectedModel.key, hr: Math.round(r.hr), kind: r.kind, cam: r.cam, reliable: r.reliable !== false });
   saveHistory(h);
 }
+const KIND_LABEL = { "hızlı": "20 s ölçüm", "canlı": "canlı", "kayıt": "araştırma" };   // saklanan tür adları değişmedi
 function renderHistory(h = loadHistory()) {
   els.histList.replaceChildren(...h.slice().reverse().map((r) => {
     const li = document.createElement("li"), d = new Date(r.at);
     const when = `${d.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit" })} ${d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}`;
     const ref = r.ref ? ` · cihaz ${r.ref} (${r.hr - r.ref >= 0 ? "+" : ""}${r.hr - r.ref})` : "";
     li.innerHTML = `<span></span><b></b>`;
-    li.firstChild.textContent = `${when} · ${r.kind} · ${r.cam}${ref}`;
+    li.firstChild.textContent = `${when} · ${KIND_LABEL[r.kind] || r.kind} · ${r.cam}${ref}`;
     li.lastChild.textContent = r.reliable ? `${r.hr} BPM` : `(${r.hr}) güvenilmez`;
     return li;
   }));
