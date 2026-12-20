@@ -51,9 +51,11 @@
     </section>
 
     <div class="starts">
-      <button id="start" class="primary">Canlı ölçüm</button>
-      <button id="quick" class="primary quick">Hızlı ölçüm (20 s)</button>
-      <button id="rec" class="primary rec">Araştırma kaydı (60 s)</button>
+      <button id="quick" class="primary" aria-describedby="quick-hint">Nabzımı ölç (20 s)</button>
+      <p class="hint" id="quick-hint">Tek sonuç verir, kendisi durur.</p>
+      <button id="start" class="primary secondary" aria-describedby="start-hint">Canlı izle</button>
+      <p class="hint" id="start-hint">Nabzı sürekli gösterir, siz durdurursunuz.</p>
+      <button id="rec" class="primary secondary">Araştırma kaydı (60 s)</button>
     </div>
 
     <section class="plots">

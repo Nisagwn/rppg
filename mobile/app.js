@@ -58,6 +58,20 @@ const methodName = () => (state.mode === "finger" ? "parmak" : "model");
 const camName = () => (state.mode === "finger" ? "arka (parmak)" : state.facing === "user" ? "ön" : "arka");
 
 // ------------------------------------------------------------------ yardımcılar
+// Düğmeler ölçüm durumuna göre: boşta ana düğme + "Canlı izle", ölçümde tek "Durdur" / "İptal".
+// Tek ölçüm sürerken mod ve kamera değişmez (kayıt yarıda canlı ölçüme dönüşürdü).
+function syncButtons() {
+  const computing = quick.phase === "hesap", finger = state.mode === "finger", measuring = state.running || computing;
+  document.body.classList.toggle("measuring", measuring);
+  document.body.classList.toggle("finger", finger);
+  els.start.textContent = computing ? "Hesaplanıyor…" : state.running ? (quick.on ? "İptal" : "Durdur") : finger ? "Ölçümü başlat" : "Canlı izle";
+  els.start.disabled = computing;
+  els.start.classList.toggle("stop", measuring);
+  els.start.classList.toggle("secondary", !finger && !measuring);
+  els.quick.disabled = els.rec.disabled = quick.on || finger;
+  els.modeFace.disabled = els.modeFinger.disabled = els.flip.disabled = quick.on;
+}
+
 function isSkin(r, g, b) {                         // rppg/roi.py skin_mask (OpenCV YCrCb eşikleri)
   const y = 0.299 * r + 0.587 * g + 0.114 * b;
   const cr = (r - y) * 0.713 + 128, cb = (b - y) * 0.564 + 128;
@@ -337,7 +351,7 @@ function analyzeStep() {
   if (state.mode === "face" && dl.failed) {      // model yoksa tahmin gösterme
     els.progressWrap.hidden = true;
     els.hr.textContent = els.snr.textContent = els.conf.textContent = "--";
-    setStatus("Model açılamadı, nabız ölçülemiyor — interneti kontrol edip Durdur ve Başlat'a basın", "bad");
+    setStatus("Model açılamadı, nabız ölçülemiyor — interneti kontrol edip ölçümü yeniden başlatın", "bad");
     return "model_hata";
   }
   const S = state.samples;
@@ -685,7 +699,8 @@ function quickStart(record = false) {
     els.refIn.value = "";
     els.refStats.textContent = "Kayıt başladıktan sonra oksimetrede görünen BPM değerlerini birkaç kez ekleyebilirsiniz; her örnek zaman damgasıyla saklanır.";
   }
-  els.quick.disabled = els.rec.disabled = true;
+  syncButtons();
+  window.scrollTo({ top: 0, behavior: "smooth" });
   start();
 }
 
@@ -719,7 +734,7 @@ function quickStep() {
 
 function quickCompute() {
   quick.phase = "hesap";
-  const F = dl.frames.slice();
+  const F = dl.frames.slice();                  // stop() düğmeleri de "Hesaplanıyor…" durumuna geçirir
   stop(true);                                   // kamera kapanır; kırpıntılar ve model kalır
   dl.frames = F;
   dl.acc.clear();
@@ -803,7 +818,7 @@ function quickEnd() {
   dl.frames = [];
   dl.acc.clear();
   dl.t0 = null;
-  els.quick.disabled = els.rec.disabled = state.mode !== "face";
+  syncButtons();
 }
 
 // ------------------------------------------------------------------ kamera
@@ -933,8 +948,7 @@ async function start() {
     state.clock = null;
     els.placeholder.hidden = true;
     els.stage.classList.add("running");
-    els.start.textContent = "Durdur";
-    els.start.classList.add("stop");
+    syncButtons();
     setStatus(state.mode === "finger" && !state.torch ? "Flaş açılamadı — aydınlık ortamda deneyin" : "Başlıyor…", "fair");
 
     const onFrame = (now, meta) => {
@@ -962,8 +976,7 @@ async function start() {
     els.video.srcObject = null;
     els.placeholder.hidden = false;
     els.stage.classList.remove("running");
-    els.start.textContent = "Canlı ölçüm";
-    els.start.classList.remove("stop");
+    syncButtons();
     if (quick.on) quickEnd();
     els.progressWrap.hidden = true;
     setStatus(`Kamera başlatılamadı: ${cameraErrorMessage(error)}`, "bad");
@@ -985,11 +998,15 @@ function stop(keepStatus = false) {
   els.video.srcObject = null;
   els.placeholder.hidden = false;
   els.stage.classList.remove("running");
-  els.start.textContent = "Canlı ölçüm";
-  els.start.classList.remove("stop");
   els.progressWrap.hidden = true;
   drawOverlay(null);
-  if (quick.on && !keepStatus) quickEnd();           // kullanıcı kaydı yarıda durdurdu
+  syncButtons();
+  if (quick.on && !keepStatus) {                     // kullanıcı kaydı yarıda durdurdu: sonuç yok
+    quickEnd();
+    els.refBox.hidden = !state.refs.length;
+    setStatus("Ölçüm iptal edildi");
+    return;
+  }
   const avg = avgHr();
   if (!keepStatus) setStatus(state.log.length ? avg === null ? "Durduruldu — güvenilir sonuç yok" : `Durduruldu — ortalama ${avg.toFixed(0)} BPM` : "Hazır");
   if (!keepStatus && state.log.length) showRef();
@@ -1152,7 +1169,7 @@ function setMode(mode) {
   state.mode = mode;
   els.modeFace.classList.toggle("on", mode === "face");
   els.modeFinger.classList.toggle("on", mode === "finger");
-  els.quick.disabled = els.rec.disabled = mode !== "face";
+  syncButtons();
   els.modeFace.setAttribute("aria-selected", mode === "face");
   els.modeFinger.setAttribute("aria-selected", mode === "finger");
   applyFacing();
@@ -1179,7 +1196,7 @@ async function flipCamera() {
     els.flip.disabled = true;
     stop();
     await start();
-    els.flip.disabled = false;
+    syncButtons();
   }
 }
 
@@ -1256,6 +1273,7 @@ els.reset.addEventListener("click", () => {
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden && state.running) stop(); });
 applyFacing();
+syncButtons();
 renderHistory();
 
 if ("serviceWorker" in navigator && !params.has("autotest")) {

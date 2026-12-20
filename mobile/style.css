@@ -42,6 +42,7 @@ h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
   font: inherit; padding: 6px 14px; border-radius: 7px; cursor: pointer;
 }
 .seg button.on { background: var(--line); color: var(--text); }
+.seg button:disabled { opacity: .5; cursor: default; }
 
 .stage {
   position: relative;
@@ -112,7 +113,11 @@ button { font: inherit; }
   background: var(--accent); color: #fff; font-weight: 600; font-size: 16px; cursor: pointer;
 }
 .primary.stop { background: var(--line); }
-.starts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.primary.secondary { background: var(--panel); border: 1px solid var(--line); color: var(--text); }
+.starts .hint { margin: 6px 0 12px; text-align: center; color: var(--muted); font-size: 13px; }
+/* ölçüm sırasında yalnızca durdurma düğmesi kalır; parmak modunda 20 s'lik ölçüm yoktur */
+body.measuring #quick, body.measuring #rec, body.measuring .starts .hint, body.finger #quick, body.finger #quick-hint, body.finger #rec,
+body.measuring .history, body.measuring .help, body.measuring .actions { display: none; }
 .ref { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .ref label { color: var(--muted); font-size: 13px; }
 .ref-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 6px; }
@@ -120,8 +125,6 @@ button { font: inherit; }
   background: transparent; color: inherit; min-width: 0; }
 .ref-row button { font: inherit; padding: 8px 14px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; }
 .ref-stats { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
-.primary.quick { background: #0f766e; }
-.primary.rec { grid-column: 1 / -1; background: var(--panel); border: 1px solid var(--line); font-size: 14px; padding-top: 10px; padding-bottom: 10px; }
 .history { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .history summary { cursor: pointer; color: var(--muted); font-size: 14px; }
 .history ol { margin: 8px 0; padding-left: 0; list-style: none; font-size: 13px; font-variant-numeric: tabular-nums; }
