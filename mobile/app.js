@@ -1197,6 +1197,9 @@ function setMode(mode) {
   const wasRunning = state.running;
   if (wasRunning) stop();
   state.mode = mode;
+  quick.done = false;                           // önceki modun sonucu yeni modda kalmasın
+  setHr(null);
+  setStatus("Hazır");
   els.modeFace.classList.toggle("on", mode === "face");
   els.modeFinger.classList.toggle("on", mode === "finger");
   syncButtons();
