@@ -4,7 +4,7 @@
 // Sayılar results/makale/tablo_istatistik.csv'den okunur (scripts/makale_istatistik.py).
 //
 //   npm install docx@9.5.1      (bir kez, herhangi bir klasörde; NODE_PATH ile gösterilebilir)
-//   node scripts/makale_docx.js [--out docs/makale.docx] [--sekil-mimari yol.png]
+//   node scripts/makale_docx.js [--out docs/makale.docx]
 const fs = require("fs");
 const path = require("path");
 const {
@@ -16,13 +16,9 @@ const {
 const ROOT = path.join(__dirname, "..");
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = arg("out", path.join(ROOT, "docs", "makale.docx"));
-const FIG_ARCH = arg("sekil-mimari", path.join(ROOT, "results", "makale", "sekil_mimari.png"));
-const FIG_BA = path.join(ROOT, "results", "makale", "sekil_bland_altman.png");
-const FIG_YONTEM = path.join(ROOT, "results", "makale", "sekil_yontemler.png");
-const FIG_LAG = path.join(ROOT, "results", "makale", "sekil_gecikme.png");
-const FIG_APP = path.join(ROOT, "results", "makale", "sekil_uygulama.png");
+const FIG = (ad) => path.join(ROOT, "results", "makale", `sekil_${ad}.png`);   // scripts/makale_gorselleri.py, 17 cm
+const TAM = 643;                                                                // 17 cm, metin genişliği (96 dpi)
 const LOGO_FP = path.join(ROOT, "results", "makale", "logo_facephys.png");   // FacePhys lisansı gösterilmesini şart koşar
-const FIG_WAVE = path.join(ROOT, "results", "makale", "sekil_ornek_dalga.png");
 
 // ---------------------------------------------------------------- istatistikler
 function readCsv(p) {
@@ -210,6 +206,10 @@ const body = [
 
   // ------------------------------------------------------------ 2
   H1("2. Materyal ve Metot"),
+  P("Yöntem dört adımdan oluşur (Şekil 1): videoda yüz bulunur, derin ağ yüz kırpıntılarından nabız dalgasını kestirir, dalga süzülür ve " +
+    "nabız, güç spektrumunun tepesinden okunur. Aynı hat, çevrimdışı değerlendirmede ve tarayıcı uygulamasında kullanılır; iki ortam " +
+    "yüz bulma ve zamansal izleme yöntemlerinde ayrılır."),
+  ...figure(FIG("akis"), TAM, "Şekil 1. Yöntemin adımları ve aynı kayıttaki gerçek çıktıları. Girdi 30 saniyelik sentetik yüz videosudur (gerçek ortalama nabız 76,2 BPM); spektrum 10 saniyelik tek bir pencereye aittir."),
   H2("2.1. Kuramsal Temel"),
   P("Kameranın k. cilt pikselinde t anında kaydettiği renk vektörü, iki renkli yansıma modeline göre Denklem 1 ile ifade edilir [@wang]:"),
   eq([sub("C", "k"), mr("(t)=I(t)·("), sub("v", "s"), mr("(t)+"), sub("v", "d"), mr("(t))+"), sub("v", "n"), mr("(t)")], 1),
@@ -227,12 +227,13 @@ const body = [
     "USB kamerasıyla, dinlenme durumunda ve egzersizden sonra kaydeder; referans parmak PPG'sidir. **UBFC-rPPG** [@bobbia] 42 kişinin " +
     "önden web kamerası kayıtlarını ve oksimetre dalgasını içerir. **PURE** [@stricker], 10 kişinin altı baş hareketi senaryosundaki " +
     "kayıtlarından oluşur. Yüzün karelerin yarısından azında bulunduğu videolar çıkarıldıktan sonra eğitim ve doğrulama havuzu 3.098 " +
-    "video, 634 kişi ve 39,4 saattir: MCD'den 3.006 video (her videonun ilk 45 saniyesi), UBFC'den 34 kişi ve PURE'dan 58 oturum. " +
+    "video, 634 kişi ve 39,4 saattir (Şekil 2a): MCD'den 3.006 video (her videonun ilk 45 saniyesi), UBFC'den 34 kişi ve PURE'dan 58 oturum. " +
     "Kişilerin yaklaşık %10'u doğrulamaya ayrılmıştır."),
   P("Ayrım video değil kişi düzeyinde yapılmış, test kişileri eğitimde ve doğrulamada hiç kullanılmamıştır. Üç test kümesi Tablo 1'de " +
-    "verilmiştir. Telefon/yan USB testi ve uygulama testi, ana testteki 10 MCD kişisinin kayıtlarını kullandığından üç küme " +
+    "ve Şekil 2b'de verilmiştir. Telefon/yan USB testi ve uygulama testi, ana testteki 10 MCD kişisinin kayıtlarını kullandığından üç küme " +
     "birbirinden bağımsız değildir. MCD test kayıtları eğitimdekilerle aynı kamera türlerinden ve aynı kayıt ortamından geldiği için bu " +
     "testler yeni kişilere genellemeyi ölçer, yeni bir ortama ya da cihaza genellemeyi ölçmez."),
+  ...figure(FIG("veri"), TAM, "Şekil 2. (a) Eğitim ve doğrulama havuzu; her simge bir kişidir. (b) Test kayıtları; din.: dinlenme, egz.: egzersiz sonrası. MCD kişilerinin 60 kaydının tümü uygulama testinde kullanılmıştır."),
   table(["Test kümesi", "İçerik", "Video", "Kişi"], [
     ["Ana test", "8 UBFC kişisi ve 10 MCD kişisinin önden web kamerası kayıtları (dinlenme ve egzersiz sonrası)", "28", "18"],
     ["Telefon / yan USB", "Aynı 10 MCD kişisinin telefon (19 video) ve yan USB kamera (9 video) kayıtları; yüzü yeterli karede bulunanlar", "28", "10"],
@@ -248,18 +249,20 @@ const body = [
   P("Veri hazırlığında iki etiket sorunu belirlenmiştir. Birincisi, MCD'nin parmak PPG'si UBFC ve PURE'a göre ters işaretlidir: hazır " +
     "modelin çıktısıyla korelasyon MCD'de yaklaşık −0,75, UBFC'de +0,86'dır. Eğitimde MCD etiketinin işareti çevrilmiştir. İkincisi, yan " +
     "kameralarda etiket görüntüye göre kayıktır. Her kamera için 150 videonun ortalama çapraz korelasyon eğrisi, önden kameraya göre " +
-    "telefonda 4 kare (yaklaşık 130 ms), yan USB kamerada 8 kare (yaklaşık 270 ms) kayma göstermiştir. İkinci değer, nabız periyodunun " +
+    "telefonda 4 kare (yaklaşık 130 ms), yan USB kamerada 8 kare (yaklaşık 270 ms) kayma göstermiştir (Şekil 3). İkinci değer, nabız periyodunun " +
     "yarısına yakındır; düzeltilmediğinde etiket bu kamerada fiilen ters işaretli kalır. Etiketler bu sabit kaymalar kadar geciktirilmiştir."),
+  ...figure(FIG("etiket"), TAM, "Şekil 3. Etiket kaymasının anlamı (şematik, 80 BPM). Etiket telefonda ve yan USB kamerada görüntüdeki nabızdan önce gelir; yan USB kamerada iki dalga neredeyse zıt fazdadır."),
   P("Her iki sorun da güç spektrumunu, dolayısıyla etiketten hesaplanan nabzı etkilemez. Bu nedenle yalnız nabız değerine bakan bir " +
     "kalite kontrolünde görünmezler; dalga biçimini hedefleyen bir kayıp fonksiyonunda ise çelişkili eğitim hedefi oluştururlar."),
 
   H2("2.4. Derin Model ve Eğitim"),
-  P("Kullanılan model FactorizePhys'tir [@joshi24]. Üç boyutlu evrişimli bir kodlayıcıdan ve dikkat haritasını negatif olmayan matris " +
+  P("Kullanılan model FactorizePhys'tir [@joshi24] (Şekil 4). Üç boyutlu evrişimli bir kodlayıcıdan ve dikkat haritasını negatif olmayan matris " +
     "ayrıştırmasıyla hesaplayan bir modülden oluşur; toplam 52.169 parametresi vardır. Ağ, 161 ardışık RGB karenin farklarından 160 " +
     "örneklik (yaklaşık 5,3 saniye) bir kan hacmi nabız (BVP) dalgası üretir. Eğitimde, kestirilen dalga x ile referans dalga y " +
     "arasındaki Pearson korelasyonuna dayanan kayıp en aza indirilmiştir (T = 160):"),
   eq([mr("L=1−"), frac([sumT([mr("("), sub("x", "t"), mr("−x̄)("), sub("y", "t"), mr("−ȳ)")])],
     [new MathRadical({ children: [sumT([mr("("), sub("x", "t"), mr("−x̄)²")]), sumT([mr("("), sub("y", "t"), mr("−ȳ)²")])] })])], 3),
+  ...figure(FIG("ag"), TAM, "Şekil 4. FactorizePhys ağının yapısı. Gri değerler blok çıkışının boyutudur (kanal × zaman × yükseklik × genişlik)."),
   P("Bu kayıp genlikten bağımsızdır, ancak dalganın fazına ve işaretine duyarlıdır; Bölüm 2.3'teki etiket düzeltmeleri bu nedenle önem taşır."),
   P("Eğitim, rPPG-Toolbox'ın [@toolbox] PURE üzerinde eğitilmiş ağırlıklarından başlatılmış ve ardışık aşamalarla sürdürülmüştür: önce 160 " +
     "MCD kişisiyle kısa bir eğitim, ardından 590 MCD kişisine genişletilen eğitim (toplam 200 epoch) ve düzeltilmiş etiketlerle iki ek " +
@@ -290,14 +293,15 @@ const body = [
     "Referans nabız, parmak PPG'sinden aynı pencerelerde spektrum tepesiyle hesaplanır."),
 
   H2("2.6. Tarayıcı Uygulaması"),
-  P("Uygulama, telefonda kurulum gerektirmeyen bir web uygulamasıdır ve bütün görüntü işleme cihazda yapılır (Şekil 1). Yüz önce hızlı " +
+  P("Uygulama, telefonda kurulum gerektirmeyen bir web uygulamasıdır ve bütün görüntü işleme cihazda yapılır (Şekil 5). Yüz önce hızlı " +
     "pico dedektörüyle [@markus] aranır; bulunamazsa YuNet [@yunet] devreye girer. Model ONNX biçimine dönüştürülmüş (252 KB) ve " +
     "onnxruntime-web ile ayrı bir iş parçacığında, WebAssembly ya da WebGPU üzerinde çalıştırılmıştır. Model 161 karelik pencereyi " +
     "düzenli aralıklarla işler. Ardışık çıktılar, i. örnekte wᵢ = sin²(π(i + ½)/160) ağırlığıyla üst üste eklenir; böylece parça " +
-    "ortaları öne çıkar ve bağlamı kısa olan kenarlar bastırılır. Nabız, bu birleşik dalganın son 10 saniyesinden hesaplanır. Arayüz " +
-    "nabzı, sinyal kalitesini, dalgayı ve spektrumu birlikte gösterir (Şekil 2)."),
-  ...figure(FIG_ARCH, 620, "Şekil 1. Tarayıcı uygulamasının mimarisi. Kamera kareleri cihazdan çıkmaz."),
-  ...figure(FIG_APP, 180, "Şekil 2. Uygulamanın ekran görüntüsü (sürüm 20). Girdi, gerçek bir kişi değil, sentetik yüz videosudur."),
+    "ortaları öne çıkar ve bağlamı kısa olan kenarlar bastırılır. Nabız, bu birleşik dalganın son 10 saniyesinden hesaplanır. Uygulamanın " +
+    "iki ölçüm kipi vardır (Şekil 6): 20 saniyelik ölçüm kaydı tamamlayıp tek bir değer verir, canlı izleme ise nabzı her saniye " +
+    "günceller. Bu makaledeki uçtan uca test canlı kipte yapılmıştır; 20 saniyelik kip ayrıca değerlendirilmemiştir."),
+  ...figure(FIG("mimari"), 580, "Şekil 5. Tarayıcı uygulamasının mimarisi. Altta, örtüşen model pencerelerinin ağırlıkları gösterilmiştir."),
+  ...figure(FIG("ekranlar"), TAM, "Şekil 6. Uygulamanın ekranları (sürüm 22). Testlerin yapıldığı sürüm 20'den sonra ölçüm yöntemi değişmemiştir. Girdi, gerçek bir kişi değil, 84 BPM'lik sentetik yüz videosudur."),
 
   H2("2.7. Değerlendirme Düzeni ve İstatistiksel Analiz"),
   P("Pencere başına kestirilen nabız ŷᵢ, referans nabız yᵢ ve pencere sayısı N olmak üzere ortalama mutlak hata (MAE), kök ortalama kare " +
@@ -323,13 +327,13 @@ const body = [
   // ------------------------------------------------------------ 3
   H1("3. Deneysel Bulgular"),
   H2("3.1. Çevrimdışı Test Sonuçları"),
-  P("Tablo 3 ve Şekil 3, ince ayarlı modeli POS ve hazır FactorizePhys ağırlıklarıyla karşılaştırmaktadır. Telefon ve yan USB " +
-    "kameralarında ince ayar belirleyicidir: hazır ağırlıkların 7,47 BPM olan hatası 1,64 BPM'ye inmiş, 28 videonun 27'sinde 0,5 BPM'den " +
-    "fazla iyileşme görülmüş, hiçbirinde aynı ölçüde kötüleşme olmamıştır. Bu testte POS'un hatası (15,63 BPM), sabit kestiricininkinden " +
+  P("Tablo 3 ve Şekil 7, ince ayarlı modeli POS ve hazır FactorizePhys ağırlıklarıyla karşılaştırmaktadır. Telefon ve yan USB " +
+    "kameralarında ince ayar belirleyicidir: hazır ağırlıkların 7,47 BPM olan hatası 1,64 BPM'ye inmiş, 28 videonun tümünde hata azalmış, " +
+    "27'sinde azalma 0,5 BPM'yi aşmıştır (Şekil 8b). Bu testte POS'un hatası (15,63 BPM), sabit kestiricininkinden " +
     `(${f(SABIT[TEL].MAE)} BPM) de yüksektir; yani POS bu kamera açılarında kullanılabilir bir nabız bilgisi sağlamamıştır.`),
   P("Ana testte ince ayarlı model en düşük hatayı vermiştir, ancak hazır ağırlıklara üstünlüğü kişi düzeyinde anlamlı değildir (düzeltilmiş " +
     "p = 0,32). Alt gruplar bunun nedenini göstermektedir. MCD'nin önden kayıtlarında hata 3,03'ten 0,86 BPM'ye düşerken UBFC " +
-    "kayıtlarında düşmemiş, 1,42 yerine 1,70 BPM olmuştur. Dolayısıyla kazanç, eğitim verisinin büyük bölümünü oluşturan MCD koşullarında " +
+    "kayıtlarında düşmemiş, 1,42 yerine 1,70 BPM olmuştur (Şekil 8a). Dolayısıyla kazanç, eğitim verisinin büyük bölümünü oluşturan MCD koşullarında " +
     "toplanmaktadır. UBFC grubunda iki videonun (subject3 ve subject4) referans sinyali düşük kalitelidir; sonuçlar bu videolar " +
     "çıkarılmadan verilmiştir."),
   table(["Yöntem", "MAE (video)", "MAE (kişi) [%95 GA]", "p", "p (Holm)"], [
@@ -346,14 +350,15 @@ const body = [
     ["FactorizePhys, ince ayarlı (bu çalışma)", `**${f(K.MAE_video)}**`, `**${ozGa(K)}**`, "–", "–"],
   ], [4000, 1250, 2350, 900, 1000]),
   caption("Tablo 3. Yöntemlerin MAE'si (BPM). Sabit kestirici dışındaki yöntemlerin tümünde Viterbi kullanılmıştır. p: ince ayarlı modelle kişi düzeyinde eşleştirilmiş Wilcoxon testi."),
-  ...figure(FIG_YONTEM, 620, "Şekil 3. Yöntemlerin kişi başına MAE'si ve %95 güven aralığı. POS, yüz kırpıntısı üzerinde hesaplanmıştır. FacePhys ve sıfırdan eğitim sonuçları Bölüm 3.3'te ele alınmıştır."),
-  P("Şekil 4, telefon ve yan USB testinden tipik bir kaydı göstermektedir. Kayıt, hatası 28 videonun medyanına (0,97 BPM) en yakın telefon " +
+  ...figure(FIG("yontemler"), TAM, "Şekil 7. Yöntemlerin kişi başına MAE'si ve %95 güven aralığı. POS, yüz kırpıntısı üzerinde hesaplanmıştır. FacePhys ve sıfırdan eğitim sonuçları Bölüm 3.3'te ele alınmıştır."),
+  ...figure(FIG("eslesmis"), TAM, "Şekil 8. Hazır ağırlıklardan ince ayara geçişte her test videosunun hatası. İki koşulda da Viterbi kullanılmıştır."),
+  P("Şekil 9, telefon ve yan USB testinden tipik bir kaydı göstermektedir. Kayıt, hatası 28 videonun medyanına (0,97 BPM) en yakın telefon " +
     "kaydı olarak seçilmiştir. Kestirilen dalganın biçimi parmak PPG'sinden yer yer ayrılsa da iki spektrumun tepesi birbirine yakındır ve " +
     "kestirilen nabız referansı izlemektedir."),
-  ...figure(FIG_WAVE, 560, "Şekil 4. Telefon kamerasıyla tipik bir kayıt (MAE 0,96 BPM): (a) nabız dalgası, (b) güç spektrumu, (c) nabzın zamanla değişimi. Turuncu: parmak PPG'si, yeşil: yüz videosu. (a)'da dalgalar görsel karşılaştırma için sabit bir kaymayla (333 ms) hizalanmıştır."),
+  ...figure(FIG("ornek_dalga"), TAM, "Şekil 9. Telefon kamerasıyla tipik bir kayıt (MAE 0,96 BPM): (a) nabız dalgası, (b) güç spektrumu, (c) nabzın zamanla değişimi. Turuncu: parmak PPG'si, yeşil: yüz videosu. (a)'da dalgalar görsel karşılaştırma için sabit bir kaymayla (333 ms) hizalanmıştır."),
 
   H2("3.2. Referansla Uyum"),
-  P("Tablo 4 ve Şekil 5, kestirimlerin referansla uyumunu özetlemektedir. Referansa 5 BPM'den yakın pencerelerin oranı ana testte " +
+  P("Tablo 4 ve Şekil 10, kestirimlerin referansla uyumunu özetlemektedir. Referansa 5 BPM'den yakın pencerelerin oranı ana testte " +
     `%${f(A["≤5BPM%"], 1)}, telefon/yan USB testinde %${f(K["≤5BPM%"], 1)}'dir. Ana testte küçük bir pozitif sapma vardır: kişi ortalamasında ` +
     `${sg(LOA[ANA]["sapma_kişi_ort"])} BPM (%95 GA ${f(LOA[ANA].sapma_GA_alt)}–${f(LOA[ANA]["sapma_GA_üst"])}). Diğer iki kümede sapmanın ` +
     "güven aralığı sıfırı içermektedir. Uyum sınırlarının genişliği neredeyse tümüyle kişi içi değişkenlikten gelmektedir; hata, genel bir " +
@@ -366,7 +371,7 @@ const body = [
         `${sg(b["sapma_kişi_ort"])} [${sg(b.sapma_GA_alt)}; ${sg(b["sapma_GA_üst"])}]`, `${sg(b.alt)}; ${sg(b["üst"])}`];
     }), [2100, 1300, 750, 750, 900, 2150, 1650]),
   caption("Tablo 4. İnce ayarlı modelin referansla uyumu (BPM). Sapma, kişi ortalamalarının ortalamasıdır. Uygulama satırı Bölüm 3.4'teki zaman eşleştirmesiyledir."),
-  ...figure(FIG_BA, 640, "Şekil 5. Bland–Altman grafikleri: ana test, telefon/yan USB testi ve tarayıcı uygulaması. Düz çizgi bütün pencerelerin ortalama farkı, kesikli çizgiler tekrarlı ölçüme göre uyum sınırlarıdır."),
+  ...figure(FIG("uyum"), TAM, "Şekil 10. Kestirim ile referansın uyumu; her nokta 10 saniyelik bir penceredir. Üst: dağılım. Alt: Bland–Altman grafiği; düz çizgi bütün pencerelerin ortalama farkı, kesikli çizgiler tekrarlı ölçüme göre uyum sınırlarıdır. Yeşil bant ±5 BPM'yi, turuncu noktalar bu bandın dışını gösterir."),
 
   H2("3.3. Bileşenlerin Katkısı ve Alternatif Modeller"),
   P("Başarımın hangi bileşenden geldiğini incelemek için üç soru ele alınmıştır: zamansal izleme gerekli midir, hazır ağırlık gerekli " +
@@ -410,12 +415,12 @@ const body = [
     "9 kesitte ortalama hata 8,84 BPM, kalan 51 kesitte 3,57 BPM olmuştur. Ölçüm bilgisayar boştayken yinelendiğinde (sürüm 20; yavaş " +
     "kalan 5 kesit yeniden ölçülmüştür) aynı değerlendirme kuralıyla hata 2,89 BPM'ye inmiştir."),
   P("**Zaman eşleştirmesi.** Uygulama her sonucu son karenin zamanına yazmaktaydı. Oysa model 80 karede (2,7 saniye) bir çalıştığı ve " +
-    "dalganın düşük ağırlıklı kenarı atıldığı için sonuç, son kareden daha önce biten bir dalga bölümüne aittir. Şekil 6'da, sonucun ait " +
+    "dalganın düşük ağırlıklı kenarı atıldığı için sonuç, son kareden daha önce biten bir dalga bölümüne aittir (Şekil 11a). Şekil 11b'de, sonucun ait " +
     "olduğu varsayılan zaman geriye kaydırıldıkça hatanın 2,89'dan 1,84 BPM'ye düştüğü görülmektedir. Sürüm 20, her sonucun ait olduğu " +
     "zamanı da kaydeder; kaydedilen gecikmenin medyanı 2,2 saniyedir."),
-  ...figure(FIG_LAG, 470, "Şekil 6. Uygulama sonucunun L saniye önce biten pencereye ait olduğu varsayıldığında ortalama MAE (60 kesit). Kesikli çizgi, uygulamanın kaydettiği gecikmenin medyanıdır."),
+  ...figure(FIG("zaman"), TAM, "Şekil 11. (a) Ekrandaki değerin ait olduğu zaman aralığı. (b) Sonucun L saniye önce biten pencereye ait olduğu varsayıldığında ortalama MAE (60 kesit); kesikli çizgi, kaydedilen gecikmenin medyanıdır. (c) Eşleştirmeden sonra kesit başına hata (logaritmik eksen); çizgi eşit hatayı gösterir."),
   P(`Sonuçlar kaydedilen zamana göre eşleştirildiğinde uygulamanın hatası ${f(U.MAE_video)} BPM, çevrimdışı modelinki ` +
-    `${f(APP.Hepsi.cevrimdisi)} BPM'dir (Tablo 6). Aradaki 0,07 BPM'lik fark kesit düzeyinde anlamlı (p = ${pv(APP.Hepsi.p_kesit)}), kişi ` +
+    `${f(APP.Hepsi.cevrimdisi)} BPM'dir (Tablo 6, Şekil 11c). Aradaki 0,07 BPM'lik fark kesit düzeyinde anlamlı (p = ${pv(APP.Hepsi.p_kesit)}), kişi ` +
     `düzeyinde anlamlı değildir (p = ${pv(APP.Hepsi["p_kişi"])}) ve uygulama açısından önemsiz büyüklüktedir. Fark önden web kamerasında ` +
     "belirginleşmekte, telefon ve yan USB kameralarında görülmemektedir."),
   table(["Kamera", "Kesit", "Uygulama", "Çevrimdışı model", "p (kesit)", "p (kişi)"],
@@ -433,12 +438,14 @@ const body = [
     "Çevrimdışı model 1.800 pencerenin 125'inde (%6,9) 5 BPM'den fazla yanılmıştır. Bunların 29'unda referans şüphelidir (sinyal-gürültü " +
     "oranı 0 dB'nin altındadır ya da model ile POS birbirine yakın, referanstan uzaktır). Kalan 96 pencerede referansla ilgili bir sorun " +
     "belirlenmemiş, hata modele atfedilmiştir. Modelin nabzın iki katına ya da yarısına kilitlendiği pencere görülmemiştir."),
-  P("Hata kişiler arasında eşit dağılmamaktadır: bir kişi toplam hatanın %44'ünü, en yüksek hatalı üç kişi %72'sini oluşturmaktadır. " +
+  P("Hata kişiler arasında eşit dağılmamaktadır: bir kişi toplam hatanın %44'ünü, en yüksek hatalı üç kişi %72'sini oluşturmaktadır; canlı uygulamadaki dağılım da benzerdir (Şekil 12). " +
     "Hatası en yüksek kişide referans temizdir (sinyal-gürültü oranı medyanı yaklaşık 8 dB). Bu kişinin önden kamera kesitlerinde hata " +
     "0,71 ve 2,68 BPM iken telefon kesitlerinde 8,26 ve 20,88 BPM'ye çıkmaktadır. Telefon ve yan kamera kayıtlarında baş kameraya dönük " +
     "değildir, saç yanağı kısmen örtmektedir ve bir bölümde el yüze değmektedir. Bu gözlemler, hatanın yan açı ve kısmi örtülmeyle " +
     "ilişkili olabileceğini düşündürmektedir; tek bir kişiye dayandığı için nedensel bir sonuç olarak değerlendirilmemelidir. Parlaklık " +
     "ile doymuş ve karanlık piksel oranı hatayla ilişkili bulunmamıştır."),
+
+  ...figure(FIG("kisi"), TAM, "Şekil 12. Uygulama testinde hatanın kişilere (a) ve kameralara (b) dağılımı (BPM). Her kişi için kamera başına iki kesit vardır."),
 
   H2("3.6. İyileşme Sağlamayan Diğer Deneyler"),
   bullet("**Telefon verisine ek ince ayar:** MCD'nin üç kamerasında 20 epoch ek eğitim, 48 videoluk ayrı bir karşılaştırmada mevcut modeli " +
