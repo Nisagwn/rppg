@@ -6,21 +6,23 @@
 
 | Teslim | Dosya | Durum |
 |---|---|---|
-| Makale (PDF) | `docs/makale.pdf` (kaynağı `docs/makale.docx`) | Hazır: 14 sayfa, 6 şekil, 6 tablo, İngilizce özet. Yazar bilgisi ve kaynakça kontrol edilecek |
-| Sunum | `docs/sunum.pptx` | Hazır: 6 slayt, konuşma metni notlarda. Prova yapılacak |
+| Makale (PDF) | `docs/makale.pdf` (kaynağı `docs/makale.docx`) | Hazır: 16 sayfa, 12 şekil, 6 tablo, İngilizce özet. Yazar bilgisi ve kaynakça kontrol edilecek |
+| Sunum | `docs/sunum.pptx` | Hazır: 10 ana slayt (4 dk 25 sn) + sorular için 5 ek slayt, konuşma metni notlarda. Prova yapılacak |
 | Kod | `rppg_kod.zip` (`python scripts/teslim_paketi.py`) | Hazır |
 
 ## Görseller
 
 | Görsel | Nerede | Kaynak |
 |---|---|---|
-| Uygulamanın mimarisi | Makale Şekil 1 | `results/makale/sekil_mimari.png` |
-| Uygulamanın ekran görüntüsü (sentetik yüz) | Makale Şekil 2, slayt 6 | `results/makale/sekil_uygulama.png` |
-| Yöntemlerin hatası ve güven aralıkları | Makale Şekil 3 | `scripts/makale_yontem_sekli.py` |
-| Nabız dalgası, spektrum, nabzın değişimi | Makale Şekil 4, slayt 2 | `scripts/makale_ornek_dalga.py` |
-| Bland–Altman | Makale Şekil 5 | `scripts/makale_istatistik.py` |
-| Gecikme ve hata | Makale Şekil 6, slayt 5 | `scripts/makale_gecikme_sekli.py` |
-| Yöntem karşılaştırma grafiği | Slayt 4 (PowerPoint'te düzenlenebilir) | `scripts/sunum_pptx.js` |
+| Yöntemin adımları, veri ve test ayrımı, etiket kayması, ağ | Makale Şekil 1–4 | `scripts/makale_gorselleri.py` |
+| Uygulamanın mimarisi | Makale Şekil 5 | `scripts/makale_gorselleri.py` |
+| Uygulamanın ekranları (sürüm 22, sentetik yüz) | Makale Şekil 6; canlı ekran: slayt 1, 7 ve 10 | `scripts/uygulama_ekranlari.py`, `scripts/uygulama_ekranlari.mjs` |
+| Yöntemlerin hatası ve güven aralıkları | Makale Şekil 7 | `scripts/makale_yontem_sekli.py` |
+| Her videoda önceki ve sonraki hata | Makale Şekil 8, slayt 6 | `scripts/makale_gorselleri.py` |
+| Nabız dalgası, spektrum, nabzın değişimi | Makale Şekil 9 (dalga: slayt 4) | `scripts/makale_ornek_dalga.py` |
+| Referansla uyum, gecikme, kişi ve kamera başına hata | Makale Şekil 10–12 (slayt 11, 8 ve 14, 9) | `scripts/makale_gorselleri.py` |
+| Grafikler (PowerPoint'te düzenlenebilir) | Slayt 3, 4, 6, 9, 12–15 | `scripts/sunum_pptx.js` |
+| Hareketli yüz (sentetik), adım görselleri, kişi simgeleri, dağılım | Slayt 2, 3, 5, 11, 15 | `scripts/sunum_gorselleri.py` |
 
 İsteğe bağlı: uygulamayı gerçek telefonda kullanırken çekilmiş bir fotoğraf (yüzü görünen kişinin izniyle).
 Veri setlerindeki kişilerin yüzleri lisans ve gizlilik nedeniyle kullanılmaz. `docs/canli_demo_arayuz.png` gerçek bir
@@ -40,12 +42,19 @@ ekran görüntüsü olarak sunulmaz.
 
 | Süre | Slayt | Mesaj |
 |---|---|---|
-| 0:00–0:15 | 1 | Temas olmadan, telefon kamerasıyla nabız |
-| 0:15–0:55 | 2 | Yüzün rengi her atışta çok az değişir |
-| 0:55–1:45 | 3 | Dört adım: yüz, dalga, süzgeç, spektrum |
-| 1:45–2:35 | 4 | Telefondaki hata 7,47'den 1,64'e indi |
-| 2:35–3:20 | 5 | Uygulamadaki hatanın bir nedeni gecikmeydi |
-| 3:20–4:30 | 6 | Canlı deneme, sınırlar, kapanış |
+| 0:00–0:10 | 1 | Temas olmadan, telefon kamerasıyla nabız |
+| 0:10–0:35 | 2 | Yüzün rengi her atışta çok az değişir |
+| 0:35–1:10 | 3 | Dört adım: yüz, dalga, süzgeç, spektrum |
+| 1:10–1:30 | 4 | Kamera, parmaktaki sensöre yakın bir ritim buluyor |
+| 1:30–1:55 | 5 | 634 kişiyle eğitim, 18 kişi ayrı tutuldu |
+| 1:55–2:25 | 6 | Telefondaki hata 7,47'den 1,64'e indi |
+| 2:25–2:45 | 7 | Model telefonda, tarayıcının içinde çalışıyor |
+| 2:45–3:15 | 8 | Uygulamadaki hatanın bir nedeni gecikmeydi |
+| 3:15–3:35 | 9 | Kalan hata birkaç kişide toplanıyor |
+| 3:35–4:25 | 10 | Canlı deneme, kapanış |
+
+Ek slaytlar sunulmaz, ilgili soru gelirse numarası yazılıp Enter'a basılarak açılır: 11 doğruluk, 12 başka modeller,
+13 etiket kayması, 14 uygulama hatası, 15 ağ ve eğitim. Süre uzarsa önce 4. slayt gizlenir.
 
 Sunumdan önce: uygulama telefonda açık ve kamera izni verilmiş olsun, ekran kapanmasın, ışık yüze önden gelsin.
 
@@ -67,8 +76,13 @@ Sunumdan önce: uygulama telefonda açık ve kamera izni verilmiş olsun, ekran 
 ## Yeniden üretme
 
 ```
-python scripts/makale_karsilastirma.py && python scripts/makale_yontem_sekli.py   # makalenin tabloları ve Şekil 3
+python scripts/makale_karsilastirma.py && python scripts/makale_yontem_sekli.py   # makalenin tabloları ve Şekil 7
+python scripts/uygulama_ekranlari.py yuz.y4m   # uygulama ekranları için sentetik video (~140 MB, sonra silinebilir)
+node scripts/uygulama_ekranlari.mjs yuz.y4m   # uygulama ekranları
+python scripts/makale_ornek_dalga.py     # Şekil 9
+python scripts/makale_gorselleri.py      # diğer şekiller; önce aşağıdaki sunum_gorselleri.py çalışmış olmalı
 node scripts/makale_docx.js      # sonra Word'de PDF olarak kaydet
+python scripts/sunum_gorselleri.py   # sunumun görselleri; test videoları (data/dl/test_kamera) gerekir
 node scripts/sunum_pptx.js
 python scripts/teslim_paketi.py --out rppg_kod.zip
 ```
