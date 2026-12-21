@@ -9,12 +9,19 @@ __pycache__/
 .kaggle/
 kaggle.json
 
+# Uygulamadan indirilen dosyalar: yüz kırpıntısı ve sağlık verisi içerir
+*.rppgrec
+rppg_ham_*.json
+rppg_teshis_*.json
+rppg_oturum_*.csv
+
 data/
 results/*/cache/
 results/run/
 results/screenshots/
 *.avi
 *.mp4
+*.y4m
 results/synthetic_quick/
 external/
 results/derin_ogrenme/egitim/last.pth
