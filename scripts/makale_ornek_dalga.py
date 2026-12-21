@@ -56,28 +56,31 @@ def main():
     y = np.roll(y, lags[b])
     t = np.arange(len(x)) / FS
 
-    plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False})
-    fig = plt.figure(figsize=(10, 5.2), dpi=200)
-    g = fig.add_gridspec(2, 2, hspace=0.5, wspace=0.22)
+    plt.rcParams.update({"font.family": "Calibri", "font.size": 9, "axes.titlesize": 10, "axes.titleweight": "bold", "axes.titlelocation": "left",
+                         "axes.spines.top": False, "axes.spines.right": False})
+    fig = plt.figure(figsize=(6.7, 3.9), dpi=300)
+    g = fig.add_gridspec(2, 2, hspace=0.62, wspace=0.22)
     ax = fig.add_subplot(g[0, :])
     s = slice(15, -15)
     ax.plot(t[s], y[s], color=REF, lw=1.6, label="parmak PPG (referans)")
     ax.plot(t[s], x[s], color=TAHMIN, lw=2, label="yüz videosundan kestirilen")
-    ax.set(xlabel="zaman (s)", ylabel="normalize genlik", title="a) Nabız dalgası")
+    ax.set(xlabel="zaman (s)", ylabel="normalize genlik", title="(a) Nabız dalgası")
     ax.set_ylim(-3, 4.2)
-    ax.legend(ncol=2, frameon=False, loc="upper right", fontsize=10)
+    ax.legend(ncol=2, frameon=False, loc="upper right", fontsize=9)
     ax = fig.add_subplot(g[1, 0])
     m = (SNR_GRID >= 42) & (SNR_GRID <= 180)
     for v, renk in ((y, REF), (x, TAHMIN)):
         q = spectrum_bpm(v, FS, SNR_GRID)[m]
         ax.plot(SNR_GRID[m], q / q.max(), color=renk, lw=2)
-    ax.set(xlabel="nabız (BPM)", ylabel="normalize güç", title="b) Güç spektrumu")
+    ax.set(xlabel="nabız (BPM)", ylabel="normalize güç", title="(b) Güç spektrumu",
+           yticks=[0, 0.5, 1], yticklabels=["0", "0,5", "1"])
     ax = fig.add_subplot(g[1, 1])
     ax.plot(c, ref, color=REF, lw=2)
     ax.plot(c, hr, color=TAHMIN, lw=2)
     o = float(np.mean(ref))
-    ax.set(xlabel="zaman (s)", ylabel="nabız (BPM)", title="c) Nabzın zamanla değişimi", ylim=(o - 20, o + 20))
-    fig.savefig(a.out, bbox_inches="tight")
+    ax.set(xlabel="zaman (s)", ylabel="nabız (BPM)", title="(c) Nabzın zamanla değişimi", ylim=(o - 20, o + 20))
+    fig.subplots_adjust(0.07, 0.11, 0.99, 0.94)
+    fig.savefig(a.out)
 
     # Sunum için yalnız dalga, büyük yazıyla (docs/sunum.pptx, slayt 2)
     plt.rcParams.update({"font.size": 18})
