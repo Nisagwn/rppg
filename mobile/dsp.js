@@ -137,10 +137,15 @@ export function spectrumBpm(x, fs = FS, grid = BPM_GRID) {
   const w = Array.from({ length: n }, (_, i) => (x[i] - m) * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / n)));
   const p = grid.map((bpm) => {
     const om = (2 * Math.PI * bpm) / 60 / fs;
-    let re = 0, im = 0;
+    // cos/sin(om·i) her örnekte çağrılmaz, açı toplam formülüyle ilerletilir (telefonda kayıt sırasında da çalışır)
+    const cd = Math.cos(om), sd = Math.sin(om);
+    let re = 0, im = 0, c = 1, s = 0;
     for (let i = 0; i < n; i++) {
-      re += w[i] * Math.cos(om * i);
-      im -= w[i] * Math.sin(om * i);
+      re += w[i] * c;
+      im -= w[i] * s;
+      const next = c * cd - s * sd;
+      s = s * cd + c * sd;
+      c = next;
     }
     return re * re + im * im;
   });
