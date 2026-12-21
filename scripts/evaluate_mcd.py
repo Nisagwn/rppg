@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from rppg.evaluation import METHOD_LIST, config_grid, evaluate, summary  # noqa: E402
 from rppg.io_utils import gt_window_hr, iter_frames, load_mcd_item  # noqa: E402
 from rppg.metrics import summarize  # noqa: E402
+from guvenli_indirme import safe_join  # noqa: E402
 from rppg.pipeline import Config, estimate  # noqa: E402
 from rppg.plotting import plot_bland_altman, plot_heatmap  # noqa: E402
 from rppg.roi import FaceTracker  # noqa: E402
@@ -44,7 +45,7 @@ CLASSIC = Config("pos", ("full",), "mean", "argmax", False)
 # ------------------------------------------------------------------ indirme
 def _fetch(rel, root):
     import requests
-    dst = os.path.join(root, rel)
+    dst = safe_join(root, rel)
     if os.path.exists(dst) and os.path.getsize(dst) > 0:
         return True
     os.makedirs(os.path.dirname(dst), exist_ok=True)

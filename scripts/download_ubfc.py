@@ -15,6 +15,8 @@ import os
 import re
 import sys
 
+from guvenli_indirme import safe_join
+
 try:
     import gdown
 except ImportError:
@@ -62,7 +64,7 @@ def main():
         rel = f.path.replace("/", os.sep)
         if rel.split(os.sep)[1] not in subjects:
             continue
-        dst = os.path.join(a.root, rel)
+        dst = safe_join(a.root, rel)
         if os.path.exists(dst) and os.path.getsize(dst) > 0:
             ok += 1
             continue

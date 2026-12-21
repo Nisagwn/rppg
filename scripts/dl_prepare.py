@@ -31,6 +31,7 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from rppg.io_utils import load_mcd_ppg, load_mcd_timestamps, load_ubfc_gt  # noqa: E402
+from guvenli_indirme import is_hf_url, safe_join  # noqa: E402
 
 FS = 30.0
 SIZE = 72
@@ -293,7 +294,7 @@ def fetch(url, dst, retries=8):
         return
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     tok = hf_token()
-    headers = {"Authorization": f"Bearer {tok}"} if tok and "huggingface.co" in url else {}
+    headers = {"Authorization": f"Bearer {tok}"} if tok and is_hf_url(url) else {}
     for k in range(retries):
         try:
             with requests.get(url, stream=True, timeout=120, headers=headers) as r:
@@ -318,7 +319,7 @@ def job_mcd(row, raw_root, out_root, keep_raw, max_sec):
     if os.path.exists(dst):
         return name, "var"
     for rel in (row["meta"], row["ppg_sync"], row["video"]):
-        fetch(MCD_HF + rel, os.path.join(raw_root, rel))
+        fetch(MCD_HF + rel, safe_join(raw_root, rel))
     vid = os.path.join(raw_root, row["video"])
     n, rate = process_mcd(vid, os.path.join(raw_root, row["meta"]), os.path.join(raw_root, row["ppg_sync"]), dst, max_sec,
                           person=int(row["patient_id"]), camera=row["camera"], step=row["step"], source="mcd")
@@ -456,8 +457,8 @@ def job_mpu(pair, raw_root, out_root, keep_raw, max_sec):
     dst = os.path.join(out_root, "mpu", name + ".npz")
     if os.path.exists(dst):
         return name, "var"
-    vp = os.path.join(raw_root, f"{vid_file['id']}_{vid_file['name']}")
-    cp = os.path.join(raw_root, f"{csv_file['id']}_{csv_file['name']}")
+    vp = safe_join(raw_root, f"{vid_file['id']}_{vid_file['name']}")
+    cp = safe_join(raw_root, f"{csv_file['id']}_{csv_file['name']}")
     fetch(csv_file["download_url"], cp)
     fetch(vid_file["download_url"], vp)
     n, rate = process_mpu(vp, cp, dst, max_sec, person=name, camera="MPU", step="mpu", source="mpu")
@@ -535,7 +536,7 @@ def job_test_dl(kind, key, raw_root, out_root, sub="test"):
     if os.path.exists(dst):
         return name, "var"
     for rel in (row["meta"], row["ppg_sync"], row["video"]):
-        fetch(MCD_HF + rel, os.path.join(raw_root, rel))
+        fetch(MCD_HF + rel, safe_join(raw_root, rel))
     n, rate = process_mcd(os.path.join(raw_root, row["video"]), os.path.join(raw_root, row["meta"]),
                           os.path.join(raw_root, row["ppg_sync"]), dst, None, person=int(row["patient_id"]),
                           camera=row["camera"], step=row["step"], source="mcd")
@@ -731,7 +732,7 @@ def job_mmpd(rel, raw_root, out_root, keep_raw):
     dst = _new_dst(out_root, "mmpd", pno, f"p{pno}_{k}")
     if os.path.exists(dst):
         return rel, "var"
-    local = os.path.join(raw_root, rel)
+    local = safe_join(raw_root, rel)
     fetch(hf_url(MMPD_HF, rel), local)
     n, rate, cond = process_mmpd(local, dst, person=f"mmpd_p{pno}", camera="Galaxy S22 Ultra", step=str(k),
                                  source="mmpd")
@@ -747,7 +748,7 @@ def job_vipl(d, raw_root, out_root, keep_raw, max_sec):
     skip_mark = dst + ".kizilotesi"
     if os.path.exists(dst) or os.path.exists(skip_mark):
         return d, "var"
-    local = os.path.join(raw_root, d)
+    local = safe_join(raw_root, d)
     for fn in ("video.avi", "wave.csv"):
         fetch(hf_url(VIPL_HF, f"{d}/{fn}"), os.path.join(local, fn))
     if is_gray(os.path.join(local, "video.avi")):
