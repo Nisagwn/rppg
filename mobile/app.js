@@ -35,7 +35,7 @@ const els = {
   wave: $("wave"), advanced: $("advanced"), plotBvp: $("plot-bvp"), plotSpec: $("plot-spec"), plotHist: $("plot-hist"),
 };
 const params = new URLSearchParams(location.search);
-const VERSION = "v22";
+const VERSION = "v23";
 const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
@@ -65,7 +65,7 @@ function syncButtons() {
   document.body.classList.toggle("measuring", measuring);
   document.body.classList.toggle("finger", finger);
   els.start.textContent = computing ? "Hesaplanıyor…" : state.running ? (quick.on ? "İptal" : "Durdur") : finger ? "Ölçümü başlat" : "Canlı izle";
-  els.quick.textContent = quick.done ? "Tekrar ölç (20 s)" : "Nabzımı ölç (20 s)";
+  els.quick.textContent = quick.done ? "Tekrar ölç" : "Nabzımı ölç";
   els.start.disabled = computing;
   els.start.classList.toggle("stop", measuring);
   els.start.classList.toggle("secondary", !finger && !measuring);
@@ -79,7 +79,7 @@ function isSkin(r, g, b) {                         // rppg/roi.py skin_mask (Ope
   return y >= 40 && y <= 240 && cr >= 133 && cr <= 173 && cb >= 77 && cb <= 127;
 }
 
-// Büyük sayı ve ne olduğu: "canlı" (anlık), "ortalama" (canlı ölçümün sonucu) ya da "sonuç" (20 s'lik ölçüm)
+// Büyük sayı ve ne olduğu: "canlı" (anlık), "ortalama" (canlı ölçümün sonucu), "yaklaşık" (tek ölçüm sürerken) ya da "sonuç"
 function setHr(hr, note = "") {
   els.hr.textContent = hr === null ? "--" : hr.toFixed(0);
   els.hrNote.textContent = hr === null ? "" : note;
@@ -300,7 +300,8 @@ function processFrame(tSec) {
       state.prevGray = g;
       if (!dl.failed) {
         dlCapture(tSec);
-        if (!quick.on) dlSchedule();
+        if (quick.on) quickLive();
+        else dlSchedule();
       }
     } else {
       state.prevGray = null;
@@ -516,12 +517,17 @@ const dlHopLive = () => DL_HOP_PARAM || (dl.ms > DL_SLOW_MS ? DL_HOP : DL_HOP_FA
 // Kırpma kutusu eğitimdeki gibi (rPPG-Toolbox: 30 karede bir yüz bulma, arada sabit) ~1 s sabit tutulur. Her karede
 // kayan kutu, modelin görmediği yapay bir hareket ekler. Yüz kutunun %20'sinden fazla kayarsa beklemeden güncellenir.
 const DL_BOX_SEC = 1.0, DL_BOX_MOVE = 0.2;
-// Hızlı ölçüm: kayıt sırasında yalnızca kırpıntı toplanır (model çalışmaz, yavaş telefonda kare düşmez); kayıt
-// bitince bütün klip örtüşen pencerelerle bir kez modelden geçer, nabız kayan 10 s pencerelerdeki takibin medyanı.
+// Hızlı ölçüm: model kayıt sırasında da çalışır, kayıt bitince yalnızca kalan pencereler hesaplanır. Nabız, kayan 10 s
+// pencerelerdeki takibin medyanı. Art arda iki pencere QUICK_LIVE_MAX_MS'yi aşarsa kare düşmesin diye
+// QUICK_REST_SEC ara verilip yeniden denenir (yavaşlık açılıştan olabilir); yetişmeyen pencereler kayıttan sonra hesaplanır.
+// Sinyal iyi ve art arda iki tahmin uyumluysa 20 s beklenmez. Test videolarında bu kural 20 s'lik ölçüm kadar doğru;
+// herkes için sabit 12-14 s ise telefon/USB'de büyük hataları artırıyor (results/olcum_suresi/SONUCLAR.md).
 // Araştırma kaydı: hızlı ölçümün 60 s'lik hâli; açık onayla kırpıntılar, kutular ve zamanlar bellekte tutulur.
 // Kullanıcı indirirse dosya dışa çıkar; elle girilen seyrek BPM'ler dalga biçimi eğitim etiketi değildir.
 const QUICK_SEC = 20, REC_SEC = 60, QUICK_KEEP_SEC = 75, QUICK_MIN_LUMA = 45, QUICK_MAX_LUMA = 235, QUICK_MIN_SNR = -1;
-const quick = { on: false, phase: "", queue: [], t0: null, total: 0, sec: QUICK_SEC, record: false, done: false, t0Epoch: 0, refSamples: [] };
+const QUICK_LIVE_MAX_MS = 1200, QUICK_REST_SEC = 4, QUICK_EARLY_SEC = 12, QUICK_EARLY_SNR = 3, QUICK_EARLY_DIFF = 2;
+const quick = { on: false, phase: "", queue: [], t0: null, total: 0, sec: QUICK_SEC, record: false, done: false, t0Epoch: 0, refSamples: [],
+  nextK: null, prevHr: null, gap: false, slow: 0, restUntil: 0 };   // sıradaki pencere, önceki tahmin, boşluk, art arda yavaş pencere
 window.__rppgQuick = quick; // tarayıcı testleri için
 const dl = { model: selectedModel.key, worker: null, ready: false, failed: "", busy: false, gen: 0, frames: [], t0: null, nextK: null,
   acc: new Map(), ms: 0, canvas: null, box: null, boxT: 0, boxUpdates: 0,
@@ -593,12 +599,18 @@ function dlMessage(e) {
     dl.worker.terminate();
     saveEp("wasm");
     dlStart("wasm");
-  } else if (m.type === "error") { dl.failed = m.message; dl.busy = false; }
+  } else if (m.type === "error") {
+    dl.failed = m.message;
+    dl.busy = false;
+    if (quick.on && quick.phase === "hesap") quickFail(`Model çalışmadı (${dl.failed}); tekrar deneyin`);
+  }
   else if (m.type === "bvp") {
     dl.busy = false;
     dl.ms = m.ms;
     if (m.gen === dl.gen) dlAddBvp(m.k0, m.bvp, quick.on);
-    if (quick.on) { if (quick.phase === "hesap") quickNext(); }
+    quick.slow = m.ms > QUICK_LIVE_MAX_MS ? quick.slow + 1 : 0;
+    if (quick.slow >= 2 && dl.frames.length) quick.restUntil = dl.frames[dl.frames.length - 1].t + QUICK_REST_SEC;
+    if (quick.on) { if (quick.phase === "hesap") quickNext(); else if (m.gen === dl.gen) quickInterim(m.k0 + DL_T); }
     else dlSchedule();
   }
 }
@@ -716,6 +728,9 @@ function quickStart(record = false) {
   quick.record = record;
   quick.sec = record ? REC_SEC : QUICK_SEC;
   quick.refSamples = [];
+  quick.nextK = quick.prevHr = null;
+  quick.gap = false;
+  quick.slow = quick.restUntil = 0;
   if (record) {
     els.refBox.hidden = false;
     els.refIn.value = "";
@@ -743,62 +758,99 @@ function quickStep() {
     quick.t0 = F[F.length - 1].t;
     quick.t0Epoch = Date.now();
     dl.frames = F.slice(-1);                    // sayım bu kareden başlar; öncesi (yüz aranırken) atılır
+    quick.nextK = Math.ceil((quick.t0 - dl.t0) * DL_FS);
   }
   const span = F[F.length - 1].t - quick.t0;
   els.progressWrap.hidden = false;
   els.progress.style.width = `${Math.min(100, (100 * span) / quick.sec)}%`;
   const hint = faceHint();
-  if (state.bbox) setStatus(`Kayıt: ${Math.ceil(Math.max(0, quick.sec - span))} s — ${hint || "kıpırdamayın, konuşmayın"}`, "fair");
+  if (state.bbox) setStatus(`${quick.record ? "Kayıt" : "Ölçülüyor"}: ${quick.record ? "" : "en çok "}${Math.ceil(Math.max(0, quick.sec - span))} s — ${hint || "kıpırdamayın, konuşmayın"}`, "fair");
   else setStatus("Yüz bulunamadı — çerçeveye girin, ışığı artırın", "bad");
   if (span >= quick.sec) quickCompute();
   return "hizli_kayit";
 }
 
-function quickCompute() {
+// Kayıt sırasında sıradaki model penceresi (araştırma kaydında çalışmaz: orada bütün kareler öncelikli)
+function quickLive() {
+  if (quick.phase !== "kayit" || quick.record || quick.nextK === null || !dl.ready || dl.busy) return;
+  const F = dl.frames, k0 = quick.nextK;
+  if (F[F.length - 1].t < quick.restUntil) return;
+  if (Math.floor((F[F.length - 1].t - dl.t0) * DL_FS) < k0 + DL_T) return;
+  quick.nextK += dlHopLive();
+  if (!quickRun(k0)) quick.gap = true;
+}
+
+function quickRun(k0) {                         // tek pencereyi modele gönderir; yüzün kaybolduğu bölümde false
+  const F = dl.frames, T = DL_T + 1, plan = planWindow(F, dl.t0, k0, T, DL_FS, DL_MAX_GAP);
+  if (!plan) return false;
+  const px = F.slice(plan.lo, plan.hi + 1).map((f) => f.px);
+  dl.busy = true;
+  dl.worker.postMessage({ type: "run", px, ia: plan.ia, w: plan.w, T, k0, gen: dl.gen }, [plan.ia.buffer, plan.w.buffer]);
+  return true;
+}
+
+// Birleşik dalgadan tek nabız: kayan 10 s pencerelerdeki takibin medyanı. Dalga 10 s'den kısaysa (yalnızca ara değer
+// için) bütün dalganın spektrumu; 8 s'den de kısaysa null.
+function quickEstimate() {
+  const ser = dlSeries(QUICK_KEEP_SEC), n = WIN_SEC * DL_FS;
+  if (!ser || ser.x.length < MIN_SEC * DL_FS) return null;
+  const bvp = preprocessBvp(ser.x), whole = spectrumBpm(bvp), trk = new OnlineHRTracker(), hrs = [];
+  for (let s = 0; s + n <= bvp.length; s += DL_FS) hrs.push(trk.update(spectrumBpm(bvp.slice(s, s + n)), 1, 1));
+  const full = hrs.length > 0;
+  if (!full) hrs.push(trk.update(whole, 1, 1));
+  const tail = hrs.slice(Math.min(3, hrs.length - 1)).sort((a, b) => a - b);   // takipçinin ilk saniyeleri hariç
+  const hr = tail[Math.floor(tail.length / 2)];
+  return { hr, snr: windowSnr(BPM_GRID, whole, hr), bvp, whole, hrs, full, span: ser.t[ser.t.length - 1] - ser.t[0] };
+}
+
+// Kayıt sürerken her model penceresinden sonra: ara değer ve dalga; sinyal iyi ve değer oturduysa ölçüm biter.
+function quickInterim(kEnd) {
+  const e = quickEstimate();
+  if (!e) return;
+  setHr(snrLevel(e.snr) !== "bad" ? e.hr : null, "yaklaşık");
+  drawPlots(e.bvp, e.whole, e.hr, e.hrs);
+  if (!e.full) return;
+  const sec = dl.t0 + kEnd / DL_FS - quick.t0;
+  const settled = quick.prevHr !== null && Math.abs(e.hr - quick.prevHr) <= QUICK_EARLY_DIFF;
+  quick.prevHr = e.hr;
+  if (sec >= QUICK_EARLY_SEC && settled && e.snr > QUICK_EARLY_SNR && !quick.gap && state.bbox) quickCompute(true);
+}
+
+function quickCompute(early = false) {
   quick.phase = "hesap";
   const F = dl.frames.slice();                  // stop() düğmeleri de "Hesaplanıyor…" durumuna geçirir
-  stop(true);                                   // kamera kapanır; kırpıntılar ve model kalır
+  stop(true);                                   // kamera kapanır; kırpıntılar, hesaplanmış dalga ve model kalır
   dl.frames = F;
-  dl.acc.clear();
-  dl.gen++;
-  const kLast = Math.floor((F[F.length - 1].t - dl.t0) * DL_FS), kFirst = Math.ceil((F[0].t - dl.t0) * DL_FS);
+  const kLast = Math.floor((F[F.length - 1].t - dl.t0) * DL_FS), hop = quick.record ? DL_HOP : dlHopLive();
   quick.queue = [];
-  for (let k0 = kFirst; k0 + DL_T <= kLast; k0 += DL_HOP) quick.queue.push(k0);
+  if (!early) for (let k0 = quick.nextK; k0 + DL_T <= kLast; k0 += hop) quick.queue.push(k0);
   quick.total = quick.queue.length;
-  if (!quick.total) { quickFail("Kayıt çok kısa; tekrar deneyin"); return; }
+  if (!quick.total && !dl.busy && !dl.acc.size) { quickFail("Kayıt çok kısa; tekrar deneyin"); return; }
   els.progressWrap.hidden = false;
   els.progress.style.width = "0%";
   setStatus("Hesaplanıyor…", "fair");
-  const go = () => (dl.ready ? (dl.busy ? setTimeout(go, 100) : quickNext())
-    : dl.failed ? quickFail(`Model açılamadı (${dl.failed})`) : setTimeout(go, 200));
+  const go = () => {
+    if (quick.phase !== "hesap") return;
+    if (dl.failed) quickFail(`Model açılamadı (${dl.failed})`);
+    else if (!dl.ready) setTimeout(go, 200);
+    else if (!dl.busy) quickNext();             // meşgulse süren pencerenin sonucu quickNext'i çağırır
+  };
   go();
 }
 
 function quickNext() {
-  const F = dl.frames, T = DL_T + 1;
   while (quick.queue.length) {
     const k0 = quick.queue.shift();
     els.progress.style.width = `${(100 * (quick.total - quick.queue.length)) / quick.total}%`;
-    const plan = planWindow(F, dl.t0, k0, T, DL_FS, DL_MAX_GAP);
-    if (!plan) continue;                        // yüzün kaybolduğu bölüm: bu pencere atlanır
-    const px = F.slice(plan.lo, plan.hi + 1).map((f) => f.px);
-    dl.busy = true;
-    dl.worker.postMessage({ type: "run", px, ia: plan.ia, w: plan.w, T, k0, gen: dl.gen }, [plan.ia.buffer, plan.w.buffer]);
-    return;
+    if (quickRun(k0)) return;                   // yüzün kaybolduğu bölüm: pencere atlanır, sıradakine geçilir
   }
   quickFinish();
 }
 
 function quickFinish() {
-  const ser = dlSeries(QUICK_KEEP_SEC);
-  const span = ser ? ser.t[ser.t.length - 1] - ser.t[0] : 0;
-  if (span < WIN_SEC) { quickFail("Yüz kaydın çoğunda bulunamadı; ışığı artırıp tekrar deneyin"); return; }
-  const bvp = preprocessBvp(ser.x), n = Math.round(WIN_SEC * DL_FS);
-  const trk = new OnlineHRTracker(), hrs = [];
-  for (let s = 0; s + n <= bvp.length; s += DL_FS) hrs.push(trk.update(spectrumBpm(bvp.slice(s, s + n)), 1, 1));
-  const tail = hrs.slice(Math.min(3, hrs.length - 1)).sort((a, b) => a - b);   // takipçinin ilk saniyeleri hariç
-  const hr = tail[Math.floor(tail.length / 2)];
-  const whole = spectrumBpm(bvp), snr = windowSnr(BPM_GRID, whole, hr);
+  const e = quickEstimate();
+  if (!e || e.span < WIN_SEC - 1 / DL_FS - 1e-6) { quickFail("Yüz kaydın çoğunda bulunamadı; ışığı artırıp tekrar deneyin"); return; }
+  const { hr, snr, bvp, whole, hrs, span } = e;
   const level = snrLevel(snr);
   const reliable = level !== "bad";
   setHr(reliable ? hr : null, "sonuç");
@@ -825,9 +877,16 @@ function quickFinish() {
 
 function quickFail(msg) {
   if (state.running) stop(true);
+  clearInterim();
   setStatus(msg, "bad");
   els.progressWrap.hidden = true;
   quickEnd();
+}
+
+function clearInterim() {                        // yarım kalan ölçümün ara değeri sonuç gibi ekranda kalmasın
+  setHr(null);
+  lastPlots = null;
+  els.wave.hidden = true;
 }
 
 function quickEnd() {
@@ -1024,6 +1083,7 @@ function stop(keepStatus = false) {
   drawOverlay(null);
   syncButtons();
   if (quick.on && !keepStatus) {                     // kullanıcı kaydı yarıda durdurdu: sonuç yok
+    clearInterim();
     quickEnd();
     els.refBox.hidden = !state.refs.length;
     setStatus("Ölçüm iptal edildi");
@@ -1077,7 +1137,7 @@ function addHistory(r) {
   h.push({ at: new Date().toISOString(), model: selectedModel.key, hr: Math.round(r.hr), kind: r.kind, cam: r.cam, reliable: r.reliable !== false });
   saveHistory(h);
 }
-const KIND_LABEL = { "hızlı": "20 s ölçüm", "canlı": "canlı", "kayıt": "araştırma" };   // saklanan tür adları değişmedi
+const KIND_LABEL = { "hızlı": "tek ölçüm", "canlı": "canlı", "kayıt": "araştırma" };   // saklanan tür adları değişmedi
 function renderHistory(h = loadHistory()) {
   els.histList.replaceChildren(...h.slice().reverse().map((r) => {
     const li = document.createElement("li"), d = new Date(r.at);
