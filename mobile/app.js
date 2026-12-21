@@ -37,7 +37,10 @@ const els = {
   wave: $("wave"), advanced: $("advanced"), plotBvp: $("plot-bvp"), plotSpec: $("plot-spec"), plotHist: $("plot-hist"),
 };
 const params = new URLSearchParams(location.search);
-const VERSION = "v24";
+// ?autotest kamerayı kendiliğinden açar ve araştırma kaydının onayını atlar: yalnızca yerel sunucuda ya da otomasyonla
+// açılmış tarayıcıda geçerli, yayındaki siteye verilen bir bağlantıyla çalışmaz.
+const AUTOTEST = ["localhost", "127.0.0.1"].includes(location.hostname) || navigator.webdriver ? params.get("autotest") : null;
+const VERSION = "v25";
 const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
@@ -718,7 +721,7 @@ function dlSeries(winSec) {                    // son winSec saniyenin birleşik
 // ------------------------------------------------------------------ hızlı ölçüm
 function quickStart(record = false) {
   if (state.running || state.mode !== "face") return;
-  if (record && !params.has("autotest") && !window.confirm(
+  if (record && AUTOTEST === null && !window.confirm(
     "Araştırma kaydı 60 saniye boyunca tam video yerine 72×72 yüz kırpıntılarını geçici olarak bellekte tutar. " +
     "İndirdiğiniz dosya kırpıntıların yanında zamanları, yüz kutularını, BPM sonuçlarını ve temel kamera/tarayıcı bilgilerini içerir. " +
     "Dosya yalnızca siz indirirseniz oluşturulur ve hassas yüz verisi sayılır. " +
@@ -1403,7 +1406,7 @@ applyFacing();
 syncButtons();
 renderHistory();
 
-if ("serviceWorker" in navigator && !params.has("autotest")) {
+if ("serviceWorker" in navigator && AUTOTEST === null) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
   // İlk açılışta sayfa service worker'dan önce yüklenir, yalıtım (çok iş parçacığı) yoktur: worker devreye girince bir
   // kez yenile. sessionStorage döngüyü önler (tarayıcı yalıtımı desteklemiyorsa bir kez dener, sonra tek iş parçacığı).
@@ -1413,7 +1416,7 @@ if ("serviceWorker" in navigator && !params.has("autotest")) {
     if (!window.crossOriginIsolated && !tried && !state.running) location.reload();
   });
 }
-if (params.get("autotest") === "finger") setMode("finger");
-if (params.get("autotest") === "hizli") quickStart(false);
-else if (params.get("autotest") === "kayit") quickStart(true);
-else if (params.has("autotest")) start();
+if (AUTOTEST === "finger") setMode("finger");
+if (AUTOTEST === "hizli") quickStart(false);
+else if (AUTOTEST === "kayit") quickStart(true);
+else if (AUTOTEST !== null) start();

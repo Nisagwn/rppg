@@ -64,7 +64,7 @@ const port = server.address().port, debugPort = await freePort();
 
 const profile = mkdtempSync(join(tmpdir(), "rppg-"));   // her koşuda ~90 MB; sonda silinir
 const proc = spawn(chrome, [
-  "--headless=new", "--disable-gpu",   // GPU kullanılmaz: model zaten WebAssembly (wasm) arka ucunda çalışır
+  "--headless=new", "--enable-automation", "--disable-gpu",   // GPU kullanılmaz: model zaten WebAssembly (wasm) arka ucunda çalışır
   `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`,
   "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${video}`,
   "--autoplay-policy=no-user-gesture-required", "--window-size=412,915", "--no-first-run", "--no-default-browser-check",
