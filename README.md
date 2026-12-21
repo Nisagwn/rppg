@@ -168,6 +168,7 @@ tamamlandığı varsayılmamalı. Örneğin PhysDrive denetiminde RGB–BVP zama
 - **Gelişmiş:** SNR, spektrum, CSV / ham veri / teşhis indirme ve araştırma kaydı.
 - **Araştırma kaydı (60 s):** açık onaydan sonra modelin gördüğü 72×72 yüz kırpıntılarını geçici bellekte toplar; kullanıcı indirirse `.rppgrec` dosyası oluşturur (yaklaşık 25–30 MB). Kayıt sırasında eklenen oksimetre BPM örnekleri zaman damgalı CSV'ye aktarılır; bunlar PPG dalgası veya eğitim etiketi değildir. Tek bir son BPM değeri eski test akışıyla kullanılabilir. Ayrıntı: [`kayıt akışı planı`](docs/12_kayit_akisi_plani.md).
 - **Arka uç seçimi:** ilk açılışta işlemci (wasm) ve ekran kartı (WebGPU) kısa bir denemeyle karşılaştırılır, en az 1.5 kat hızlıysa WebGPU kullanılır ve seçim hatırlanır (iki arka ucun çıktısı aynı: `mobile/test/webgpu_check.mjs`).
+- **Duruma göre bilgi:** sonuçtan sonra isteğe bağlı durum seçimi (dinleniyordum / hareketliydim / spor yaptım) ve kısa açıklama; teşhis değildir.
 - **Ölçüm geçmişi** (yalnızca bu tarayıcıda) ve ölçüm sırasında yönlendirme (yaklaşın / uzaklaşın / ortalayın / ışık).
 - **Parmak modu (arka kamera + flaş):** temaslı PPG; yüz ölçümünü oksimetresiz doğrulamak için.
 - Oturum **CSV** olarak indirilebilir. Tüm hesaplama telefonda yapılır.
