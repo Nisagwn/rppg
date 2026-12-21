@@ -45,6 +45,16 @@
       </div>
     </section>
 
+    <section class="ctx" id="ctx" role="group" aria-labelledby="ctx-q" hidden>
+      <p id="ctx-q">Ölçerken durumunuz?</p>
+      <div class="ctx-row">
+        <button type="button" data-ctx="dinlenme" aria-pressed="false">Dinleniyordum</button>
+        <button type="button" data-ctx="hareket" aria-pressed="false">Hareketliydim</button>
+        <button type="button" data-ctx="spor" aria-pressed="false">Spor yaptım</button>
+      </div>
+      <p id="ctx-info" class="ctx-info" aria-live="polite"></p>
+    </section>
+
     <div class="starts">
       <button id="quick" class="primary" aria-describedby="quick-hint">Nabzımı ölç</button>
       <p class="hint" id="quick-hint">Genellikle 15–20 saniye sürer, kendisi durur.</p>

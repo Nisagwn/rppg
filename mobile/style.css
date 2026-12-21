@@ -94,6 +94,17 @@ h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
 .hr small { color: var(--muted); font-size: 14px; }
 .hr small b { display: block; font-size: 12px; font-weight: 500; min-height: 1.45em; }
 
+.ctx { margin: 0 0 14px; }
+.ctx p { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+.ctx-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ctx-row button {
+  padding: 8px 4px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted); font-size: 13px; cursor: pointer;
+}
+.ctx-row button[aria-pressed="true"] { background: var(--line); border-color: var(--muted); color: var(--text); }
+.ctx .ctx-info { margin: 8px 0 0; color: var(--text); font-size: 14px; }
+.ctx .ctx-info:empty { display: none; }
+
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 0; }
 .stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
 .stats dt { color: var(--muted); font-size: 11px; }
@@ -118,7 +129,7 @@ button { font: inherit; }
 .starts .hint { margin: 6px 0 12px; text-align: center; color: var(--muted); font-size: 13px; }
 /* ölçüm sırasında yalnızca durdurma düğmesi kalır; parmak modunda 20 s'lik ölçüm yoktur */
 body.measuring #quick, body.measuring .starts .hint, body.finger #quick, body.finger #quick-hint,
-body.measuring #history, body.measuring .help, body.measuring .actions { display: none; }
+body.measuring .ctx, body.measuring #history, body.measuring .help, body.measuring .actions { display: none; }
 .ref { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .ref label { color: var(--muted); font-size: 13px; }
 .ref-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 6px; }

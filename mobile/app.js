@@ -1,4 +1,5 @@
 import { selectModel } from "./model_selection.js";
+import { CONTEXT_LABEL, hrInfo } from "./hr_info.js";
 // rPPG Nabız — telefon uygulaması.
 // Yüz modu:   ön ya da arka kamera (⇄ düğmesi) -> pico yüz tespiti (Markuš vd. 2013; piksel karşılaştırmalı karar ağaçları,
 //             Viola–Jones ailesinden klasik yöntem) -> yüz kutusu x1.5 -> 72x72 RGB -> 30 fps ızgara -> FactorizePhys
@@ -29,13 +30,14 @@ const els = {
   hr: $("hr"), hrNote: $("hr-note"), snr: $("snr"), conf: $("conf"), fps: $("fps"), status: $("status"),
   progressWrap: $("progress-wrap"), progress: $("progress"),
   start: $("start"), quick: $("quick"), rec: $("rec"), recDl: $("rec-dl"), csv: $("csv"), diag: $("diag"),
+  ctx: $("ctx"), ctxInfo: $("ctx-info"), ctxButtons: [...document.querySelectorAll("#ctx button")],
   histList: $("hist-list"), histClear: $("hist-clear"),
   refBox: $("ref-box"), refIn: $("ref-in"), refSave: $("ref-save"), refStats: $("ref-stats"), raw: $("raw"), reset: $("reset"),
   modeFace: $("mode-face"), modeFinger: $("mode-finger"), flip: $("flip"), flipLabel: $("flip-label"),
   wave: $("wave"), advanced: $("advanced"), plotBvp: $("plot-bvp"), plotSpec: $("plot-spec"), plotHist: $("plot-hist"),
 };
 const params = new URLSearchParams(location.search);
-const VERSION = "v23";
+const VERSION = "v24";
 const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
@@ -83,6 +85,7 @@ function isSkin(r, g, b) {                         // rppg/roi.py skin_mask (Ope
 function setHr(hr, note = "") {
   els.hr.textContent = hr === null ? "--" : hr.toFixed(0);
   els.hrNote.textContent = hr === null ? "" : note;
+  els.ctx.hidden = true;                          // durum sorusu yalnızca biten ölçümde (askContext)
 }
 
 const snrLevel = (snr) => (snr > 3 ? "good" : snr > QUICK_MIN_SNR ? "fair" : "bad");
@@ -862,7 +865,8 @@ function quickFinish() {
   const entry = { t: span, hr, snr, conf: 1, mode: "face", method: quick.record ? "model (kayıt)" : "model (hızlı)", cam: camName(),
     lock: state.camLock || "-", reliable, at: new Date().toISOString() };
   state.log.push(entry);
-  addHistory({ hr, kind: quick.record ? "kayıt" : "hızlı", cam: entry.cam, reliable });
+  const at = addHistory({ hr, kind: quick.record ? "kayıt" : "hızlı", cam: entry.cam, reliable });
+  if (reliable && !quick.record) askContext(hr, at);
   if (quick.record) {                           // kırpıntılar indirilene kadar bellekte (yeni ölçüm silmez)
     state.rec = { frames: dl.frames.slice(), t0: quick.t0, t0Epoch: quick.t0Epoch, entry, cam: entry.cam, lock: entry.lock,
       video: [els.video.videoWidth, els.video.videoHeight], at: entry.at, refSamples: quick.refSamples.slice() };
@@ -1104,7 +1108,9 @@ function stop(keepStatus = false) {
     const recent = session.slice(-20);
     const reliable = recent.filter((r) => r.reliable !== false);
     if (reliable.length >= 10) {
-      addHistory({ hr: avg, kind: "canlı", cam: recent.at(-1).cam, reliable: reliable.length === recent.length });
+      const allReliable = reliable.length === recent.length;
+      const at = addHistory({ hr: avg, kind: "canlı", cam: recent.at(-1).cam, reliable: allReliable });
+      if (allReliable) askContext(avg, at);
     }
   }
 }
@@ -1133,9 +1139,26 @@ function saveHistory(h) {
   renderHistory(h);
 }
 function addHistory(r) {
-  const h = loadHistory();
-  h.push({ at: new Date().toISOString(), model: selectedModel.key, hr: Math.round(r.hr), kind: r.kind, cam: r.cam, reliable: r.reliable !== false });
+  const h = loadHistory(), at = new Date().toISOString();
+  h.push({ at, model: selectedModel.key, hr: Math.round(r.hr), kind: r.kind, cam: r.cam, reliable: r.reliable !== false });
   saveHistory(h);
+  return at;
+}
+
+// Sonuçtan sonra "Ölçerken durumunuz?": seçim geçmişteki kayda eklenir, bilgi cümlesi buna göre çıkar (hr_info.js).
+let ctxFor = null;                               // sorunun ait olduğu ölçüm: { hr, at }
+function askContext(hr, at) {
+  ctxFor = { hr, at };
+  els.ctxButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+  els.ctxInfo.textContent = "";
+  els.ctx.hidden = false;
+}
+function pickContext(key) {
+  if (!ctxFor) return;
+  els.ctxButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ctx === key)));
+  els.ctxInfo.textContent = hrInfo(ctxFor.hr, key);
+  const h = loadHistory(), r = h.find((x) => x.at === ctxFor.at);
+  if (r) { r.ctx = key; saveHistory(h); }         // geçmiş bu arada temizlendiyse kayıt yoktur
 }
 const KIND_LABEL = { "hızlı": "tek ölçüm", "canlı": "canlı", "kayıt": "araştırma" };   // saklanan tür adları değişmedi
 function renderHistory(h = loadHistory()) {
@@ -1144,7 +1167,7 @@ function renderHistory(h = loadHistory()) {
     const when = `${d.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit" })} ${d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}`;
     const ref = r.ref ? ` · cihaz ${r.ref} (${r.hr - r.ref >= 0 ? "+" : ""}${r.hr - r.ref})` : "";
     li.innerHTML = `<span></span><b></b>`;
-    li.firstChild.textContent = `${when} · ${KIND_LABEL[r.kind] || r.kind} · ${r.cam}${ref}`;
+    li.firstChild.textContent = `${when} · ${KIND_LABEL[r.kind] || r.kind} · ${r.cam}${CONTEXT_LABEL[r.ctx] ? ` · ${CONTEXT_LABEL[r.ctx]}` : ""}${ref}`;
     li.lastChild.textContent = r.reliable ? `${r.hr} BPM` : `(${r.hr}) güvenilmez`;
     return li;
   }));
@@ -1341,6 +1364,7 @@ els.start.addEventListener("click", () => (state.running ? stop() : start()));
 els.quick.addEventListener("click", () => quickStart(false));
 els.rec.addEventListener("click", () => quickStart(true));
 els.recDl.addEventListener("click", downloadRec);
+els.ctxButtons.forEach((b) => b.addEventListener("click", () => pickContext(b.dataset.ctx)));
 els.histClear.addEventListener("click", () => saveHistory([]));
 els.advanced.addEventListener("toggle", () => {
   if (lastPlots) drawAdvanced();
