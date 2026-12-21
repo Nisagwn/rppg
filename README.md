@@ -164,7 +164,7 @@ tamamlandığı varsayılmamalı. Örneğin PhysDrive denetiminde RGB–BVP zama
 "Ana ekrana ekle" ile uygulama gibi kullanılır ve sonra internetsiz açılır.
 
 - **Yüz modu (ön ya da arka kamera):** eğitilmiş model (5. tur FactorizePhys) + canlı ileri-Bayes nabız takibi. Yüz bulma: pico, bulamazsa YuNet.
-- **Nabzımı ölç (20 s):** ana düğme; kaydı bitince hesaplar, tek sonuç verir. **Canlı izle:** nabzı durdurulana kadar sürekli gösterir.
+- **Nabzımı ölç:** ana düğme; model kayıt sürerken çalışır, ilk değer yaklaşık 12 saniyede görünür. Sinyal iyiyse 13–15 saniyede, değilse en geç 20 saniyede tek sonuç verir ([süre karşılaştırması](results/olcum_suresi/SONUCLAR.md)). **Canlı izle:** nabzı durdurulana kadar sürekli gösterir.
 - **Gelişmiş:** SNR, spektrum, CSV / ham veri / teşhis indirme ve araştırma kaydı.
 - **Araştırma kaydı (60 s):** açık onaydan sonra modelin gördüğü 72×72 yüz kırpıntılarını geçici bellekte toplar; kullanıcı indirirse `.rppgrec` dosyası oluşturur (yaklaşık 25–30 MB). Kayıt sırasında eklenen oksimetre BPM örnekleri zaman damgalı CSV'ye aktarılır; bunlar PPG dalgası veya eğitim etiketi değildir. Tek bir son BPM değeri eski test akışıyla kullanılabilir. Ayrıntı: [`kayıt akışı planı`](docs/12_kayit_akisi_plani.md).
 - **Arka uç seçimi:** ilk açılışta işlemci (wasm) ve ekran kartı (WebGPU) kısa bir denemeyle karşılaştırılır, en az 1.5 kat hızlıysa WebGPU kullanılır ve seçim hatırlanır (iki arka ucun çıktısı aynı: `mobile/test/webgpu_check.mjs`).

@@ -5,7 +5,7 @@ Güncelleme: 14 Aralık 2026
 ## Mevcut durum
 
 - **Canlı ölçüm** kareleri yalnızca ölçüm ve kısa süreli sinyal hesabı için bellekte işler; kullanıcı ayrıca dosya indirmedikçe yüz kırpıntısı dışa aktarılmaz.
-- **Hızlı ölçüm** 20 saniyelik kırpıntıları bellekte tutup bir nabız tahmini üretir; kayıt dosyası oluşturmaz.
+- **Hızlı ölçüm** en çok 20 saniyelik kırpıntıları bellekte tutup bir nabız tahmini üretir; kayıt dosyası oluşturmaz.
 - **Veri kaydı** 60 saniyelik 72×72 RGB yüz kırpıntılarını, zamanları ve yüz kutularını bellekte tutar; kullanıcı ayrıca `.rppgrec` dosyasını indirir.
 - Kayıt sonrasında girilen tek oksimetre değeri, videonun tamamına ait senkron dalga değildir. `scripts/import_own.py` bu durumda sabit sinüs üretir ve kaydı yalnız test için işaretler; bunu gerçek BVP eğitim etiketi gibi kullanmamak gerekir.
 

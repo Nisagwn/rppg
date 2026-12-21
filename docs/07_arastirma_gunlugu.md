@@ -565,3 +565,16 @@ yazıldı. Son epoch + Viterbi, video ortalaması MAE; p: video / kişi (`script
 Önceki anlatımdaki düzeltmeler: ana testte küçük bir pozitif sapma var (kişi ortalaması +0,48 BPM, GA 0,05–1,04), "sapma yok" denemez.
 v19'da 9 model penceresi atlanmıştı, "hiç atlanmadı" yanlıştı. 4,28 → 1,78 düşüşünün tamamı zamanlamadan değil: yükün kalkmasıyla 2,89'a,
 doğru zaman eşleştirmesiyle 1,78'e indi. Test kümeleri model seçiminde de kullanıldığı için hatalar iyimser olabilir; makaleye yazıldı.
+
+### 3.32 Tek ölçümün süresi: sinyal iyiyse erken bitirme, v23 (21 Aralık 2026)
+
+- **Neden:** kullanıcı 20 s kayıt ve ardından hesaplama ile ~26 s bekliyordu, bu sırada hiçbir değer görmüyordu.
+- **Deney:** 56 test videosundan 404 adet 20 s'lik klip; sabit 12–20 s ve önceden sabitlenen erken bitirme kuralı (≥ 12 s, SNR > 3 dB,
+  art arda iki tahmin ≤ 2 BPM). Telefon/USB'de 10 BPM'yi aşan hata sabit 12 s'de %9,8, 20 s'de %3,1; erken bitirmede %3,1 ve
+  ortalama 16,4 s. MAE 1,94 / 2,03 (kişi p = 0,16). Ana testte 1,32 / 1,77, 14,8 s.
+- **Karar:** sabit süre kısaltılmadı, erken bitirme uygulandı. Model kayıt sırasında çalışıyor, ilk (yaklaşık) değer ~12 s'de.
+  Art arda iki pencere 1,2 s'yi aşarsa 4 s ara veriliyor; yetişmeyen pencereler kayıttan sonra hesaplanıyor.
+- **Tarayıcı sınaması** (sentetik 84 BPM yüz, masaüstü): sonuç, sayfa açıldıktan 16–19 s sonra; v22'de 26,6 s. Yapay yavaşlatmada da
+  84 BPM. Gerçek telefonda henüz ölçülmedi.
+
+[Ayrıntı ve sınırlar](../results/olcum_suresi/SONUCLAR.md)
