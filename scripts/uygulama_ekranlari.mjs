@@ -1,7 +1,7 @@
 // Makale ve sunum için uygulamanın ekran görüntüleri: results/makale/ekran_{baslangic,kayit,sonuc,canli}.png
-// Yerel mobile/ klasörünü telefon boyutunda açar; sahte kameraya sentetik yüz videosu verilir (gerçek kişi yok).
+// Yerel mobile/ klasörünü telefon boyutunda açar; sahte kameraya yapay nabızlı yüz videosu verilir (gerçek kişi yok).
 //
-//   python scripts/uygulama_ekranlari.py yuz.y4m      (84 BPM'lik sentetik video)
+//   python scripts/sunum_foto.py --y4m yuz.y4m        (yapay zekâ fotoğrafı + 84 BPM'lik yapay nabız)
 //   NODE_PATH=<playwright'ın kurulu olduğu node_modules> node scripts/uygulama_ekranlari.mjs yuz.y4m
 import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
@@ -30,9 +30,10 @@ const bekle = (f, sn) => sayfa.waitForFunction(f, null, { timeout: sn * 1000 });
 await sayfa.goto(`http://127.0.0.1:${server.address().port}/index.html`);
 await cek("baslangic");
 await sayfa.click("#quick");
-await bekle(() => /Kayıt: 1[0-2] s/.test(document.getElementById("status").textContent), 60);
+await bekle(() => document.getElementById("hr-note").textContent === "yaklaşık", 60);   // v23: model kayıt sırasında çalışır
 await cek("kayit");
 await bekle(() => document.getElementById("hr-note").textContent === "sonuç", 90);
+await sayfa.click('#ctx button[data-ctx="dinlenme"]');   // v24: sonuçtan sonra durum sorusu
 await cek("sonuc");
 await sayfa.evaluate(() => document.getElementById("reset").click());   // oksimetre kutusu ve önceki sonuç görünmesin; model yüklü kalır
 await sayfa.click("#start");
