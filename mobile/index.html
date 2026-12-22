@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>rPPG Nabız</title>
   <meta name="description" content="Telefon kamerasıyla temassız nabız ölçümü (rPPG) — Sayısal Görüntü İşleme dönem projesi">
-  <meta name="theme-color" content="#0f1115">
+  <meta name="theme-color" content="#07090d">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -16,126 +16,155 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2.5-7 1.5 2H22"/></svg>rPPG Nabız</h1>
-    <div class="seg" role="tablist" aria-label="Ölçüm modu">
-      <button id="mode-face" class="on" role="tab" aria-selected="true">Yüz</button>
-      <button id="mode-finger" role="tab" aria-selected="false">Parmak</button>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="rPPG Nabız ana sayfa">
+      <span class="brand-mark"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-5 4 10 2.5-7 1.5 2H22"/></svg></span>
+      <span class="brand-txt"><h1>rPPG Nabız</h1><span class="brand-sub">Kamerayla temassız nabız ölçümü</span></span>
+    </a>
+    <div class="top-right">
+      <div class="seg" role="tablist" aria-label="Ölçüm modu">
+        <button id="mode-face" class="on" role="tab" aria-selected="true">Yüz</button>
+        <button id="mode-finger" role="tab" aria-selected="false">Parmak</button>
+      </div>
+      <a class="gh" href="https://github.com/Nisagwn/rppg" aria-label="GitHub deposu" title="GitHub deposu">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
     </div>
   </header>
 
-  <main>
-    <section class="stage" id="stage">
-      <video id="video" playsinline muted autoplay></video>
-      <canvas id="overlay"></canvas>
-      <div class="guide" id="guide" aria-hidden="true"></div>
-      <div class="placeholder" id="placeholder">
-        <p id="placeholder-text">Yüzünüzü çerçeveye alın, iyi aydınlatılmış bir yerde hareketsiz durun.</p>
-      </div>
-      <button id="flip" class="flip" type="button" aria-label="Kamerayı değiştir">
-        <span aria-hidden="true">⇄</span> <span id="flip-label">Ön kamera</span>
-      </button>
-      <div class="progress" id="progress-wrap" hidden><div id="progress"></div></div>
-    </section>
-
-    <section class="monitor">
-      <div class="mon-head" aria-live="polite">
-        <div class="hr">
-          <svg id="heart" class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.6-2.6 4.6-2.6 3.8 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
-          <span id="hr">--</span><small>BPM<b id="hr-note"></b></small>
+  <main class="app">
+    <div class="col col-cam">
+      <section class="stage" id="stage">
+        <video id="video" playsinline muted autoplay></video>
+        <canvas id="overlay"></canvas>
+        <div class="guide" id="guide" aria-hidden="true"></div>
+        <div class="placeholder" id="placeholder">
+          <div class="ph-inner">
+            <span class="ph-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4"/><path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M17 3h2.5A1.5 1.5 0 0 1 21 4.5V7M21 17v2.5a1.5 1.5 0 0 1-1.5 1.5H17M7 21H4.5A1.5 1.5 0 0 1 3 19.5V17"/></svg></span>
+            <p id="placeholder-text">Yüzünüzü çerçeveye alın, iyi aydınlatılmış bir yerde hareketsiz durun.</p>
+          </div>
         </div>
-        <div class="status" id="status"><i class="dot"></i><span>Hazır</span></div>
-      </div>
-      <figure id="wave" class="wave">
-        <canvas id="plot-bvp" aria-hidden="true"></canvas>
-        <figcaption id="wave-cap">Ölçüm başlayınca nabız dalgası burada akar</figcaption>
-      </figure>
-    </section>
-
-    <section class="metrics" id="metrics">
-      <div class="card">
-        <span class="k">HRV <i>deneysel</i></span>
-        <b id="m-hrv">--</b>
-        <small id="m-hrv-sub">ms</small>
-      </div>
-      <div class="card">
-        <span class="k">Stres <i>tahmini</i></span>
-        <b id="m-stress">--</b>
-        <div class="meter" aria-hidden="true"><i id="m-stress-mark" hidden></i></div>
-      </div>
-      <div class="card">
-        <span class="k">Sinyal</span>
-        <b id="m-sig">--</b>
-        <div class="bars" id="m-sig-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      </div>
-    </section>
-
-    <div class="starts">
-      <div class="start-opt" id="opt-quick">
-        <button id="quick" class="primary" aria-describedby="quick-hint">Nabzımı ölç</button>
-        <p class="hint" id="quick-hint">Tek sonuç · ~15 s, kendisi durur</p>
-      </div>
-      <div class="start-opt" id="opt-start">
-        <button id="start" class="primary secondary" aria-describedby="start-hint">Canlı izle</button>
-        <p class="hint" id="start-hint">Sürekli · siz durdurursunuz</p>
-      </div>
+        <span class="live-chip" aria-hidden="true"><i></i>CANLI</span>
+        <button id="flip" class="flip" type="button" aria-label="Kamerayı değiştir">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"/></svg>
+          <span id="flip-label">Ön kamera</span>
+        </button>
+        <div class="progress" id="progress-wrap" hidden><div id="progress"></div></div>
+      </section>
+      <ul class="trust" aria-label="Özellikler">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Görüntü cihazdan çıkmaz</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Derin öğrenme · FactorizePhys</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Kurulum yok, çevrimdışı çalışır</li>
+      </ul>
     </div>
 
-    <section class="ctx" id="ctx" role="group" aria-labelledby="ctx-q" hidden>
-      <p id="ctx-q">Ölçerken durumunuz?</p>
-      <div class="ctx-row">
-        <button type="button" data-ctx="dinlenme" aria-pressed="false">Dinleniyordum</button>
-        <button type="button" data-ctx="hareket" aria-pressed="false">Hareketliydim</button>
-        <button type="button" data-ctx="spor" aria-pressed="false">Spor yaptım</button>
-      </div>
-      <p id="ctx-info" class="ctx-info" aria-live="polite"></p>
-    </section>
-
-    <figure id="trend" class="trend" hidden>
-      <figcaption>Ölçüm boyunca nabız (BPM)</figcaption>
-      <canvas id="plot-hist"></canvas>
-    </figure>
-
-    <section class="ref" id="ref-box" hidden>
-      <label for="ref-in">Oksimetre / saat (BPM)</label>
-      <div class="ref-row">
-        <input id="ref-in" type="number" inputmode="numeric" min="30" max="220" placeholder="ör. 72">
-        <button id="ref-save" type="button">Kaydet</button>
-      </div>
-      <p id="ref-stats" class="ref-stats"></p>
-    </section>
-
-    <details class="history" id="history">
-      <summary>Ölçüm geçmişi</summary>
-      <ol id="hist-list"></ol>
-      <button id="hist-clear" type="button">Geçmişi temizle</button>
-    </details>
-
-    <details class="history" id="advanced" hidden>
-      <summary>Gelişmiş</summary>
-      <dl class="stats">
-        <div><dt>SNR</dt><dd id="snr">--</dd></div>
-        <div><dt>Hareket güveni</dt><dd id="conf">--</dd></div>
-        <div><dt>Kare hızı</dt><dd id="fps">--</dd></div>
-      </dl>
-      <div class="plots">
-        <figure>
-          <figcaption>Spektrum (42–210 BPM)</figcaption>
-          <canvas id="plot-spec"></canvas>
+    <div class="col col-data">
+      <section class="monitor">
+        <div class="mon-head" aria-live="polite">
+          <div class="hr-wrap">
+            <span class="eyebrow">Nabız</span>
+            <div class="hr">
+              <svg id="heart" class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.6 2.6 1-1.5 2.6-2.6 4.6-2.6 3.8 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+              <span id="hr">--</span><small>BPM<b id="hr-note"></b></small>
+            </div>
+          </div>
+          <div class="status" id="status"><i class="dot"></i><span>Hazır</span></div>
+        </div>
+        <figure id="wave" class="wave">
+          <canvas id="plot-bvp" aria-hidden="true"></canvas>
+          <figcaption id="wave-cap">Ölçüm başlayınca nabız dalgası burada akar</figcaption>
         </figure>
-      </div>
-      <div class="actions">
-        <button id="rec">Araştırma kaydı (60 s)</button>
-        <button id="rec-dl" disabled>Kaydı indir</button>
-        <button id="csv" disabled>Oturumu CSV indir</button>
-        <button id="raw" disabled>Ham veri indir</button>
-        <button id="diag">Teşhis indir</button>
-        <button id="reset" disabled>Sıfırla</button>
-      </div>
-    </details>
+      </section>
 
-    <details class="help">
-      <summary>Nasıl kullanılır?</summary>
+      <section class="metrics" id="metrics">
+        <div class="card">
+          <span class="k">HRV <i>deneysel</i></span>
+          <b id="m-hrv">--</b>
+          <small id="m-hrv-sub">ms</small>
+        </div>
+        <div class="card">
+          <span class="k">Stres <i>tahmini</i></span>
+          <b id="m-stress">--</b>
+          <div class="meter" aria-hidden="true"><i id="m-stress-mark" hidden></i></div>
+        </div>
+        <div class="card">
+          <span class="k">Sinyal</span>
+          <b id="m-sig">--</b>
+          <div class="bars" id="m-sig-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <div class="starts">
+        <div class="start-opt" id="opt-quick">
+          <button id="quick" class="primary" aria-describedby="quick-hint">Nabzımı ölç</button>
+          <p class="hint" id="quick-hint">Tek sonuç · ~15 s, kendisi durur</p>
+        </div>
+        <div class="start-opt" id="opt-start">
+          <button id="start" class="primary secondary" aria-describedby="start-hint">Canlı izle</button>
+          <p class="hint" id="start-hint">Sürekli · siz durdurursunuz</p>
+        </div>
+      </div>
+
+      <section class="ctx" id="ctx" role="group" aria-labelledby="ctx-q" hidden>
+        <p id="ctx-q">Ölçerken durumunuz?</p>
+        <div class="ctx-row">
+          <button type="button" data-ctx="dinlenme" aria-pressed="false">Dinleniyordum</button>
+          <button type="button" data-ctx="hareket" aria-pressed="false">Hareketliydim</button>
+          <button type="button" data-ctx="spor" aria-pressed="false">Spor yaptım</button>
+        </div>
+        <p id="ctx-info" class="ctx-info" aria-live="polite"></p>
+      </section>
+
+      <figure id="trend" class="trend" hidden>
+        <figcaption>Ölçüm boyunca nabız (BPM)</figcaption>
+        <canvas id="plot-hist"></canvas>
+      </figure>
+
+      <section class="ref" id="ref-box" hidden>
+        <label for="ref-in">Oksimetre / saat (BPM)</label>
+        <div class="ref-row">
+          <input id="ref-in" type="number" inputmode="numeric" min="30" max="220" placeholder="ör. 72">
+          <button id="ref-save" type="button">Kaydet</button>
+        </div>
+        <p id="ref-stats" class="ref-stats"></p>
+      </section>
+
+      <details class="history" id="history">
+        <summary>Ölçüm geçmişi</summary>
+        <ol id="hist-list"></ol>
+        <button id="hist-clear" type="button">Geçmişi temizle</button>
+      </details>
+
+      <details class="history" id="advanced" hidden>
+        <summary>Gelişmiş</summary>
+        <dl class="stats">
+          <div><dt>SNR</dt><dd id="snr">--</dd></div>
+          <div><dt>Hareket güveni</dt><dd id="conf">--</dd></div>
+          <div><dt>Kare hızı</dt><dd id="fps">--</dd></div>
+        </dl>
+        <div class="plots">
+          <figure>
+            <figcaption>Spektrum (42–210 BPM)</figcaption>
+            <canvas id="plot-spec"></canvas>
+          </figure>
+        </div>
+        <div class="actions">
+          <button id="rec">Araştırma kaydı (60 s)</button>
+          <button id="rec-dl" disabled>Kaydı indir</button>
+          <button id="csv" disabled>Oturumu CSV indir</button>
+          <button id="raw" disabled>Ham veri indir</button>
+          <button id="diag">Teşhis indir</button>
+          <button id="reset" disabled>Sıfırla</button>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <section class="info">
+    <details class="help" id="help">
+      <summary><span class="sum-ic" aria-hidden="true">?</span>Nasıl kullanılır? <small>Ölçüm ipuçları, HRV ve gizlilik</small></summary>
+      <div class="help-body">
       <h3>Hangi ölçüm?</h3>
       <ul>
         <li><b>Nabzımı ölç:</b> yaklaşık 12 saniye sonra ilk değeri gösterir, sinyal iyiyse 13–15 saniyede, değilse en geç 20 saniyede tek sonuç verip kendisi durur. Günlük kullanım için bunu seçin.</li>
@@ -184,12 +213,14 @@
         <li>Temaslı ölçüm olduğu için yüz modundan çok daha güvenilirdir; yüz ölçümünü doğrulamak için kullanabilirsiniz.</li>
         <li>iPhone'da tarayıcı flaşı açamaz; aydınlık ortamda deneyin.</li>
       </ul>
+      </div>
       <p class="note">Tıbbi cihaz değildir. Ölçüm tamamen telefonunuzda yapılır; görüntü hiçbir yere gönderilmez. Araştırma kaydı indirilirse dosya hassas yüz verisi içerir ve paylaşılmamalıdır.</p>
     </details>
-  </main>
+  </section>
 
   <footer>
-    Sayısal Görüntü İşleme dönem projesi · <a href="https://github.com/Nisagwn/rppg">GitHub</a> · sürüm <span id="version">?</span>
+    <p class="disclaimer">Tıbbi cihaz değildir · Ölçüm tamamen cihazınızda yapılır</p>
+    <p>Sayısal Görüntü İşleme dönem projesi · <a href="https://github.com/Nisagwn/rppg">GitHub</a> · sürüm <span id="version">?</span></p>
   </footer>
 
   <canvas id="work" hidden></canvas>
