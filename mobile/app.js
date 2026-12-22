@@ -102,6 +102,7 @@ function setHr(hr, note = "") {
   els.heart.classList.toggle("steady", hr !== null && !state.running);
   if (hr !== null) els.heart.style.setProperty("--beat", `${(60 / hr).toFixed(3)}s`);
   els.ctx.hidden = true;                          // durum sorusu yalnızca biten ölçümde (askContext)
+  if (wave.mode === "done") drawWave();           // biten ölçümde çizgideki sonuç etiketi güncel sayıyı göstersin
 }
 
 const snrLevel = (snr) => (snr > 3 ? "good" : snr > QUICK_MIN_SNR ? "fair" : "bad");
@@ -564,10 +565,12 @@ const wave = {
   synced: false, rampFrom: 0,                             // kalp veri saatine bağlandı mı; dalganın yumuşak başlangıcı
   head: 0, ct: 0, bt: [], bv: [], bb: [],                // kalbin anı; çizilmiş örnekler (zaman, değer, atım mı)
   raf: 0, last: 0, upd: 0, gap: 1.4, lag: 2.2, scroll: 0, beatAt: -1e9, lastBeatT: -1e9, size: null,
+  gotHr: false,            // bu ölçümde nabız bulundu mu: bulunana kadar çizgi düz akar (dalga sonuçla başlar)
 };
 
 // Ölçüm başladı: kalp düz çizgide yürümeye başlar (eski sonuç sola kayarak çıkar)
 function waveStart() {
+  wave.gotHr = false;
   wave.mode = wave.latest === null ? "scan" : "live";
   waveCaption();
   waveLoop();
@@ -580,8 +583,14 @@ function earlyWave(ser) {
 }
 const vit = { last: null };
 window.__rppgWave = wave; // tarayıcı testleri için
+if (["localhost", "127.0.0.1"].includes(location.hostname)) {   // yerelde kamerasız animasyon denemesi için
+  queueMicrotask(() => { window.__rppgWaveApi = { waveStart, waveUpdate, waveStop, waveIdle, setHr }; });
+}
 
 function waveUpdate(x, tEnd, peaks, live) {
+  // nabız bulunana kadar dalga çizilmez: kalp kırmızı düz çizgide yürür; ilk sonuçla çizgi yumuşakça dalgalanır
+  if (peaks.length) wave.gotHr = true;
+  if (!wave.gotHr) return;
   const now = performance.now();
   if (wave.upd) wave.gap = 0.7 * wave.gap + 0.3 * Math.min(4, (now - wave.upd) / 1000);
   wave.upd = now;
@@ -683,7 +692,7 @@ function waveStop() {                            // ölçüm bitti: çizgi son v
 // Boşta: düz çizgi, ucunda gri kalp. keepTrace: çizilmiş iz kalsın mı (ölçüm iptalinde silinir)
 function waveIdle(keepTrace = false) {
   if (wave.raf) cancelAnimationFrame(wave.raf);
-  Object.assign(wave, { mode: "idle", raf: 0, x: [], latest: null, peaks: [], hasHr: false, synced: false });
+  Object.assign(wave, { mode: "idle", raf: 0, x: [], latest: null, peaks: [], hasHr: false, synced: false, gotHr: false });
   if (!keepTrace) { wave.bt = []; wave.bv = []; wave.bb = []; wave.ct = wave.head; }
   waveCaption();
   drawWave(performance.now());
@@ -736,7 +745,7 @@ function drawWave(now = performance.now()) {
     for (let i = 1; i < n; i++) path.lineTo(sx(wave.bt[i]), sy(wave.bv[i]));
     path.lineTo(hx, sy(vh));
   } else { path.moveTo(0, sy(0)); path.lineTo(hx, sy(0)); }
-  const live = wave.latest !== null;
+  const live = wave.mode !== "idle";            // ölçüm boyunca (hazırlık dahil) çizgi kırmızı; boşta gri
   const grad = ctx.createLinearGradient(0, 0, hx, 0);
   grad.addColorStop(0, live ? "rgba(239,68,68,0)" : "rgba(139,147,165,0)");
   grad.addColorStop(0.35, live ? "rgba(239,68,68,.55)" : "rgba(139,147,165,.35)");
@@ -757,24 +766,53 @@ function drawWave(now = performance.now()) {
     ctx.beginPath(); ctx.arc(sx(wave.bt[i]), sy(wave.bv[i]) - 8 * dpr, 2 * dpr, 0, 2 * Math.PI); ctx.fill();
   }
   drawHeart(ctx, hx, sy(vh), dpr, now);
+  if (wave.mode === "done" && wave.hasHr) drawResult(ctx, hx, w, h, dpr);
+}
+
+// Ölçüm bitti: çizgi durur, kalbin solunda sonuç ("72 BPM") yazar
+function drawResult(ctx, hx, w, h, dpr) {
+  const val = els.hr.textContent;
+  if (!/^\d+$/.test(val)) return;
+  const big = Math.round(Math.min(22, h / (3.2 * dpr)) * dpr), small = Math.round(big * 0.5);
+  ctx.save();
+  ctx.font = `700 ${big}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  const wv = ctx.measureText(val).width;
+  ctx.font = `600 ${small}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  const wu = ctx.measureText("BPM").width;
+  const padX = 9 * dpr, bw = wv + 5 * dpr + wu + 2 * padX, bh = big + 10 * dpr;
+  const x = Math.max(4 * dpr, hx - 20 * dpr - bw), y = 4 * dpr;
+  ctx.fillStyle = "rgba(12,15,22,.88)";
+  ctx.strokeStyle = "rgba(239,68,68,.55)";
+  ctx.lineWidth = 1 * dpr;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, bw, bh, bh / 2); else ctx.rect(x, y, bw, bh);
+  ctx.fill(); ctx.stroke();
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fff";
+  ctx.font = `700 ${big}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  ctx.fillText(val, x + padX, y + bh / 2 + 1 * dpr);
+  ctx.fillStyle = "#ff8a8a";
+  ctx.font = `600 ${small}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  ctx.fillText("BPM", x + padX + wv + 5 * dpr, y + bh / 2 + 2 * dpr);
+  ctx.restore();
 }
 
 function drawHeart(ctx, x, y, dpr, now) {
-  const red = wave.hasHr && wave.latest !== null;
+  const red = wave.mode !== "idle";              // ölçüm boyunca kırmızı; atım yalnızca ölçülen dalgadan gelir
   let k = 1;
   const since = now - wave.beatAt;
   if (since < 420) k += 0.45 * Math.exp(-since / 110) * Math.min(1, since / 40);   // atım: hızlı büyüyüp söner
-  else if (wave.mode === "scan" || (wave.mode === "live" && !red)) k += 0.07 * Math.sin((now / 1800) * 2 * Math.PI);
+  else if (wave.mode === "scan" || (wave.mode === "live" && !wave.hasHr)) k += 0.07 * Math.sin((now / 1800) * 2 * Math.PI);
   const size = 22 * dpr * k;
   if (!HEART_PATH) { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 4 * dpr, 0, 2 * Math.PI); ctx.fill(); return; }
   ctx.save();
   ctx.translate(x - size / 2, y - size * 0.55);
   ctx.scale(size / 24, size / 24);
   if (red) {                                    // hale
-    ctx.fillStyle = `rgba(239,68,68,${0.18 + 0.25 * Math.max(0, k - 1)})`;
+    ctx.fillStyle = `rgba(239,68,68,${(wave.hasHr ? 0.18 : 0.1) + 0.25 * Math.max(0, k - 1)})`;
     ctx.save(); ctx.translate(12, 12.5); ctx.scale(1.45, 1.45); ctx.translate(-12, -12.5); ctx.fill(HEART_PATH); ctx.restore();
   }
-  ctx.fillStyle = red ? "#ff4d4d" : wave.mode === "idle" ? "#596173" : "#9aa3b5";
+  ctx.fillStyle = red ? "#ff4d4d" : "#596173";
   ctx.fill(HEART_PATH);
   ctx.restore();
 }
@@ -813,7 +851,7 @@ function renderHrv(h, stale) {
 // Kartlar ve dalga boşa döner (gizlenmez: düzen kaymasın). Ölçüm başlarken/sürerken çağrılırsa çizgi akmaya devam eder.
 function clearVitals() {
   const keep = state.running || state.starting;
-  if (keep) Object.assign(wave, { x: [], latest: null, peaks: [], hasHr: false, synced: false, gap: 1.4, upd: 0 });
+  if (keep) Object.assign(wave, { x: [], latest: null, peaks: [], hasHr: false, synced: false, gotHr: false, gap: 1.4, upd: 0 });
   else waveIdle(false);
   if (keep && wave.mode !== "idle" && wave.mode !== "done") { wave.mode = "scan"; waveCaption(); }
   vit.last = null;
