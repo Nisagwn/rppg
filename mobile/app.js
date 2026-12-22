@@ -36,7 +36,7 @@ const els = {
   refBox: $("ref-box"), refIn: $("ref-in"), refSave: $("ref-save"), refStats: $("ref-stats"), raw: $("raw"), reset: $("reset"),
   modeFace: $("mode-face"), modeFinger: $("mode-finger"), flip: $("flip"), flipLabel: $("flip-label"),
   wave: $("wave"), advanced: $("advanced"), plotBvp: $("plot-bvp"), plotSpec: $("plot-spec"), plotHist: $("plot-hist"),
-  heart: $("heart"), metrics: $("metrics"), trend: $("trend"), mHrv: $("m-hrv"), mHrvSub: $("m-hrv-sub"),
+  heart: $("heart"), waveCap: $("wave-cap"), metrics: $("metrics"), trend: $("trend"), mHrv: $("m-hrv"), mHrvSub: $("m-hrv-sub"),
   mStress: $("m-stress"), mStressMark: $("m-stress-mark"), mSig: $("m-sig"), mSigBars: $("m-sig-bars"),
 };
 const params = new URLSearchParams(location.search);
@@ -49,7 +49,7 @@ els.advanced.hidden = !DEV;
 // ?autotest kamerayı kendiliğinden açar ve araştırma kaydının onayını atlar: yalnızca yerel sunucuda ya da otomasyonla
 // açılmış tarayıcıda geçerli, yayındaki siteye verilen bir bağlantıyla çalışmaz.
 const AUTOTEST = ["localhost", "127.0.0.1"].includes(location.hostname) || navigator.webdriver ? params.get("autotest") : null;
-const VERSION = "v26";
+const VERSION = "v27";
 const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
@@ -414,6 +414,7 @@ function analyzeStep() {
   if (state.mode === "face") {
     const ser = dlSeries(WIN_SEC), dspan = ser ? ser.t[ser.t.length - 1] - ser.t[0] : 0;
     if (dspan < MIN_SEC) {                         // model dalgası henüz 8 s'ye ulaşmadı
+      earlyWave(ser);
       els.progressWrap.hidden = false;
       els.progress.style.width = `${Math.min(100, (100 * dspan) / MIN_SEC)}%`;
       setStatus(dl.ready ? "Model ölçüyor…" : "Model yükleniyor…", "fair");
@@ -532,13 +533,31 @@ function drawLine(c, y, { color, range, labels, fill, pad: padBpm = 0 } = {}) {
 // parçayla biraz değişebildiği (filtre kenarı) için ekranda hep oturmuş kısım görünür. Kalp, çizginin başı dalgada
 // bulunan bir atımın üstünden geçtiğinde atar: yani ölçülen atımlarla eşzamanlıdır, süs animasyonu değildir.
 const WAVE_SEC = 5, WAVE_AMP = 2.6;
-const wave = { x: [], t0: 0, latest: null, head: null, peaks: [], live: false, raf: 0, last: 0, upd: 0, gap: 1.4, lastBeat: -Infinity };
+const wave = { x: [], t0: 0, latest: null, head: null, peaks: [], live: false, raf: 0, last: 0, upd: 0, gap: 1.4, lastBeat: -Infinity, scan: false };
+const WAVE_CAPTION = "Nabız dalgası · noktalar ölçülen atımlar", SCAN_CAPTION = "Nabız aranıyor · kıpırdamadan çizgiye bakın";
+
+// Ölçümün ilk saniyelerinde henüz dalga yok: kart boş kalmasın diye "aranıyor" animasyonu (ızgara kayar, düz çizgi
+// üzerinde bir ışık dolaşır, kalp gri ve yavaş). Sahte nabız çizilmez; gerçek dalga gelince yerini ona bırakır.
+function waveScan() {
+  wave.scan = true;
+  els.wave.hidden = false;
+  els.waveCap.textContent = SCAN_CAPTION;
+  els.heart.classList.add("search");
+  if (!wave.raf) { wave.last = 0; wave.raf = requestAnimationFrame(waveFrame); }
+}
+
+// Model dalgası 8 s'ye ulaşmadan (nabız henüz hesaplanmazken) da ~3 s'den sonra gerçek dalga akmaya başlar; atım işaretlenmez.
+function earlyWave(ser) {
+  if (!ser || ser.x.length < 3 * DL_FS || !state.running) return;
+  waveUpdate(preprocessBvp(ser.x), ser.t[ser.t.length - 1], [], true);
+}
 const vit = { last: null };
 
 function waveUpdate(x, tEnd, peaks, live) {
   const now = performance.now();
   if (wave.upd) wave.gap = 0.7 * wave.gap + 0.3 * Math.min(4, (now - wave.upd) / 1000);
   wave.upd = now;
+  if (wave.scan) { wave.scan = false; els.waveCap.textContent = WAVE_CAPTION; els.heart.classList.remove("search"); }
   wave.x = x;
   wave.t0 = tEnd - (x.length - 1) / DL_FS;
   wave.latest = tEnd;
@@ -555,6 +574,7 @@ function waveUpdate(x, tEnd, peaks, live) {
 
 function waveFrame(now) {
   wave.raf = 0;
+  if (wave.scan) { drawScan(now); wave.raf = requestAnimationFrame(waveFrame); return; }
   if (!wave.live || wave.head === null) return;
   const dt = wave.last ? Math.min(0.1, (now - wave.last) / 1000) : 0;
   wave.last = now;
@@ -570,9 +590,43 @@ function waveFrame(now) {
 
 function waveStop() {                            // ölçüm bitti: çizgi olduğu yerde durur
   wave.live = false;
+  if (wave.scan) {                              // dalga hiç gelmeden bitti: aranıyor kartı kalmasın
+    wave.scan = false;
+    els.heart.classList.remove("search");
+    els.waveCap.textContent = WAVE_CAPTION;
+    if (wave.head === null) els.wave.hidden = true;
+  }
   if (wave.raf) cancelAnimationFrame(wave.raf);
   wave.raf = 0;
   drawWave();
+}
+
+function drawScan(now) {
+  if (els.wave.hidden) return;
+  const { ctx, w, h, dpr } = fitCanvas(els.plotBvp);
+  if (!w || !h) return;
+  const sec = now / 1000, step = w / (2 * WAVE_SEC);          // ızgara 0.5 s aralıklı, gerçek dalga hızında sola kayar
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(239,68,68,.09)";
+  ctx.beginPath();
+  for (let x = w - ((sec * 2 * step) % step); x > 0; x -= step) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+  for (let k = 1; k < 4; k++) { ctx.moveTo(0, (k * h) / 4); ctx.lineTo(w, (k * h) / 4); }
+  ctx.stroke();
+  const p = ((sec % 2.2) / 2.2) * w, y = h / 2;                // soldan sağa dolaşan ışık
+  ctx.strokeStyle = "rgba(139,147,165,.35)";
+  ctx.lineWidth = 2 * dpr;
+  ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  const g = ctx.createLinearGradient(p - 90 * dpr, 0, p, 0);
+  g.addColorStop(0, "rgba(239,68,68,0)");
+  g.addColorStop(1, "rgba(255,122,122,.95)");
+  ctx.strokeStyle = g;
+  ctx.lineWidth = 2.6 * dpr;
+  ctx.shadowColor = "rgba(239,68,68,.8)";
+  ctx.shadowBlur = 12 * dpr;
+  ctx.beginPath(); ctx.moveTo(Math.max(0, p - 90 * dpr), y); ctx.lineTo(p, y); ctx.stroke();
+  ctx.fillStyle = "#fff";
+  ctx.beginPath(); ctx.arc(p, y, 3.5 * dpr, 0, 2 * Math.PI); ctx.fill();
+  ctx.shadowBlur = 0;
 }
 
 function heartBeat() {
@@ -665,7 +719,9 @@ function renderHrv(h, stale) {
 
 function clearVitals() {
   waveStop();
-  Object.assign(wave, { x: [], head: null, latest: null, peaks: [], upd: 0, gap: 1.4, lastBeat: -Infinity });
+  Object.assign(wave, { x: [], head: null, latest: null, peaks: [], upd: 0, gap: 1.4, lastBeat: -Infinity, scan: false });
+  els.heart.classList.remove("search");
+  els.waveCap.textContent = WAVE_CAPTION;
   vit.last = null;
   els.wave.hidden = els.metrics.hidden = els.trend.hidden = true;
 }
@@ -997,7 +1053,7 @@ function quickEstimate() {
 // Kayıt sürerken her model penceresinden sonra: ara değer ve dalga; sinyal iyi ve değer oturduysa ölçüm biter.
 function quickInterim(kEnd) {
   const e = quickEstimate();
-  if (!e) return;
+  if (!e) { earlyWave(dlSeries(QUICK_KEEP_SEC)); return; }
   const ok = snrLevel(e.snr) !== "bad";
   setHr(ok ? e.hr : null, "yaklaşık");
   drawPlots(e.bvp, e.whole, e.hr, e.hrs);
@@ -1148,6 +1204,33 @@ async function lockCamera(track) {
   return locked.length ? locked.map((k) => names[k]).join(", ") : "yok";
 }
 
+// Önizleme: yüz modunda ölçüm bitince kamera kapanmaz; görüntü akar ama analiz yapılmaz. "Tekrar ölç" yeniden izin
+// ve açılış beklemeden başlar. Pil ve gizlilik için PREVIEW_MAX_MS sonra, sekme gizlenince, mod ya da kamera değişince
+// kapanır. Parmak modunda flaş ısınmasın diye kamera hemen kapanır.
+const PREVIEW_MAX_MS = 120000;
+function keepPreview() {
+  state.preview = true;
+  state.camLock = "";
+  els.stage.classList.add("preview");
+  const track = state.track;
+  for (const key of ["whiteBalanceMode", "focusMode"]) {     // önizlemede ışığa yeniden uysun; yeni ölçüm baştan kilitler
+    if (track?.getSettings?.()[key] === "manual") track.applyConstraints({ advanced: [{ [key]: "continuous" }] }).catch(() => {});
+  }
+  clearTimeout(state.previewTimer);
+  state.previewTimer = setTimeout(() => { if (state.preview && !state.running) closeCamera(); }, PREVIEW_MAX_MS);
+}
+function closeCamera() {
+  clearTimeout(state.previewTimer);
+  state.preview = false;
+  state.stream?.getTracks().forEach((t) => t.stop());
+  state.stream = null;
+  state.track = null;
+  state.camLock = "";
+  els.video.srcObject = null;
+  els.placeholder.hidden = false;
+  els.stage.classList.remove("running", "preview");
+}
+
 async function start() {
   if (state.running || state.starting) return;
   if (!navigator.mediaDevices?.getUserMedia) {
@@ -1157,30 +1240,38 @@ async function start() {
   }
   state.starting = true;
   const facingMode = state.mode === "face" ? state.facing : "environment";
+  const reuse = state.preview && state.mode === "face" && state.previewFacing === facingMode && state.track?.readyState === "live";
+  clearTimeout(state.previewTimer);
+  state.preview = false;
+  els.stage.classList.remove("preview");
   try {
-    setStatus("Kamera başlatılıyor…", "fair");
-    state.stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } },
-      audio: false,
-    });
-    state.track = state.stream.getVideoTracks()[0];
-    if (!state.track) throw new Error("kamera akışı görüntü içermiyor.");
-    els.video.srcObject = state.stream;
-    await els.video.play();
-    if (!els.video.videoWidth) await new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => finish(new Error("kameradan görüntü alınamadı. Kamera iznini ve bağlantısını kontrol edip yeniden deneyin.")), 12000);
-      const finish = (error) => {
-        clearTimeout(timeout);
-        els.video.removeEventListener("loadedmetadata", onReady);
-        els.video.removeEventListener("error", onError);
-        error ? reject(error) : resolve();
-      };
-      const onReady = () => finish();
-      const onError = () => finish(new Error("kameradan görüntü alınamadı. Kamerayı kapatıp yeniden deneyin."));
-      els.video.addEventListener("loadedmetadata", onReady, { once: true });
-      els.video.addEventListener("error", onError, { once: true });
-      if (els.video.videoWidth) finish();
-    });
+    if (!reuse) {
+      closeCamera();
+      setStatus("Kamera başlatılıyor…", "fair");
+      state.previewFacing = facingMode;
+      state.stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } },
+        audio: false,
+      });
+      state.track = state.stream.getVideoTracks()[0];
+      if (!state.track) throw new Error("kamera akışı görüntü içermiyor.");
+      els.video.srcObject = state.stream;
+      await els.video.play();
+      if (!els.video.videoWidth) await new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => finish(new Error("kameradan görüntü alınamadı. Kamera iznini ve bağlantısını kontrol edip yeniden deneyin.")), 12000);
+        const finish = (error) => {
+          clearTimeout(timeout);
+          els.video.removeEventListener("loadedmetadata", onReady);
+          els.video.removeEventListener("error", onError);
+          error ? reject(error) : resolve();
+        };
+        const onReady = () => finish();
+        const onError = () => finish(new Error("kameradan görüntü alınamadı. Kamerayı kapatıp yeniden deneyin."));
+        els.video.addEventListener("loadedmetadata", onReady, { once: true });
+        els.video.addEventListener("error", onError, { once: true });
+        if (els.video.videoWidth) finish();
+      });
+    }
 
     const vw = els.video.videoWidth, vh = els.video.videoHeight, s = WORK_MAX / Math.max(vw, vh);
     els.work.width = Math.round(vw * s);
@@ -1224,6 +1315,7 @@ async function start() {
     state.clock = null;
     els.placeholder.hidden = true;
     els.stage.classList.add("running");
+    waveScan();
     syncButtons();
     setStatus(state.mode === "finger" && !state.torch ? "Flaş açılamadı — aydınlık ortamda deneyin" : "Başlıyor…", "fair");
 
@@ -1246,12 +1338,7 @@ async function start() {
     state.running = false;
     state.wakeLock?.release().catch(() => {});
     state.wakeLock = null;
-    state.stream?.getTracks().forEach((track) => track.stop());
-    state.stream = null;
-    state.track = null;
-    els.video.srcObject = null;
-    els.placeholder.hidden = false;
-    els.stage.classList.remove("running");
+    closeCamera();
     syncButtons();
     if (quick.on) quickEnd();
     els.progressWrap.hidden = true;
@@ -1267,12 +1354,8 @@ function stop(keepStatus = false) {
   state.wakeLock = null;
   els.raw.disabled = !state.raw.length;
   clearInterval(state.timer);
-  state.stream?.getTracks().forEach((t) => t.stop());
-  state.stream = null;
-  state.track = null;
-  state.camLock = "";
-  els.video.srcObject = null;
-  els.placeholder.hidden = false;
+  if (state.mode === "face" && state.stream) keepPreview();   // yüz modunda kamera açık kalır, analiz durur
+  else closeCamera();
   els.stage.classList.remove("running");
   els.progressWrap.hidden = true;
   drawOverlay(null);
@@ -1457,6 +1540,7 @@ function resetMeasurement() {
   state.frameTimes = [];
   setHr(null);
   clearVitals();
+  if (state.running) waveScan();
   els.snr.textContent = els.conf.textContent = "--";
 }
 
@@ -1472,6 +1556,7 @@ function setMode(mode) {
   if (mode === state.mode) return;
   const wasRunning = state.running;
   if (wasRunning) stop();
+  closeCamera();
   state.mode = mode;
   quick.done = false;                           // önceki modun sonucu yeni modda kalmasın
   setHr(null);
@@ -1502,6 +1587,7 @@ async function flipCamera() {
   state.facing = state.facing === "user" ? "environment" : "user";
   try { localStorage.setItem(FACING_KEY, state.facing); } catch { /* gizli sekme vb. */ }
   applyFacing();
+  if (state.preview) closeCamera();  // önizleme eski kamerada kalmasın
   if (state.running) {               // ölçüm sürüyorsa yeni kamerayla baştan başlar
     els.flip.disabled = true;
     stop();
@@ -1593,7 +1679,11 @@ els.reset.addEventListener("click", () => {
   state.raw = [];
   els.csv.disabled = els.raw.disabled = els.reset.disabled = true;
 });
-document.addEventListener("visibilitychange", () => { if (document.hidden && state.running) stop(); });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  if (state.running) stop();
+  closeCamera();                                  // arka planda kamera açık kalmaz
+});
 applyFacing();
 syncButtons();
 renderHistory();

@@ -67,7 +67,7 @@
     </section>
 
     <figure id="wave" class="wave" hidden>
-      <figcaption>Nabız dalgası · noktalar ölçülen atımlar</figcaption>
+      <figcaption id="wave-cap">Nabız dalgası · noktalar ölçülen atımlar</figcaption>
       <canvas id="plot-bvp"></canvas>
     </figure>
 
@@ -165,6 +165,8 @@
           telefonu ona doğru tutun. Arka kamera genelde daha kalitelidir.</li>
         <li>Işık yüzünüze <b>önden</b> gelsin; arkanızda pencere olmasın.</li>
         <li>Konuşmayın, kıpırdamayın. Canlı izlemede ilk değer yaklaşık 10 saniyede gelir, 20–30 saniyede oturur.</li>
+        <li>Ölçüm bitince kamera görüntüsü açık kalır, böylece hemen tekrar ölçebilirsiniz. Görüntü yalnızca ekranda gösterilir, kaydedilmez;
+          2 dakika sonra, uygulamadan çıkınca ya da mod değiştirince kamera kapanır.</li>
         <li>Nabız, bu proje için ~600 kişilik veriyle eğitilmiş bir derin öğrenme modeliyle (FactorizePhys) ölçülür.
           İlk açılışta ONNX çalışma motoru (~14 MB) ve model ağırlıkları (toplam ~0,4 MB) bir kez indirilir;
           sonra çevrimdışı da çalışır.</li>

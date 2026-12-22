@@ -96,7 +96,9 @@ h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
 .heart.on { fill: var(--accent); filter: drop-shadow(0 0 6px rgba(239, 68, 68, .6)); }
 .heart.steady { animation: beat var(--beat, 1s) ease-out infinite; }
 @keyframes beat { 0% { transform: scale(1); } 12% { transform: scale(1.25); } 26% { transform: scale(1); } 38% { transform: scale(1.1); } 52%, 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .heart.steady { animation: none; } }
+.heart.search { fill: var(--muted); animation: search 1.8s ease-in-out infinite; }
+@keyframes search { 0%, 100% { transform: scale(.92); opacity: .45; } 50% { transform: scale(1.06); opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .heart.steady, .heart.search { animation: none; } }
 
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; }
 .metrics[hidden] { display: none; }
