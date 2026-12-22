@@ -1231,7 +1231,6 @@ function quickCompute(early = false) {
 function quickNext() {
   while (quick.queue.length) {
     const k0 = quick.queue.shift();
-    setStatus(`Sonuç hesaplanıyor… %${Math.round((100 * (quick.total - quick.queue.length)) / quick.total)}`, "fair");
     if (quickRun(k0)) return;                   // yüzün kaybolduğu bölüm: pencere atlanır, sıradakine geçilir
   }
   quickFinish();
