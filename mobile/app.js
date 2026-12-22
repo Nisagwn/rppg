@@ -564,7 +564,7 @@ const wave = {
   x: [], t0: 0, latest: null, peaks: [], hasHr: false,   // son gelen dalga, veri saatinde
   synced: false, rampFrom: 0,                             // kalp veri saatine bağlandı mı; dalganın yumuşak başlangıcı
   head: 0, ct: 0, bt: [], bv: [], bb: [],                // kalbin anı; çizilmiş örnekler (zaman, değer, atım mı)
-  raf: 0, last: 0, upd: 0, gap: 1.4, lag: 2.2, scroll: 0, beatAt: -1e9, lastBeatT: -1e9, size: null,
+  raf: 0, last: 0, upd: 0, gap: 1.4, lag: 2.2, scroll: 0, beatAt: -1e9, lastBeatT: -1e9, size: null, revealAt: 0, resRaf: 0,
   gotHr: false,            // bu ölçümde nabız bulundu mu: bulunana kadar çizgi düz akar (dalga sonuçla başlar)
 };
 
@@ -720,6 +720,12 @@ function drawWave(now = performance.now()) {
   if (!w || !h) return;
   const hx = HEAD_X * w, sx = (t) => hx + ((t - wave.head) / WAVE_SEC) * w;
   const sy = (v) => h / 2 - (Math.max(-WAVE_AMP, Math.min(WAVE_AMP, v)) / WAVE_AMP) * (h / 2 - 14 * dpr);
+  // ölçüm bitti ve sonuç var: kalp şeridin ortasına kayıp büyür, sayı içinde belirir, dalga soluklaşır
+  const res = waveResult();
+  if (!res) wave.revealAt = 0;
+  else if (!wave.revealAt) wave.revealAt = now;
+  const p = res ? easeOut(Math.min(1, (now - wave.revealAt) / REVEAL_MS)) : 0;
+  ctx.globalAlpha = 1 - 0.72 * p;
   // monitör ızgarası: dikey çizgiler 0.5 s aralıkla çizgiyle birlikte kayar
   ctx.lineWidth = 1;
   ctx.strokeStyle = "rgba(239,68,68,.08)";
@@ -765,35 +771,49 @@ function drawWave(now = performance.now()) {
     if (!wave.bb[i]) continue;
     ctx.beginPath(); ctx.arc(sx(wave.bt[i]), sy(wave.bv[i]) - 8 * dpr, 2 * dpr, 0, 2 * Math.PI); ctx.fill();
   }
-  drawHeart(ctx, hx, sy(vh), dpr, now);
-  if (wave.mode === "done" && wave.hasHr) drawResult(ctx, hx, w, h, dpr);
+  ctx.globalAlpha = 1;
+  if (!res) { drawHeart(ctx, hx, sy(vh), dpr, now); return; }
+  drawResultHeart(ctx, res, p, hx + (w / 2 - hx) * p, sy(vh) + (h / 2 + 2 * dpr - sy(vh)) * p,
+    22 * dpr + (h * 0.9 - 22 * dpr) * p, now);
+  if (!wave.resRaf) wave.resRaf = requestAnimationFrame(() => { wave.resRaf = 0; if (wave.mode === "done") drawWave(); });
 }
 
-// Ölçüm bitti: çizgi durur, kalbin solunda sonuç ("72 BPM") yazar
-function drawResult(ctx, hx, w, h, dpr) {
+const REVEAL_MS = 750;
+const easeOut = (x) => 1 - (1 - x) ** 3;
+// Ekrandaki kesin sonuç (sayı), yoksa null. Tek ölçüm hesaplanırken ara değer ("yaklaşık") sonuç sayılmaz.
+function waveResult() {
   const val = els.hr.textContent;
-  if (quick.on || !/^\d+$/.test(val)) return;    // tek ölçüm hesaplanırken ara değer sonuç gibi yazılmasın
-  const big = Math.round(Math.min(22, h / (3.2 * dpr)) * dpr), small = Math.round(big * 0.5);
+  return wave.mode === "done" && wave.hasHr && !quick.on && /^\d+$/.test(val) ? val : null;
+}
+
+// Sonuç kalbi: p (0→1) ile çizginin ucundan ortaya gelir; yerleşince ölçülen nabız hızında atar, sayı içinde yazar.
+function drawResultHeart(ctx, val, p, x, y, size, now) {
+  if (!HEART_PATH) return;
+  const bpm = Number(val), period = 60000 / Math.max(30, Math.min(220, bpm));
+  if (p >= 1) {
+    const ph = ((now - wave.revealAt - REVEAL_MS) % period) / period;
+    size *= 1 + 0.07 * Math.exp(-ph * 9) * Math.min(1, ph * 30);
+  }
   ctx.save();
-  ctx.font = `700 ${big}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-  const wv = ctx.measureText(val).width;
-  ctx.font = `600 ${small}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-  const wu = ctx.measureText("BPM").width;
-  const padX = 9 * dpr, bw = wv + 5 * dpr + wu + 2 * padX, bh = big + 10 * dpr;
-  const x = Math.max(4 * dpr, hx - 20 * dpr - bw), y = 4 * dpr;
-  ctx.fillStyle = "rgba(12,15,22,.88)";
-  ctx.strokeStyle = "rgba(239,68,68,.55)";
-  ctx.lineWidth = 1 * dpr;
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(x, y, bw, bh, bh / 2); else ctx.rect(x, y, bw, bh);
-  ctx.fill(); ctx.stroke();
-  ctx.textBaseline = "middle";
+  ctx.translate(x - size / 2, y - size * 0.55);
+  ctx.scale(size / 24, size / 24);
+  ctx.fillStyle = `rgba(239,68,68,${0.12 + 0.1 * p})`;           // hale
+  ctx.save(); ctx.translate(12, 12.5); ctx.scale(1.18, 1.18); ctx.translate(-12, -12.5); ctx.fill(HEART_PATH); ctx.restore();
+  ctx.fillStyle = "#ff4d4d";
+  ctx.fill(HEART_PATH);
+  ctx.restore();
+  const a = Math.max(0, Math.min(1, (p - 0.45) / 0.55));
+  if (!a) return;
+  ctx.save();
+  ctx.globalAlpha = a;
   ctx.fillStyle = "#fff";
-  ctx.font = `700 ${big}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-  ctx.fillText(val, x + padX, y + bh / 2 + 1 * dpr);
-  ctx.fillStyle = "#ff8a8a";
-  ctx.font = `600 ${small}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-  ctx.fillText("BPM", x + padX + wv + 5 * dpr, y + bh / 2 + 2 * dpr);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `800 ${Math.round(size * 0.33)}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  ctx.fillText(val, x, y - size * 0.07);
+  ctx.font = `700 ${Math.round(size * 0.12)}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.fillText("BPM", x, y + size * 0.17);
   ctx.restore();
 }
 
@@ -996,7 +1016,7 @@ function dlMessage(e) {
     if (m.gen === dl.gen) dlAddBvp(m.k0, m.bvp, quick.on);
     quick.slow = m.ms > QUICK_LIVE_MAX_MS ? quick.slow + 1 : 0;
     if (quick.slow >= 2 && dl.frames.length) quick.restUntil = dl.frames[dl.frames.length - 1].t + QUICK_REST_SEC;
-    if (quick.on) { if (quick.phase === "hesap") quickNext(); else if (m.gen === dl.gen) quickInterim(m.k0 + DL_T); }
+    if (quick.on) { if (quick.phase === "hesap") { quickWave(); quickNext(); } else if (m.gen === dl.gen) quickInterim(m.k0 + DL_T); }
     else dlSchedule();
   }
 }
@@ -1202,6 +1222,12 @@ function quickInterim(kEnd) {
   const settled = quick.prevHr !== null && Math.abs(e.hr - quick.prevHr) <= QUICK_EARLY_DIFF;
   quick.prevHr = e.hr;
   if (sec >= QUICK_EARLY_SEC && settled && e.snr > QUICK_EARLY_SNR && !quick.gap && state.bbox) quickCompute(true);
+}
+
+// Hesap sürerken her yeni pencereden sonra dalga beslenir (kalp durmaz); büyük sayı ve kartlar değişmez.
+function quickWave() {
+  const e = quickEstimate();
+  if (e) waveUpdate(e.bvp, e.tEnd, snrLevel(e.snr) !== "bad" ? findPeaks(e.bvp, DL_FS, e.hr) : [], true);
 }
 
 function quickCompute(early = false) {
@@ -1502,7 +1528,7 @@ function stop(keepStatus = false) {
   els.stage.classList.remove("running");
   els.progressWrap.hidden = true;
   drawOverlay(null);
-  waveStop();
+  if (!(quick.on && quick.phase === "hesap")) waveStop();   // tek ölçüm hesaplanırken kalp yürümeye devam eder
   syncButtons();
   if (quick.on && !keepStatus) {                     // kullanıcı kaydı yarıda durdurdu: sonuç yok
     clearInterim();
