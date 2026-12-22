@@ -49,7 +49,7 @@ els.advanced.hidden = !DEV;
 // ?autotest kamerayı kendiliğinden açar ve araştırma kaydının onayını atlar: yalnızca yerel sunucuda ya da otomasyonla
 // açılmış tarayıcıda geçerli, yayındaki siteye verilen bir bağlantıyla çalışmaz.
 const AUTOTEST = ["localhost", "127.0.0.1"].includes(location.hostname) || navigator.webdriver ? params.get("autotest") : null;
-const VERSION = "v29";
+const VERSION = "v30";
 const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
