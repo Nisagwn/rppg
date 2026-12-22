@@ -211,7 +211,7 @@ sonuç göstermez; hata, sonuç verdiği saniyelerde ölçülür.
 | Klasik yöntemler: sentetik, UBFC, MCD, maske deneyi | [`results/synthetic/`](results/synthetic/SONUCLAR.md), [`results/ubfc/`](results/ubfc/SONUCLAR.md), [`results/mcd/`](results/mcd/SONUCLAR.md), [`results/maske_deneyi/`](results/maske_deneyi/SONUCLAR.md) |
 | Dönem raporu | [`docs/05_rapor.md`](docs/05_rapor.md) |
 | İş planı | [`docs/04_is_plani.md`](docs/04_is_plani.md) |
-| Proje önerisi, veri toplama protokolü, sunum taslağı | [`docs/01`](docs/01_proje_onerisi.md), [`02`](docs/02_veri_toplama_protokolu.md), [`06`](docs/06_sunum_taslagi.md) |
+| Proje önerisi, veri toplama protokolü, sunum | [`docs/01`](docs/01_proje_onerisi.md), [`02`](docs/02_veri_toplama_protokolu.md), [`sunum.pptx`](docs/sunum.pptx) |
 
 ---
 
