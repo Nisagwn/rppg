@@ -13,7 +13,8 @@ import pandas as pd  # noqa: E402
 OUT = os.path.join(os.path.dirname(__file__), "..", "results", "makale")
 ORDER = ["POS (yüz kırpıntısı)", "FactorizePhys, PURE hazır ağırlık", "FacePhys, hazır ağırlık", "FacePhys, ince ayarlı",
          "FactorizePhys, sıfırdan", "Bu çalışma"]
-NAMES = ["POS", "FactorizePhys, hazır", "FacePhys, hazır", "FacePhys, ince ayarlı", "FactorizePhys, sıfırdan", "Bu çalışma"]
+NAMES = ["POS", "FactorizePhys, hazır", "FacePhys, hazır", "FacePhys, ince ayarlı", "Bizim: sıfırdan eğitim", "Bizim: ince ayar"]
+RENK = {"Bu çalışma": "#E4572E", "FactorizePhys, sıfırdan": "#0F766E"}
 
 
 def main():
@@ -23,10 +24,10 @@ def main():
     for ax, (test, title) in zip(axes, (("Ana test", "(a) Ana test, 18 kişi"), ("Telefon / yan USB", "(b) Telefon / yan USB, 10 kişi"))):
         g = t[t.test == test].set_index("yöntem").loc[ORDER]
         for i, (name, r) in enumerate(g.iterrows()):
-            c = "#E4572E" if name == "Bu çalışma" else "#5B7370"
+            c = RENK.get(name, "#5B7370")
             ax.plot([r.GA_alt, r.GA_üst], [-i, -i], color=c, lw=2, solid_capstyle="round")
             ax.plot(r.MAE_kişi, -i, "o", color=c, ms=6)
-            ax.text(r.GA_üst + 0.5, -i, f"{r.MAE_kişi:.2f}".replace(".", ","), va="center", fontsize=9, color="#16302F", weight="bold" if name == "Bu çalışma" else "normal")
+            ax.text(r.GA_üst + 0.5, -i, f"{r.MAE_kişi:.2f}".replace(".", ","), va="center", fontsize=9, color="#16302F", weight="bold" if name in RENK else "normal")
         ax.set_title(title, fontsize=10)
         ax.set_xlabel("kişi başına MAE (BPM)", fontsize=9)
         ax.set_xlim(0, 25)

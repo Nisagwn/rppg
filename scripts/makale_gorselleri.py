@@ -230,7 +230,7 @@ def mimari():
     kart(0.45, 2.07, 1.05, "Kamera", "video kareleri")
     kart(1.8, 2.07, 1.4, "Yüz kırpıntısı", "pico; 72 × 72 RGB")
     kart(3.5, 2.07, 1.4, "Birleşik dalga", "süzme, spektrum")
-    kart(5.2, 2.07, 1.25, "Nabız", "ileri Bayes süzgeci", TURUNCU, "white")
+    kart(5.2, 2.07, 1.25, "Nabız, HRV", "Bayes süzgeci; atımlar", TURUNCU, "white")
     kart(1.8, 1.14, 1.4, "YuNet", "pico bulamazsa")
     kart(3.5, 1.14, 1.4, "FactorizePhys", "ONNX, 252 KB", YESIL, "white")
     kart(5.2, 1.14, 1.25, "Çalıştırma", "WebAssembly / WebGPU")
@@ -259,7 +259,7 @@ def mimari():
 
 
 def ekranlar():
-    """Uygulamanın dört durumu (sürüm 25), telefon çerçevesinde."""
+    """Uygulamanın dört durumu (sürüm 35), telefon çerçevesinde."""
     fig, ax = tuval(3.62)
     w = 1.5
     h = w * 2
