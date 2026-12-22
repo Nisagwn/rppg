@@ -5,6 +5,9 @@ Sunumun (docs/sunum.pptx) görselleri ve grafik verileri -> results/makale/sunum
 Yüz görüntülerinin tamamı rppg/synthetic.py ile üretilmiş sentetik yüzdür; veri setlerindeki kişiler gösterilmez.
 
     python scripts/sunum_gorselleri.py            # sonra: node scripts/sunum_pptx.js
+    python scripts/sunum_gorselleri.py kisiler dagilim   # yalnız model ve test videosu gerektirmeyenler
+
+Renkler uygulamanın arayüzüyle aynı: siyah zemin, kırmızı vurgu.
 """
 import os
 import sys
@@ -27,7 +30,7 @@ from rppg.synthetic import SynthConfig, SyntheticVideo  # noqa: E402
 FS = 30
 OUT = os.path.join(ROOT, "results", "makale", "sunum")
 MODEL = os.path.join(ROOT, "results/derin_ogrenme/kaggle_tur5/last.pth")
-KOYU, YESIL, TURUNCU, ALTIN = "#0B3B3A", "#0F766E", "#E4572E", "#E9B44C"
+KIRMIZI, ACIK, ALTIN, METIN, SOLUK = "#EF4444", "#E5E7EB", "#FBBF24", "#EEF1F6", "#8A93A6"
 
 
 def rgb(bgr):
@@ -118,26 +121,32 @@ def dagilim():
     ic = (d.tahmin - d.referans).abs() <= 5
     print(f"dağılım: {len(d)} pencere, ≤5 BPM %{100 * ic.mean():.1f}")
     plt.rcParams.update({"font.family": "Calibri", "font.size": 17, "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.edgecolor": "#5B7370", "text.color": "#16302F", "axes.labelcolor": "#16302F",
-                         "xtick.color": "#16302F", "ytick.color": "#16302F"})
+                         "axes.edgecolor": SOLUK, "text.color": METIN, "axes.labelcolor": METIN,
+                         "xtick.color": METIN, "ytick.color": METIN})
     fig, ax = plt.subplots(figsize=(7.2, 5.1), dpi=220)
     u = np.array([50, 145])
-    ax.fill_between(u, u - 5, u + 5, color="#CFE3DF", lw=0)
-    ax.plot(u, u, color=YESIL, lw=1.5)
-    ax.scatter(d.referans[ic], d.tahmin[ic], s=9, color=YESIL, alpha=0.35, lw=0)
-    ax.scatter(d.referans[~ic], d.tahmin[~ic], s=14, color=TURUNCU, alpha=0.6, lw=0)
+    ax.fill_between(u, u - 5, u + 5, color="#2A1215", lw=0)
+    ax.plot(u, u, color=SOLUK, lw=1.5)
+    ax.scatter(d.referans[ic], d.tahmin[ic], s=9, color=ACIK, alpha=0.35, lw=0)
+    ax.scatter(d.referans[~ic], d.tahmin[~ic], s=14, color=KIRMIZI, alpha=0.75, lw=0)
     ax.set(xlim=u, ylim=u, xlabel="parmaktaki sensör (atım/dakika)", ylabel="yüz videosu (atım/dakika)", aspect="equal",
            xticks=range(60, 141, 20), yticks=range(60, 141, 20))
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "dagilim.png"), bbox_inches="tight")
+    ax.set_facecolor("none")
+    fig.savefig(os.path.join(OUT, "dagilim.png"), bbox_inches="tight", transparent=True)
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    yuzler()
-    kisiler("kisiler.png", [(590, YESIL), (34, TURUNCU), (10, ALTIN)], 38)      # eğitim + doğrulama: MCD, UBFC, PURE
-    kisiler("test_kisileri.png", [(18, KOYU)], 18)
-    dagilim()
-    m = build_model("cpu", MODEL)
-    boru_hatti(m)
-    tipik_dalga(m)
+    sec = set(sys.argv[1:]) or {"yuzler", "kisiler", "dagilim", "model"}
+    if "yuzler" in sec:
+        yuzler()
+    if "kisiler" in sec:
+        kisiler("kisiler.png", [(590, KIRMIZI), (34, ACIK), (10, ALTIN)], 38)      # eğitim + doğrulama: MCD, UBFC, PURE
+        kisiler("test_kisileri.png", [(18, ACIK)], 18)
+    if "dagilim" in sec:
+        dagilim()
+    if "model" in sec:
+        m = build_model("cpu", MODEL)
+        boru_hatti(m)
+        tipik_dalga(m)
