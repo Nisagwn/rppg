@@ -133,7 +133,8 @@ const body = [
     "kayıtlar üzerinde karşılaştırılmıştır. Eğitimde bulunmayan kişilerde ortalama mutlak hata (MAE), ana testte (28 video, 18 kişi) " +
     `${f(A.MAE_video)}, telefon ve yan USB kamera testinde (28 video, 10 kişi) ${f(K.MAE_video)} atım/dakika (BPM) bulunmuştur. Hazır ` +
     "ağırlıklara göre kazanç telefon ve yan kamerada belirgindir (7,47 BPM'den; düzeltilmiş p = 0,023), ana testte ise kişi düzeyinde " +
-    "anlamlı değildir. Uygulama, 60 kayıt kesitinin sahte kamera girdisi olarak verilmesiyle sınanmıştır. Uygulamanın görünen hatasının " +
+    "anlamlı değildir. Aynı ağ hazır ağırlık kullanılmadan, rastgele başlatılarak sıfırdan eğitildiğinde de telefon ve yan kamerada " +
+    "1,96 BPM elde edilmiştir; kazancın büyük bölümü başlangıç ağırlığından değil eğitim verisinden gelmektedir. Uygulama, 60 kayıt kesitinin sahte kamera girdisi olarak verilmesiyle sınanmıştır. Uygulamanın görünen hatasının " +
     "(2,89 BPM) önemli bir bölümünün, gösterilen değerin yaklaşık 2,2 saniye önce biten bir pencereye ait olmasından kaynaklandığı " +
     `belirlenmiştir. Sonuç ait olduğu pencereyle eşleştirildiğinde hata ${f(U.MAE_video)} BPM'ye inmiş ve çevrimdışı modele ` +
     `(${f(APP.Hepsi.cevrimdisi)} BPM) yaklaşmıştır. Bulgular, gerçek zamanlı rPPG sistemlerinde her kestirimin hangi zaman aralığına ait ` +
@@ -153,7 +154,8 @@ const body = [
     `training, the mean absolute error (MAE) was ${A.MAE_video.toFixed(2)} beats per minute (BPM) on the main test set (28 videos, 18 ` +
     `subjects) and ${K.MAE_video.toFixed(2)} BPM on phone and side-view USB camera recordings (28 videos, 10 subjects). The gain over the ` +
     "pretrained weights was clear for phone and side-view cameras (from 7.47 BPM; adjusted p = 0.023) but not significant at the subject " +
-    "level on the main test set. The application was tested by feeding 60 recorded clips as a virtual camera. A substantial part of its " +
+    "level on the main test set. The same network trained from scratch, without pretrained weights, reached 1.96 BPM on phone " +
+    "and side-view cameras, suggesting that most of the gain comes from the training data rather than the initial weights. The application was tested by feeding 60 recorded clips as a virtual camera. A substantial part of its " +
     "apparent error (2.89 BPM) arose because each displayed value belonged to a window that had ended about 2.2 seconds earlier. When " +
     `matched to the correct window, the error decreased to ${U.MAE_video.toFixed(2)} BPM, close to that of the offline model ` +
     `(${APP.Hepsi.cevrimdisi.toFixed(2)} BPM). These findings indicate that real-time rPPG systems should record the time interval to which each ` +
@@ -201,7 +203,7 @@ const body = [
   numbered("Kalan hata referans sinyalden mi, modelden mi gelmektedir ve kişiler arasında nasıl dağılmaktadır?"),
   P("Çalışmanın başlıca katkısı, çevrimdışı model ile tarayıcı uygulamasını aynı kayıtların aynı saniyelerinde karşılaştıran bir " +
     "uçtan uca doğrulama düzeni ve bu düzenle ortaya çıkarılan zaman eşleştirme hatasıdır. Buna ek olarak, MCD-rPPG'nin yan " +
-    "kameralarındaki etiket kayması ölçülmüş, sonuçlar kişi düzeyinde belirsizlikleriyle verilmiş ve iyileşme sağlamayan deneyler de " +
+    "kameralarındaki etiket kayması ölçülmüş, aynı ağ ince ayarın yanında sıfırdan da eğitilerek iki eğitim yolu karşılaştırılmış, sonuçlar kişi düzeyinde belirsizlikleriyle verilmiş ve iyileşme sağlamayan deneyler de " +
     "raporlanmıştır."),
 
   // ------------------------------------------------------------ 2
@@ -269,6 +271,10 @@ const body = [
     "ince ayar (100'er epoch). Uygulamada kullanılan model son aşamanın son epoch ağırlıklarıdır; bu aşamanın ayarları Tablo 2'dedir. " +
     "Doğrulama hatası 29 videoya dayandığından epoch'tan epoch'a oynamaktadır; bu nedenle en düşük doğrulama hatalı epoch yerine son " +
     "epoch kullanılmıştır."),
+  P("**Sıfırdan eğitim.** Hazır ağırlığın gerekli olup olmadığını sınamak için aynı ağ, rastgele ağırlıklardan başlatılarak ayrıca " +
+    "eğitilmiştir. Bu eğitimde MCD, UBFC ve PURE'a ek olarak VIPL-HR [@niu] verisi kullanılmış (4.152 video, 712 kişi), öğrenme oranı " +
+    "10⁻³'e yükseltilmiş ve eğitim tek bir Kaggle oturumunda 143 epoch sürmüştür. Diğer ayarlar ve test kişileri ince ayarla aynıdır. " +
+    "Uygulamada ince ayarlı model kullanılmaktadır; sıfırdan eğitilen model karşılaştırma için raporlanmıştır (Tablo 3)."),
   table(["Ayar", "Değer"], [
     ["Kayıp fonksiyonu", "1 − Pearson korelasyonu (Denklem 3)"],
     ["Optimizasyon", "AdamW [@adamw], ağırlık sönümü 10⁻⁴, gradyan normu sınırı 5"],
@@ -301,10 +307,16 @@ const body = [
     "iki ölçüm kipi vardır (Şekil 6). Tek ölçüm kipinde model kayıt sürerken çalışır; en az 12 saniye geçtiğinde sinyal-gürültü oranı " +
     "3 dB'nin üzerindeyse ve art arda iki kestirim arasındaki fark 2 BPM'yi aşmıyorsa ölçüm erken biter, aksi halde 20 saniyede durur ve " +
     "tek bir değer verilir. Sonuçtan sonra kullanıcıya ölçüm sırasındaki durumu (dinlenme, hareket, spor) sorulur ve değerin bu duruma göre " +
-    "genel bilgi niteliğinde bir yorumu gösterilir. Canlı izleme kipi nabzı her saniye günceller. Bu makaledeki uçtan uca test canlı kipte " +
+    "genel bilgi niteliğinde bir yorumu gösterilir. Canlı izleme kipi nabzı her saniye günceller. Ekranda nabız dalgası kayan bir " +
+    "çizgi olarak gösterilir; dalgada bulunan her atım noktayla işaretlenir ve çizginin ucundaki kalp simgesi bu atımlarda bir kez atar. " +
+    "Atımlar arası süreler (IBI) tepe bulma ile çıkarılır, medyandan %20'den fazla sapanlar atılır ve kalp hızı değişkenliği RMSSD olarak " +
+    "hesaplanır. RMSSD'den üç düzeyli kaba bir stres tahmini (40 ms ve üstü düşük, 20–40 ms orta, altı yüksek) ve sinyal-gürültü oranından " +
+    "dört kademeli bir sinyal kalitesi göstergesi türetilir. HRV ve stres deneysel olarak işaretlenmiştir: tamamen düzenli 84 BPM'lik " +
+    "sentetik videoda (gerçek RMSSD ≈ 0) uygulama 21–37 ms ölçmüş, yani yaklaşık 20 ms'lik bir gürültü tabanı görülmüş ve değerler " +
+    "referans PPG'ye karşı sınanmamıştır. Bu makaledeki uçtan uca test canlı kipte " +
     "yapılmıştır; tek ölçüm kipinin süresi Bölüm 3.4'te kayıtlı videolarla incelenmiştir."),
   ...figure(FIG("mimari"), 580, "Şekil 5. Tarayıcı uygulamasının mimarisi. Altta, örtüşen model pencerelerinin ağırlıkları gösterilmiştir."),
-  ...figure(FIG("ekranlar"), TAM, "Şekil 6. Uygulamanın ekranları (sürüm 25). Testlerin yapıldığı sürüm 20'den sonra canlı kipin ölçüm yöntemi değişmemiştir; sürüm 23'te tek ölçüme erken bitirme, sürüm 24'te durum sorusu eklenmiştir. Girdi gerçek bir kişi değildir: yapay zekâyla üretilmiş bir yüz fotoğrafının cildine 84 BPM'lik yapay nabız eklenerek elde edilen videodur. Ekrandaki değerler uygulamanın bu video üzerindeki gerçek çıktılarıdır."),
+  ...figure(FIG("ekranlar"), TAM, "Şekil 6. Uygulamanın ekranları (sürüm 35): (a) başlangıç, (b) tek ölçüm sürerken ara değer, (c) sonuç ve durum sorusu, (d) canlı izleme. Testlerin yapıldığı sürüm 20'den sonra nabız kestirim yöntemi değişmemiştir; sürüm 23'te tek ölçüme erken bitirme, sürüm 24'te durum sorusu, sürüm 26–35'te kayan nabız çizgisi ile deneysel HRV, stres ve sinyal kartları eklenmiştir. Girdi gerçek bir kişi değildir: yapay zekâyla üretilmiş bir yüz fotoğrafının cildine 84 BPM'lik yapay nabız eklenerek elde edilen videodur. Ekrandaki değerler uygulamanın bu video üzerindeki gerçek çıktılarıdır."),
 
   H2("2.7. Değerlendirme Düzeni ve İstatistiksel Analiz"),
   P("Pencere başına kestirilen nabız ŷᵢ, referans nabız yᵢ ve pencere sayısı N olmak üzere ortalama mutlak hata (MAE), kök ortalama kare " +
@@ -330,7 +342,7 @@ const body = [
   // ------------------------------------------------------------ 3
   H1("3. Deneysel Bulgular"),
   H2("3.1. Çevrimdışı Test Sonuçları"),
-  P("Tablo 3 ve Şekil 7, ince ayarlı modeli POS ve hazır FactorizePhys ağırlıklarıyla karşılaştırmaktadır. Telefon ve yan USB " +
+  P("Tablo 3 ve Şekil 7, bu çalışmada eğitilen iki modeli (ince ayarlı ve sıfırdan eğitilmiş) POS ve hazır FactorizePhys ağırlıklarıyla karşılaştırmaktadır. Telefon ve yan USB " +
     "kameralarında ince ayar belirleyicidir: hazır ağırlıkların 7,47 BPM olan hatası 1,64 BPM'ye inmiş, 28 videonun tümünde hata azalmış, " +
     "27'sinde azalma 0,5 BPM'yi aşmıştır (Şekil 8b). Bu testte POS'un hatası (15,63 BPM), sabit kestiricininkinden " +
     `(${f(SABIT[TEL].MAE)} BPM) de yüksektir; yani POS bu kamera açılarında kullanılabilir bir nabız bilgisi sağlamamıştır.`),
@@ -345,15 +357,17 @@ const body = [
     cmpRow("POS, yüz kırpıntısı", ANA, "POS (yüz kırpıntısı)"),
     cmpRow("POS, tüm yüz bölgesi", ANA, "POS (tüm yüz)"),
     cmpRow("FactorizePhys, hazır ağırlık", ANA, "FactorizePhys, PURE hazır ağırlık"),
+    cmpRow("FactorizePhys, sıfırdan eğitilmiş (bu çalışma)", ANA, "FactorizePhys, sıfırdan"),
     ["FactorizePhys, ince ayarlı (bu çalışma)", `**${f(A.MAE_video)}**`, `**${ozGa(A)}**`, "–", "–"],
     ["**Telefon / yan USB (28 video, 10 kişi)**", "", "", "", ""],
     ["Sabit kestirici (referans medyanı)", f(SABIT[TEL].MAE), "–", "–", "–"],
     cmpRow("POS, yüz kırpıntısı", TEL, "POS (yüz kırpıntısı)"),
     cmpRow("FactorizePhys, hazır ağırlık", TEL, "FactorizePhys, PURE hazır ağırlık"),
+    cmpRow("FactorizePhys, sıfırdan eğitilmiş (bu çalışma)", TEL, "FactorizePhys, sıfırdan"),
     ["FactorizePhys, ince ayarlı (bu çalışma)", `**${f(K.MAE_video)}**`, `**${ozGa(K)}**`, "–", "–"],
   ], [4000, 1250, 2350, 900, 1000]),
   caption("Tablo 3. Yöntemlerin MAE'si (BPM). Sabit kestirici dışındaki yöntemlerin tümünde Viterbi kullanılmıştır. p: ince ayarlı modelle kişi düzeyinde eşleştirilmiş Wilcoxon testi."),
-  ...figure(FIG("yontemler"), TAM, "Şekil 7. Yöntemlerin kişi başına MAE'si ve %95 güven aralığı. POS, yüz kırpıntısı üzerinde hesaplanmıştır. FacePhys ve sıfırdan eğitim sonuçları Bölüm 3.3'te ele alınmıştır."),
+  ...figure(FIG("yontemler"), TAM, "Şekil 7. Yöntemlerin kişi başına MAE'si ve %95 güven aralığı. POS, yüz kırpıntısı üzerinde hesaplanmıştır. Bu çalışmada eğitilen iki model renkli gösterilmiştir; FacePhys sonuçları Bölüm 3.3'te ele alınmıştır."),
   ...figure(FIG("eslesmis"), TAM, "Şekil 8. Hazır ağırlıklardan ince ayara geçişte her test videosunun hatası. İki koşulda da Viterbi kullanılmıştır."),
   P("Şekil 9, telefon ve yan USB testinden tipik bir kaydı göstermektedir. Kayıt, hatası 28 videonun medyanına (0,97 BPM) en yakın telefon " +
     "kaydı olarak seçilmiştir. Kestirilen dalganın biçimi parmak PPG'sinden yer yer ayrılsa da iki spektrumun tepesi birbirine yakındır ve " +
@@ -383,13 +397,11 @@ const body = [
     ["**Ana test**", "", "", "", ""],
     ["Bu çalışma", `**${f(A.MAE_video)}**`, `**${ozGa(A)}**`, "–", "–"],
     cmpRow("Bu çalışma, Viterbi olmadan", ANA, "Bu çalışma, Viterbi'siz"),
-    cmpRow("FactorizePhys, sıfırdan eğitilmiş", ANA, "FactorizePhys, sıfırdan"),
     cmpRow("FacePhys, hazır ağırlık", ANA, "FacePhys, hazır ağırlık"),
     cmpRow("FacePhys, ince ayarlı", ANA, "FacePhys, ince ayarlı"),
     ["**Telefon / yan USB**", "", "", "", ""],
     ["Bu çalışma", `**${f(K.MAE_video)}**`, `**${ozGa(K)}**`, "–", "–"],
     cmpRow("Bu çalışma, Viterbi olmadan", TEL, "Bu çalışma, Viterbi'siz"),
-    cmpRow("FactorizePhys, sıfırdan eğitilmiş", TEL, "FactorizePhys, sıfırdan"),
     cmpRow("FacePhys, hazır ağırlık", TEL, "FacePhys, hazır ağırlık"),
     cmpRow("FacePhys, ince ayarlı", TEL, "FacePhys, ince ayarlı"),
   ], [4000, 1250, 2350, 900, 1000]),
@@ -397,8 +409,8 @@ const body = [
   P("**Zamansal izleme.** Viterbi, telefon ve yan USB testinde hatayı 2,74'ten 1,64 BPM'ye düşürmüştür (düzeltilmiş p = 0,039). Ana testte " +
     "anlamlı bir etkisi yoktur; UBFC kayıtlarında ortalama hata artmıştır (1,09'dan 1,70 BPM'ye). İzleme, tek tek pencerelerin güvenilmez " +
     "olduğu kayıtlarda yarar sağlamakta, diğer kayıtlarda ise gereksiz bir kısıt oluşturabilmektedir."),
-  P("**Başlangıç ağırlığı.** Aynı ağ, rastgele ağırlıklardan başlanarak MCD, UBFC, PURE ve ek olarak VIPL-HR [@niu] verileriyle (712 " +
-    "kişi, 143 epoch) eğitilmiştir. İki testte de ince ayarlı modelle arasında düzeltme sonrası anlamlı fark bulunmamıştır. Sıfırdan " +
+  P("**Başlangıç ağırlığı.** Bölüm 2.4'te anlatılan sıfırdan eğitilmiş model Tablo 3'te verilmiştir: ana testte " +
+    "1,19, telefon/yan USB testinde 1,96 BPM. İki testte de ince ayarlı modelle arasında düzeltme sonrası anlamlı fark bulunmamıştır. Sıfırdan " +
     "eğitilen modelin telefon/yan USB hatası (1,96 BPM) hazır ağırlıklarınkinden (7,47 BPM) çok düşük olduğundan, kazancın büyük bölümü " +
     "başlangıç ağırlığından değil eğitim verisinden geliyor görünmektedir. Bununla birlikte iki eğitim; süre, öğrenme oranı ve VIPL-HR " +
     "verisi bakımından da farklıdır ve VIPL-HR etiketlerinin hizalanmasında ince ayarlı modelden yararlanılmıştır."),
@@ -519,7 +531,9 @@ const body = [
     `telefon ve yan USB kameralarında ${f(K.MAE_video)} BPM hata vermiştir. Kestirimler ait oldukları zamanla eşleştirildiğinde uygulamanın ` +
     `hatası (${f(U.MAE_video)} BPM) çevrimdışı modelinkine (${f(APP.Hepsi.cevrimdisi)} BPM) yakındır. Bu sonuç, modelin tarayıcıya ` +
     "aktarılmasının sınanan koşullarda belirgin bir doğruluk kaybına yol açmadığını, zaman eşleştirmesinin göz ardı edilmesinin ise hatayı " +
-    "olduğundan büyük gösterebileceğini ortaya koymaktadır."),
+    "olduğundan büyük gösterebileceğini ortaya koymaktadır. Aynı ağın sıfırdan eğitilmiş hâli de benzer hata vermiştir (ana testte 1,19, " +
+    "telefon ve yan USB kameralarında 1,96 BPM); bu da hedef kamera açılarını içeren eğitim verisinin, hazır ağırlıktan daha belirleyici " +
+    "olduğunu düşündürmektedir."),
   P("Gelecek çalışmada öncelik, gerçek telefonlarla ve sürekli dalga kaydeden bir referans cihazla yeni katılımcılardan veri " +
     "toplanmasıdır. Bu veri hem bağımsız bir test kümesi oluşturacak hem de baş dönüklüğü, kısmi örtülme ve cilt tonunun etkisinin " +
     "sistematik olarak incelenmesini sağlayacaktır. Ana modelin birden çok tohumla eğitilmesi ve farklı telefonlarda çıkarım süresinin " +
