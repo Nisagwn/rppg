@@ -90,7 +90,35 @@ h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
   margin: 14px 0 10px;
 }
 .hr { display: flex; align-items: baseline; gap: 6px; }
-.hr span { font-size: 64px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); line-height: 1; min-width: 2.2ch; }
+.hr span { font-size: 64px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); line-height: 1; min-width: 2.2ch;
+  text-shadow: 0 0 24px rgba(239, 68, 68, .35); }
+.heart { width: 30px; height: 30px; align-self: center; fill: var(--line); transition: fill .3s; transform-origin: center; flex: none; }
+.heart.on { fill: var(--accent); filter: drop-shadow(0 0 6px rgba(239, 68, 68, .6)); }
+.heart.steady { animation: beat var(--beat, 1s) ease-out infinite; }
+@keyframes beat { 0% { transform: scale(1); } 12% { transform: scale(1.25); } 26% { transform: scale(1); } 38% { transform: scale(1.1); } 52%, 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .heart.steady { animation: none; } }
+
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; }
+.metrics[hidden] { display: none; }
+.card { background: linear-gradient(180deg, #1b1f28, var(--panel)); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px 10px;
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.card .k { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .k i { font-style: normal; font-size: 9px; color: var(--fair); border: 1px solid rgba(234, 179, 8, .4); border-radius: 4px; padding: 0 3px; margin-left: 2px; }
+.card b { font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.card small { color: var(--muted); font-size: 11px; }
+.metrics.stale .card:nth-child(-n+2) b { opacity: .5; }
+#m-stress[data-level="dusuk"] { color: var(--good); }
+#m-stress[data-level="orta"] { color: var(--fair); }
+#m-stress[data-level="yuksek"] { color: var(--bad); }
+.meter { position: relative; height: 6px; margin-top: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--good), var(--fair), var(--bad)); opacity: .85; }
+.meter i { position: absolute; top: -3px; width: 4px; height: 12px; margin-left: -2px; border-radius: 2px; background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, .7); transition: left .6s ease; }
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; margin-top: 4px; }
+.bars i { width: 6px; border-radius: 1px; background: var(--line); }
+.bars i:nth-child(1) { height: 25%; } .bars i:nth-child(2) { height: 50%; } .bars i:nth-child(3) { height: 75%; } .bars i:nth-child(4) { height: 100%; }
+.bars.good i { --c: var(--good); } .bars.fair i { --c: var(--fair); } .bars.bad i { --c: var(--bad); }
+.bars[data-n="1"] i:nth-child(-n+1), .bars[data-n="2"] i:nth-child(-n+2),
+.bars[data-n="3"] i:nth-child(-n+3), .bars[data-n="4"] i:nth-child(-n+4) { background: var(--c); }
 .hr small { color: var(--muted); font-size: 14px; }
 .hr small b { display: block; font-size: 12px; font-weight: 500; min-height: 1.45em; }
 
@@ -126,9 +154,12 @@ button { font: inherit; }
 }
 .primary.stop { background: var(--line); }
 .primary.secondary { background: var(--panel); border: 1px solid var(--line); color: var(--text); }
-.starts .hint { margin: 6px 0 12px; text-align: center; color: var(--muted); font-size: 13px; }
+/* iki seçenek yan yana, eşit görünür: tek ölçüm ve canlı izleme */
+.starts { display: flex; gap: 10px; margin-bottom: 4px; }
+.start-opt { flex: 1; min-width: 0; }
+.starts .hint { margin: 6px 0 12px; text-align: center; color: var(--muted); font-size: 12px; }
 /* ölçüm sırasında yalnızca durdurma düğmesi kalır; parmak modunda 20 s'lik ölçüm yoktur */
-body.measuring #quick, body.measuring .starts .hint, body.finger #quick, body.finger #quick-hint,
+body.measuring #opt-quick, body.measuring .starts .hint, body.finger #opt-quick,
 body.measuring .ctx, body.measuring #history, body.measuring .help, body.measuring .actions { display: none; }
 .ref { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .ref label { color: var(--muted); font-size: 13px; }
@@ -148,10 +179,15 @@ body.measuring .ctx, body.measuring #history, body.measuring .help, body.measuri
 
 .plots { display: grid; gap: 10px; margin-top: 10px; }
 .plots figure { background: transparent; }
-.wave { margin-top: 12px; }
+.wave { margin: 0 0 12px; background: radial-gradient(120% 140% at 100% 50%, rgba(239, 68, 68, .10), transparent 60%), #0c0e12; }
+.wave canvas { height: 104px; }
+.trend { margin-top: 12px; }
+.trend canvas { height: 96px; }
 figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+figure[hidden] { display: none; }
 figcaption { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
 figure canvas { width: 100%; height: 86px; display: block; }
+code { font-size: 12px; background: var(--line); padding: 1px 4px; border-radius: 4px; }
 
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 .actions button {

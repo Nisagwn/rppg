@@ -578,3 +578,17 @@ doğru zaman eşleştirmesiyle 1,78'e indi. Test kümeleri model seçiminde de k
   84 BPM. Gerçek telefonda henüz ölçülmedi.
 
 [Ayrıntı ve sınırlar](../results/olcum_suresi/SONUCLAR.md)
+
+### 3.33 Arayüz: kayan nabız çizgisi, HRV ve stres kartları, gizli Gelişmiş, v26 (23 Aralık 2026)
+
+- **Ne değişti:** "Gelişmiş" yalnızca `?gelistirici=1` ile görünür. Tek ölçüm ve canlı izleme yan yana iki eşit düğme. Model dalgası
+  monitör gibi kayan bir çizgi olarak oynatılır; bulunan atımlar işaretlenir ve kalp simgesi bu atımlarla birlikte atar.
+  Nabız eğilimi ana ekranda. Yeni `mobile/hrv.js`: tepe bulma (parabolik alt-örnek), IBI temizliği (medyandan %20), RMSSD,
+  RMSSD'den kaba stres düzeyi (≥ 40 düşük, 20–40 orta, < 20 yüksek ms). Kanıtı yok, "deneysel" ve "tahmini" diye etiketli.
+- **Tarayıcı sınaması** (sentetik 84 BPM yüz, nabız tamamen düzenli, yani gerçek RMSSD ≈ 0): uygulama canlıda 21 ms, tek ölçümde 23 ms
+  gösterdi. **İdeal koşulda bile ~20 ms gürültü tabanı var.** Bu yüzden "yüksek stres" (< 20 ms) neredeyse hiç çıkmaz ve düşük HRV'li
+  kişiler olduğundan iyi görünür. Gerçek yüzde taban daha yüksek olabilir.
+- **Parmak modu** (yapay kırmızı video, 84 BPM, IBI'lerde %4 rastgele sapma, beklenen RMSSD ≈ 40 ms): 39 ms. Tepe bulma ve RMSSD
+  hesabı doğru çalışıyor; yüzdeki gürültü tabanı model dalgasından/yüz hattından geliyor.
+- **Açık iş:** HRV'nin geçerliliği sınanmadı. UBFC/PURE'un PPG etiketlerinden gerçek RMSSD'yi hesaplayıp model dalgasının RMSSD'siyle
+  kişi düzeyinde karşılaştırmak gerekiyor (Bland–Altman, Wilcoxon). Sınanana kadar makalede HRV sonucu verilmez.

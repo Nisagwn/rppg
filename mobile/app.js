@@ -12,6 +12,7 @@ import {
 } from "./dsp.js";
 import { packWindow, planWindow } from "./dl_pack.js";
 import { yunetToBox } from "./face_decode.js";
+import { findPeaks, hrvFromBvp, stressLevel, stressScore } from "./hrv.js";
 
 const ROI_DEFS = {               // rppg/roi.py ROI_DEFS ile aynı (yüz kutusuna göre kesirler)
   forehead: [0.30, 0.08, 0.40, 0.17],
@@ -35,12 +36,20 @@ const els = {
   refBox: $("ref-box"), refIn: $("ref-in"), refSave: $("ref-save"), refStats: $("ref-stats"), raw: $("raw"), reset: $("reset"),
   modeFace: $("mode-face"), modeFinger: $("mode-finger"), flip: $("flip"), flipLabel: $("flip-label"),
   wave: $("wave"), advanced: $("advanced"), plotBvp: $("plot-bvp"), plotSpec: $("plot-spec"), plotHist: $("plot-hist"),
+  heart: $("heart"), metrics: $("metrics"), trend: $("trend"), mHrv: $("m-hrv"), mHrvSub: $("m-hrv-sub"),
+  mStress: $("m-stress"), mStressMark: $("m-stress-mark"), mSig: $("m-sig"), mSigBars: $("m-sig-bars"),
 };
 const params = new URLSearchParams(location.search);
+// Geliştirici modu: "Gelişmiş" bölümü (spektrum, araştırma kaydı, indirme düğmeleri) yalnızca ?gelistirici=1 ile açılır,
+// tercih tarayıcıda hatırlanır; ?gelistirici=0 kapatır. Normal kullanıcı bu bölümü görmez.
+const DEV_KEY = "rppg.gelistirici", devParam = params.get("gelistirici");
+try { if (devParam !== null) devParam === "0" ? localStorage.removeItem(DEV_KEY) : localStorage.setItem(DEV_KEY, "1"); } catch { /* gizli sekme */ }
+const DEV = devParam !== null ? devParam !== "0" : (() => { try { return localStorage.getItem(DEV_KEY) === "1"; } catch { return false; } })();
+els.advanced.hidden = !DEV;
 // ?autotest kamerayı kendiliğinden açar ve araştırma kaydının onayını atlar: yalnızca yerel sunucuda ya da otomasyonla
 // açılmış tarayıcıda geçerli, yayındaki siteye verilen bir bağlantıyla çalışmaz.
 const AUTOTEST = ["localhost", "127.0.0.1"].includes(location.hostname) || navigator.webdriver ? params.get("autotest") : null;
-const VERSION = "v25";
+const VERSION = "v26";
 const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
@@ -88,6 +97,10 @@ function isSkin(r, g, b) {                         // rppg/roi.py skin_mask (Ope
 function setHr(hr, note = "") {
   els.hr.textContent = hr === null ? "--" : hr.toFixed(0);
   els.hrNote.textContent = hr === null ? "" : note;
+  // kalp: ölçüm sürerken dalgadaki her atımda bir kez atar (heartBeat); sonuç ekrandayken nabız hızında sakin atar
+  els.heart.classList.toggle("on", hr !== null);
+  els.heart.classList.toggle("steady", hr !== null && !state.running);
+  if (hr !== null) els.heart.style.setProperty("--beat", `${(60 / hr).toFixed(3)}s`);
   els.ctx.hidden = true;                          // durum sorusu yalnızca biten ölçümde (askContext)
 }
 
@@ -397,7 +410,7 @@ function analyzeStep() {
   els.progressWrap.hidden = true;
 
   const t = valid.map((s) => s.t), rgb = valid.map((s) => s.rgb);
-  let res, tData = tEnd;                         // tData: ölçülen pencerenin gerçek sonu (model dalgası geriden gelir)
+  let res, vit, tData = tEnd;                    // tData: ölçülen pencerenin gerçek sonu (model dalgası geriden gelir)
   if (state.mode === "face") {
     const ser = dlSeries(WIN_SEC), dspan = ser ? ser.t[ser.t.length - 1] - ser.t[0] : 0;
     if (dspan < MIN_SEC) {                         // model dalgası henüz 8 s'ye ulaşmadı
@@ -409,10 +422,15 @@ function analyzeStep() {
     const bvp = preprocessBvp(ser.x);
     res = { bvp, spec: spectrumBpm(bvp) };
     tData = ser.t[ser.t.length - 1];
+    const long = dlSeries(KEEP_SEC);                // HRV ve kayan çizgi için son 20 s
+    vit = { x: preprocessBvp(long.x), tEnd: long.t[long.t.length - 1] };
   } else {                                          // parmak: G ve R kanalından SNR'si yüksek olan
     const cands = [1, 0].map((ch) => analyzeWindow(t, rgb, ch));
     const snrOf = (r) => windowSnr(BPM_GRID, r.spec, BPM_GRID[r.spec.indexOf(Math.max(...r.spec))]);
-    res = snrOf(cands[0]) >= snrOf(cands[1]) ? cands[0] : cands[1];
+    const best = snrOf(cands[0]) >= snrOf(cands[1]) ? 0 : 1;
+    res = cands[best];
+    const v20 = S.filter((s) => s.rgb && s.t >= tEnd - KEEP_SEC), r20 = analyzeWindow(v20.map((s) => s.t), v20.map((s) => s.rgb), [1, 0][best]);
+    vit = { x: r20.bvp, tEnd: v20[0].t + (r20.n - 1) / DL_FS };
   }
 
   const m = valid.reduce((a, s) => a + s.motion, 0) / valid.length;
@@ -437,7 +455,8 @@ function analyzeStep() {
   state.lastBvp = res.bvp;
   els.csv.disabled = els.raw.disabled = false;
   els.reset.disabled = false;
-  drawPlots(res.bvp, res.spec, hr, state.log.slice(state.sessionStartLogIndex).map((r) => r.hr));
+  drawPlots(res.bvp, res.spec, hr, state.log.slice(state.sessionStartLogIndex).filter((r) => r.reliable !== false).map((r) => r.hr));
+  showVitals(vit, reliable ? hr : null, snr, true);
 }
 
 // ------------------------------------------------------------------ çizim
@@ -449,40 +468,206 @@ function fitCanvas(c) {
   return { ctx, w: c.width, h: c.height, dpr };
 }
 
-// Spektrum ve nabız çizgisi "Gelişmiş" kapalıyken çizilemez (tuval boyutu 0); açılınca son veriyle çizilir.
+// Spektrum "Gelişmiş" kapalıyken çizilemez (tuval boyutu 0); açılınca son veriyle çizilir.
 let lastPlots = null;
 function drawAdvanced() {
   if (!lastPlots || !els.advanced.open) return;
   drawSpectrum(els.plotSpec, lastPlots.spec, lastPlots.hr);
-  drawLine(els.plotHist, lastPlots.hrs, { color: "#ef4444", range: [40, 180], labels: true });
 }
 function drawPlots(bvp, spec, hr, hrs) {
   lastPlots = { spec, hr, hrs };
-  els.wave.hidden = false;
-  drawLine(els.plotBvp, bvp.slice(-150), { color: "#60a5fa" });
+  drawTrend();
   drawAdvanced();
 }
+function drawTrend() {                           // "Ölçüm boyunca nabız": en az iki güvenilir değer varsa
+  const hrs = lastPlots?.hrs || [];
+  els.trend.hidden = hrs.length < 2;
+  if (!els.trend.hidden) drawLine(els.plotHist, hrs, { color: "#ef4444", labels: true, fill: true, pad: 4 });
+}
 
-function drawLine(c, y, { color, range, labels } = {}) {
+function drawLine(c, y, { color, range, labels, fill, pad: padBpm = 0 } = {}) {
   const { ctx, w, h, dpr } = fitCanvas(c);
   if (y.length < 2) return;
-  let lo = range ? range[0] : Math.min(...y), hi = range ? range[1] : Math.max(...y);
+  let lo = range ? range[0] : Math.min(...y) - padBpm, hi = range ? range[1] : Math.max(...y) + padBpm;
   if (range) { lo = Math.min(lo, ...y); hi = Math.max(hi, ...y); }
-  const pad = 6 * dpr, sy = (v) => h - pad - ((v - lo) / (hi - lo || 1)) * (h - 2 * pad);
+  const pad = 8 * dpr, left = labels ? 26 * dpr : 0, right = labels ? 8 * dpr : 0;
+  const sy = (v) => h - pad - ((v - lo) / (hi - lo || 1)) * (h - 2 * pad);
+  const sx = (i) => left + (i / (y.length - 1)) * (w - left - right);
   if (labels) {
     ctx.fillStyle = "#8b93a5";
     ctx.font = `${10 * dpr}px system-ui`;
-    ctx.fillText(`${hi.toFixed(0)}`, 2 * dpr, 11 * dpr);
-    ctx.fillText(`${lo.toFixed(0)}`, 2 * dpr, h - 3 * dpr);
+    ctx.strokeStyle = "rgba(255,255,255,.06)";
+    ctx.lineWidth = 1;
+    for (const v of [hi, (hi + lo) / 2, lo]) {
+      ctx.fillText(`${v.toFixed(0)}`, 2 * dpr, sy(v) + 3 * dpr);
+      ctx.beginPath(); ctx.moveTo(left, sy(v)); ctx.lineTo(w - right, sy(v)); ctx.stroke();
+    }
+  }
+  ctx.beginPath();
+  y.forEach((v, i) => (i ? ctx.lineTo(sx(i), sy(v)) : ctx.moveTo(sx(i), sy(v))));
+  if (fill) {                                   // çizginin altı yarı saydam dolgu
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "rgba(239,68,68,.28)");
+    g.addColorStop(1, "rgba(239,68,68,0)");
+    ctx.save();
+    ctx.lineTo(sx(y.length - 1), h); ctx.lineTo(sx(0), h); ctx.closePath();
+    ctx.fillStyle = g; ctx.fill();
+    ctx.restore();
+    ctx.beginPath();
+    y.forEach((v, i) => (i ? ctx.lineTo(sx(i), sy(v)) : ctx.moveTo(sx(i), sy(v))));
   }
   ctx.strokeStyle = color;
   ctx.lineWidth = 2 * dpr;
-  ctx.beginPath();
-  y.forEach((v, i) => {
-    const x = (i / (y.length - 1)) * w;
-    i ? ctx.lineTo(x, sy(v)) : ctx.moveTo(x, sy(v));
-  });
+  ctx.lineJoin = "round";
   ctx.stroke();
+  if (fill) {                                   // son değer noktası
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(sx(y.length - 1), sy(y[y.length - 1]), 3 * dpr, 0, 2 * Math.PI); ctx.fill();
+  }
+}
+
+// ------------------------------------------------------------------ canlı nabız çizgisi, kalp, HRV / stres / sinyal kartları
+// Model dalgası parça parça (her 1.3–2.7 s'de bir) gelir. Çizgi gerçek zamanlı akar ama en son gelen verinin biraz
+// gerisinden (wave.lag) oynatılır: böylece parçalar arasında durmadan, kesintisiz kayar. Dalganın son ~1 s'si sonraki
+// parçayla biraz değişebildiği (filtre kenarı) için ekranda hep oturmuş kısım görünür. Kalp, çizginin başı dalgada
+// bulunan bir atımın üstünden geçtiğinde atar: yani ölçülen atımlarla eşzamanlıdır, süs animasyonu değildir.
+const WAVE_SEC = 5, WAVE_AMP = 2.6;
+const wave = { x: [], t0: 0, latest: null, head: null, peaks: [], live: false, raf: 0, last: 0, upd: 0, gap: 1.4, lastBeat: -Infinity };
+const vit = { last: null };
+
+function waveUpdate(x, tEnd, peaks, live) {
+  const now = performance.now();
+  if (wave.upd) wave.gap = 0.7 * wave.gap + 0.3 * Math.min(4, (now - wave.upd) / 1000);
+  wave.upd = now;
+  wave.x = x;
+  wave.t0 = tEnd - (x.length - 1) / DL_FS;
+  wave.latest = tEnd;
+  wave.peaks = peaks.map((p) => wave.t0 + p / DL_FS);
+  wave.live = live;
+  const lag = Math.min(4, Math.max(1.2, 1.15 * wave.gap + 0.3));
+  if (!live) wave.head = tEnd;                  // bitmiş ölçüm: son 5 s sabit
+  else if (wave.head === null || wave.head > tEnd || wave.head < tEnd - lag - 2) wave.head = tEnd - lag;
+  wave.lag = lag;
+  els.wave.hidden = false;
+  if (live && !wave.raf) { wave.last = 0; wave.raf = requestAnimationFrame(waveFrame); }
+  if (!live) drawWave();
+}
+
+function waveFrame(now) {
+  wave.raf = 0;
+  if (!wave.live || wave.head === null) return;
+  const dt = wave.last ? Math.min(0.1, (now - wave.last) / 1000) : 0;
+  wave.last = now;
+  const err = wave.latest - wave.lag - wave.head;        // > 0: geride kaldı, biraz hızlan; < 0: yavaşla
+  const prev = wave.head;
+  wave.head = Math.min(wave.latest, wave.head + dt * (1 + Math.max(-0.4, Math.min(0.4, 0.5 * err))));
+  for (const p of wave.peaks) {
+    if (p > prev && p <= wave.head && p - wave.lastBeat > 0.3) { wave.lastBeat = p; heartBeat(); break; }
+  }
+  drawWave();
+  wave.raf = requestAnimationFrame(waveFrame);
+}
+
+function waveStop() {                            // ölçüm bitti: çizgi olduğu yerde durur
+  wave.live = false;
+  if (wave.raf) cancelAnimationFrame(wave.raf);
+  wave.raf = 0;
+  drawWave();
+}
+
+function heartBeat() {
+  els.heart.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.3)", offset: 0.25 }, { transform: "scale(1)" }],
+    { duration: 380, easing: "ease-out" });
+}
+
+function drawWave() {
+  if (els.wave.hidden || wave.head === null || wave.x.length < 2) return;
+  const { ctx, w, h, dpr } = fitCanvas(els.plotBvp);
+  if (!w || !h) return;
+  const t1 = wave.head, t0 = t1 - WAVE_SEC, sx = (t) => ((t - t0) / WAVE_SEC) * w;
+  const sy = (v) => h / 2 - (Math.max(-WAVE_AMP, Math.min(WAVE_AMP, v)) / WAVE_AMP) * (h / 2 - 8 * dpr);
+  // monitör ızgarası: dikey çizgiler zamanla birlikte kayar (0.5 s aralık)
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(239,68,68,.09)";
+  ctx.beginPath();
+  for (let g = Math.ceil(t0 * 2) / 2; g <= t1; g += 0.5) { ctx.moveTo(sx(g), 0); ctx.lineTo(sx(g), h); }
+  for (let k = 1; k < 4; k++) { ctx.moveTo(0, (k * h) / 4); ctx.lineTo(w, (k * h) / 4); }
+  ctx.stroke();
+  const val = (t) => {                          // dalganın t anındaki değeri (doğrusal ara değer)
+    const f = Math.max(0, Math.min(wave.x.length - 1, (t - wave.t0) * DL_FS)), i = Math.floor(f), j = Math.min(i + 1, wave.x.length - 1);
+    return wave.x[i] + (f - i) * (wave.x[j] - wave.x[i]);
+  };
+  const i0 = Math.max(0, Math.ceil((t0 - wave.t0) * DL_FS)), i1 = Math.min(wave.x.length - 1, Math.floor((t1 - wave.t0) * DL_FS));
+  if (i1 <= i0) return;
+  const g = ctx.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, "rgba(239,68,68,0)");
+  g.addColorStop(0.3, "rgba(239,68,68,.6)");
+  g.addColorStop(1, "#ff7a7a");
+  ctx.strokeStyle = g;
+  ctx.lineWidth = 2.4 * dpr;
+  ctx.lineJoin = ctx.lineCap = "round";
+  ctx.shadowColor = "rgba(239,68,68,.75)";
+  ctx.shadowBlur = 10 * dpr;
+  ctx.beginPath();
+  ctx.moveTo(sx(wave.t0 + i0 / DL_FS), sy(wave.x[i0]));
+  for (let i = i0 + 1; i <= i1; i++) ctx.lineTo(sx(wave.t0 + i / DL_FS), sy(wave.x[i]));
+  const vh = val(t1);
+  ctx.lineTo(w, sy(vh));
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  // ölçülen atımlar: tepelerde küçük noktalar
+  ctx.fillStyle = "rgba(255,255,255,.55)";
+  for (const p of wave.peaks) {
+    if (p < t0 || p > t1) continue;
+    ctx.beginPath(); ctx.arc(sx(p), sy(val(p)) - 7 * dpr, 2 * dpr, 0, 2 * Math.PI); ctx.fill();
+  }
+  // çizginin başı
+  if (wave.live) {
+    ctx.fillStyle = "#fff";
+    ctx.shadowColor = "#ff7a7a";
+    ctx.shadowBlur = 12 * dpr;
+    ctx.beginPath(); ctx.arc(w - 4 * dpr, sy(vh), 4 * dpr, 0, 2 * Math.PI); ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+
+// v: { x: z-puanlı dalga (30 Hz), tEnd }. hr null ise (sinyal zayıf) atım ve HRV aranmaz.
+function showVitals(v, hr, snr, live) {
+  if (!v || v.x.length < 2) return;
+  waveUpdate(v.x, v.tEnd, hr ? findPeaks(v.x, DL_FS, hr) : [], live);
+  els.metrics.hidden = false;
+  const lvl = snrLevel(snr);
+  els.mSig.textContent = { good: "İyi", fair: "Orta", bad: "Zayıf" }[lvl];
+  els.mSigBars.className = `bars ${lvl}`;
+  els.mSigBars.dataset.n = snr > 6 ? 4 : snr > 3 ? 3 : lvl === "fair" ? 2 : 1;
+  const h = hr ? hrvFromBvp(v.x, DL_FS, hr) : null;
+  if (h || !live) vit.last = h;                 // canlıda son geçerli değer soluk kalır; bitmiş ölçümde eski değer kalmaz
+  renderHrv(vit.last, live && !h);
+}
+
+function renderHrv(h, stale) {
+  els.metrics.classList.toggle("stale", Boolean(h && stale));
+  if (!h) {
+    els.mHrv.textContent = els.mStress.textContent = "--";
+    els.mHrvSub.textContent = state.running ? "atımlar sayılıyor…" : "yeterli temiz atım yok";
+    els.mStress.dataset.level = "";
+    els.mStressMark.hidden = true;
+    return;
+  }
+  const s = stressLevel(h.rmssd);
+  els.mHrv.textContent = Math.round(h.rmssd);
+  els.mHrvSub.textContent = `ms · ${h.beats} atım`;
+  els.mStress.textContent = s.label;
+  els.mStress.dataset.level = s.key;
+  els.mStressMark.hidden = false;
+  els.mStressMark.style.left = `${(100 * stressScore(h.rmssd)).toFixed(0)}%`;
+}
+
+function clearVitals() {
+  waveStop();
+  Object.assign(wave, { x: [], head: null, latest: null, peaks: [], upd: 0, gap: 1.4, lastBeat: -Infinity });
+  vit.last = null;
+  els.wave.hidden = els.metrics.hidden = els.trend.hidden = true;
 }
 
 function drawSpectrum(c, p, hr) {
@@ -806,15 +991,17 @@ function quickEstimate() {
   if (!full) hrs.push(trk.update(whole, 1, 1));
   const tail = hrs.slice(Math.min(3, hrs.length - 1)).sort((a, b) => a - b);   // takipçinin ilk saniyeleri hariç
   const hr = tail[Math.floor(tail.length / 2)];
-  return { hr, snr: windowSnr(BPM_GRID, whole, hr), bvp, whole, hrs, full, span: ser.t[ser.t.length - 1] - ser.t[0] };
+  return { hr, snr: windowSnr(BPM_GRID, whole, hr), bvp, whole, hrs, full, span: ser.t[ser.t.length - 1] - ser.t[0], tEnd: ser.t[ser.t.length - 1] };
 }
 
 // Kayıt sürerken her model penceresinden sonra: ara değer ve dalga; sinyal iyi ve değer oturduysa ölçüm biter.
 function quickInterim(kEnd) {
   const e = quickEstimate();
   if (!e) return;
-  setHr(snrLevel(e.snr) !== "bad" ? e.hr : null, "yaklaşık");
+  const ok = snrLevel(e.snr) !== "bad";
+  setHr(ok ? e.hr : null, "yaklaşık");
   drawPlots(e.bvp, e.whole, e.hr, e.hrs);
+  showVitals({ x: e.bvp, tEnd: e.tEnd }, ok ? e.hr : null, e.snr, true);
   if (!e.full) return;
   const sec = dl.t0 + kEnd / DL_FS - quick.t0;
   const settled = quick.prevHr !== null && Math.abs(e.hr - quick.prevHr) <= QUICK_EARLY_DIFF;
@@ -856,7 +1043,7 @@ function quickNext() {
 function quickFinish() {
   const e = quickEstimate();
   if (!e || e.span < WIN_SEC - 1 / DL_FS - 1e-6) { quickFail("Yüz kaydın çoğunda bulunamadı; ışığı artırıp tekrar deneyin"); return; }
-  const { hr, snr, bvp, whole, hrs, span } = e;
+  const { hr, snr, bvp, whole, hrs, span, tEnd } = e;
   const level = snrLevel(snr);
   const reliable = level !== "bad";
   setHr(reliable ? hr : null, "sonuç");
@@ -879,6 +1066,7 @@ function quickFinish() {
   state.lastBvp = bvp;
   els.csv.disabled = els.reset.disabled = false;
   drawPlots(bvp, whole, hr, hrs);
+  showVitals({ x: bvp, tEnd }, reliable ? hr : null, snr, false);
   quickEnd();
 }
 
@@ -893,7 +1081,7 @@ function quickFail(msg) {
 function clearInterim() {                        // yarım kalan ölçümün ara değeri sonuç gibi ekranda kalmasın
   setHr(null);
   lastPlots = null;
-  els.wave.hidden = true;
+  clearVitals();
 }
 
 function quickEnd() {
@@ -1088,6 +1276,7 @@ function stop(keepStatus = false) {
   els.stage.classList.remove("running");
   els.progressWrap.hidden = true;
   drawOverlay(null);
+  waveStop();
   syncButtons();
   if (quick.on && !keepStatus) {                     // kullanıcı kaydı yarıda durdurdu: sonuç yok
     clearInterim();
@@ -1267,6 +1456,7 @@ function resetMeasurement() {
   state.prevGray = null;
   state.frameTimes = [];
   setHr(null);
+  clearVitals();
   els.snr.textContent = els.conf.textContent = "--";
 }
 
@@ -1285,6 +1475,7 @@ function setMode(mode) {
   state.mode = mode;
   quick.done = false;                           // önceki modun sonucu yeni modda kalmasın
   setHr(null);
+  clearVitals();
   setStatus("Hazır");
   els.modeFace.classList.toggle("on", mode === "face");
   els.modeFinger.classList.toggle("on", mode === "finger");
@@ -1371,8 +1562,9 @@ els.ctxButtons.forEach((b) => b.addEventListener("click", () => pickContext(b.da
 els.histClear.addEventListener("click", () => saveHistory([]));
 els.advanced.addEventListener("toggle", () => {
   if (lastPlots) drawAdvanced();
-  else if (els.advanced.open) [els.plotSpec, els.plotHist].forEach((c) => fitCanvas(c));   // sıfırlandıysa eski çizimi sil
+  else if (els.advanced.open) fitCanvas(els.plotSpec);   // sıfırlandıysa eski çizimi sil
 });
+window.addEventListener("resize", () => { drawWave(); drawTrend(); });
 els.diag.addEventListener("click", downloadDiag);
 els.refSave.addEventListener("click", saveRef);
 els.refIn.addEventListener("keydown", (e) => { if (e.key === "Enter") saveRef(); });
@@ -1396,8 +1588,8 @@ els.reset.addEventListener("click", () => {
   els.refBox.hidden = true;
   els.refIn.value = "";
   lastPlots = null;
-  els.wave.hidden = true;
-  if (els.advanced.open) [els.plotSpec, els.plotHist].forEach((c) => fitCanvas(c));
+  clearVitals();
+  if (els.advanced.open) fitCanvas(els.plotSpec);
   state.raw = [];
   els.csv.disabled = els.raw.disabled = els.reset.disabled = true;
 });
