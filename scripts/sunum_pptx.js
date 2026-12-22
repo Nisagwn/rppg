@@ -67,7 +67,7 @@ const ikili = (s, h, t, x, y, w, ht, o = {}) => T(s, [{ text: h, options: { bold
 const telefon = (s, x, y, h, ekran = "canli") => {
   const b = 0.1, w = (h - 2 * b) / 2 + 2 * b;
   s.addShape(S.roundRect, { x, y, w, h, rectRadius: 0.16, fill: { color: "0A0D0D" }, line: { color: C.accent4, width: 1.5 }, objectName: "Telefon çerçevesi" });
-  s.addImage({ path: M(`ekran_${ekran}.png`), x: x + b, y: y + b, w: w - 2 * b, h: h - 2 * b, altText: "Uygulamanın ekran görüntüsü; girdi sentetik yüz videosu", objectName: "Uygulama ekranı" });
+  s.addImage({ path: M(`ekran_${ekran}.png`), x: x + b, y: y + b, w: w - 2 * b, h: h - 2 * b, altText: "Uygulamanın ekran görüntüsü; girdi yapay zekâ fotoğrafına yapay nabız eklenmiş video", objectName: "Uygulama ekranı" });
   return w;
 };
 // Grafiklerin ortak yazı biçimi
@@ -87,18 +87,18 @@ for (let b = 0; b < 3; b++) for (const [x, y] of beat) pts.push({ x: b * 2.6 + x
 s.addShape(S.custGeom, { x: 0.8, y: 3.35, w: 7.8, h: 1.6, points: pts, line: { color: C.accent2, width: 3.5 }, objectName: "Nabız çizgisi", altText: "Süsleme: kalp atımı çizgisi" });
 telefon(s, 9.0, 0.45, 6.6);
 s.addText("Nisa Güven  ·  230541066\nFırat Üniversitesi, Yazılım Mühendisliği  ·  Sayısal Görüntü İşleme", { placeholder: "body" });
-s.addNotes("[0:00–0:10]\nMerhaba, ben Nisa Güven. Projem, hiçbir şey takmadan, yalnızca telefonun kamerasıyla nabız ölçüyor.\n(Sorulursa: ekrandaki yüz gerçek bir kişi değil, sentetik test videosudur.)");
+s.addNotes("[0:00–0:10]\nMerhaba, ben Nisa Güven. Projem, hiçbir şey takmadan, yalnızca telefonun kamerasıyla nabız ölçüyor.\n(Sorulursa: ekrandaki yüz gerçek bir kişi değil; yapay zekâyla üretilmiş bir fotoğrafa 84 atımlık yapay nabız ekledim, uygulama onu ölçtü.)");
 
 // 2 ------------------------------------------------------------------ problem
 s = add("KOYU", "Yüzün rengi her kalp atışında çok az değişir");
-[["yuz_normal.gif", "Gözün gördüğü", C.background1], ["yuz_buyutulmus.gif", "Renk değişimi büyütülünce", C.accent5]].forEach(([f, t, c], i) => {
+[["foto_normal.gif", "Gözün gördüğü", C.background1], ["foto_buyutulmus.gif", "Renk değişimi büyütülünce", C.accent5]].forEach(([f, t, c], i) => {
   const x = 0.7 + i * 4.55;
   s.addImage({ path: G(f), x, y: 1.6, w: 4.25, h: 4.25, altText: i ? "Aynı yüz, renk değişimi büyütülmüş: her atımda renk gidip geliyor" : "Yüz videosu: renk değişimi görünmüyor", objectName: t });
   T(s, t, x, 6.0, 4.25, 0.45, { fontSize: 22, bold: true, color: c });
 });
 [["Göz göremez", "Değişim, kamera gürültüsünden bile küçük"], ["Kolayca bozulur", "Hareket, ışık ve video sıkıştırma"], ["Yine de ölçülür", "Çok sayıda piksel birlikte değerlendirilince"]].forEach(([h, t], i) =>
   ikili(s, h, t, 9.85, 1.65 + i * 1.5, 2.85, 1.3, { h: { fontSize: 22, color: C.background1 }, t: { fontSize: 18, color: C.accent6 } }));
-T(s, "Sentetik yüz videosu. Sağdakinde renk değişimi bilgisayarla büyütüldü (EVM).", 0.7, 6.55, 8.8, 0.3, { fontSize: 14, color: C.accent3 });
+T(s, "Yapay zekâyla üretilmiş fotoğraf, cilde yapay nabız eklendi. Sağdakinde renk değişimi büyütüldü (EVM).", 0.7, 6.55, 8.8, 0.3, { fontSize: 14, color: C.accent3 });
 s.addNotes("[0:10–0:35]\nKalp her attığında yüze kan gelir ve cildin rengi çok az değişir. Solda bunu göremiyorsunuz. Sağda aynı videonun renk değişimini büyüttüm: yüz her atımda renk değiştiriyor. Hareket, ışık ve sıkıştırma bu zayıf sinyali kolayca bozar.\n(Yüzler yalnız slayt gösterisinde hareket eder. Sorulursa: yöntem Eulerian Video Magnification.)");
 
 // 3 ------------------------------------------------------------------ yöntem
@@ -113,11 +113,9 @@ const adimX = (i) => 0.7 + i * 3.05, AW = 2.75;
   T(s, h, x + 0.62, 4.75, AW - 0.62, 0.5, { bold: true, fontSize: 22, color: C.text2, valign: "middle" });
   T(s, t, x, 5.4, AW, 0.75, { fontSize: 18 });
 });
-// Gerçek fotoğraf varsa 1. adımda o kullanılır (scripts/sunum_foto.py; depoya eklenmez), yoksa sentetik yüz
-const FOTO = fs.existsSync(G("foto_kutu.png")) && fs.existsSync(G("foto_72.png"));
-s.addImage({ path: G(FOTO ? "foto_kutu.png" : "yuz_kutu.png"), x: adimX(0), y: 1.7, w: AW, h: AW, altText: "Yüzü bulan kutu", objectName: "Yüz tespiti" });
+s.addImage({ path: G("foto_kutu.png"), x: adimX(0), y: 1.7, w: AW, h: AW, altText: "Yüzü bulan kutu", objectName: "Yüz tespiti" });
 s.addShape(S.rect, { x: adimX(0) + 1.62, y: 3.32, w: 1.06, h: 1.06, fill: { color: C.background1 }, objectName: "Kırpıntı çerçevesi" });
-s.addImage({ path: G(FOTO ? "foto_72.png" : "yuz_72.png"), x: adimX(0) + 1.65, y: 3.35, w: 1.0, h: 1.0, altText: "72 × 72 piksellik yüz kırpıntısı", objectName: "72 × 72 kırpıntı" });
+s.addImage({ path: G("foto_72.png"), x: adimX(0) + 1.65, y: 3.35, w: 1.0, h: 1.0, altText: "72 × 72 piksellik yüz kırpıntısı", objectName: "72 × 72 kırpıntı" });
 const tb = BD.map((r) => r.t);
 dalga(s, [["Modelin dalgası", BD.map((r) => +r.ham)]], tb, adimX(1) + 0.05, 2.1, AW - 0.1, 1.95, [C.accent4], { altText: "Modelin ürettiği ham nabız dalgası" });
 dalga(s, [["Süzülmüş dalga", BD.map((r) => +r.temiz)]], tb, adimX(2) + 0.05, 2.1, AW - 0.1, 1.95, [C.accent1], { altText: "Süzgeçten geçmiş nabız dalgası" });
@@ -125,7 +123,7 @@ dalga(s, [["Güç", BS.map((r) => +r.guc)]], BS.map((r) => String(Math.round(+r.
 [1, 2, 3].forEach((i) => ok(s, adimX(i) - 0.33, 2.9, C.accent2));
 T(s, "76,5", adimX(3) + 1.25, 1.85, 1.4, 0.6, { fontSize: 36, bold: true, color: C.accent2 });
 T(s, "atım/dakika", adimX(3) + 1.25, 2.48, 1.4, 0.3, { fontSize: 14 });
-T(s, FOTO ? "1. adım: yapay zekâyla üretilmiş fotoğraf (yalnız yüz bulma ve kırpma). 2–4. adım: sentetik yüz videosu, 30 saniye; gerçek nabız 76,2." : "Örnek kayıt: sentetik yüz videosu, 30 saniye. Gerçek nabız 76,2 atım/dakika.", 0.7, 6.45, 11, 0.35, { fontSize: 16, color: C.accent4 });
+T(s, "1. adım: yapay zekâyla üretilmiş fotoğraf. 2–4. adım: sentetik test videosu, 30 saniye; gerçek nabız 76,2.", 0.7, 6.45, 11, 0.35, { fontSize: 16, color: C.accent4 });
 s.addNotes("[0:35–1:10]\nSistem dört adımda çalışıyor. Önce yüzü bulup küçük bir kareye indiriyoruz. Sonra bir sinir ağı, arka arkaya gelen karelerden nabız dalgasını çıkarıyor. Üçüncü adımda insan nabzı olamayacak frekansları süzüyoruz. Son adımda spektrumun tepesi bize nabzı veriyor. Bu örnekte gerçek nabız 76,2; sistem 76,5 buldu.\n(Sorulursa: ilk adımdaki fotoğraf yapay zekâyla üretildi ve yalnız yüz bulmayı gösteriyor; fotoğraf durağan olduğu için ondan nabız ölçülmez. Dalga ve spektrum sentetik videodan.)");
 
 // 4 ------------------------------------------------------------------ kanıt
@@ -191,7 +189,7 @@ const ekY = (p) => TY + 0.1 + p / 780 * (TH - 0.2);
 });
 kutu(s, 9.0, 1.6, 3.7, 1.5, C.background2, "Gizlilik zemini");
 ikili(s, "Görüntü telefondan çıkmaz", "Kurulum yok; model yalnızca 252 KB", 9.2, 1.6, 3.4, 1.5, { h: { color: C.text2 }, kutu: { valign: "middle" } });
-s.addNotes("[2:25–2:45]\nModeli telefon tarayıcısında çalışan bir uygulamaya koydum. Kurulum gerekmiyor, model yalnızca 252 kilobayt ve görüntü telefondan hiç çıkmıyor. Ekranda nabzı, dalgayı ve sinyalin güvenilir olup olmadığını görüyoruz.\n(Sorulursa: ekrandaki yüz sentetik test videosudur.)");
+s.addNotes("[2:25–2:45]\nModeli telefon tarayıcısında çalışan bir uygulamaya koydum. Kurulum gerekmiyor, model yalnızca 252 kilobayt ve görüntü telefondan hiç çıkmıyor. Ekranda nabzı, dalgayı ve sinyalin güvenilir olup olmadığını görüyoruz.\n(Sorulursa: ekrandaki yüz yapay zekâyla üretilmiş bir fotoğraf; nabzı videoya yapay olarak ekledim, uygulama onu gerçekten ölçtü.)");
 
 // 8 ------------------------------------------------------------------ gecikme
 s = add("ICERIK", "Uygulamadaki hatanın bir nedeni gecikmeydi");
@@ -259,7 +257,7 @@ T(s, "nisagwn.github.io/rppg", 0.7, 5.8, 4.0, 0.45, { fontSize: 20, bold: true, 
 ikili(s, "Sırada", "Gerçek telefonlarla,\nyeni kişilerde ölçüm", 5.3, 4.4, 3.7, 1.15, { h: { color: C.accent5 }, t: { fontSize: 18, color: C.background1 } });
 T(s, "Tıbbi cihaz değildir; tanı için kullanılmaz.", 5.3, 5.8, 4.1, 0.45, { fontSize: 16, color: C.accent6, valign: "middle" });
 telefon(s, 9.5, 0.45, 6.4);
-s.addNotes("[3:35–4:25]\nŞimdi canlı deneyelim. QR kodu okutup siz de açabilirsiniz. “Nabzımı ölç”e dokunuyorum; yüzüm aydınlık, hareketsiz duruyorum. Sinyal iyiyse ölçüm 15 saniye civarında kendisi bitiyor.\n(Ölçüm sürerken:) Sıradaki adım, gerçek telefonlarla yeni kişilerde ölçüm yapmak.\n(Sayı çıkınca:) Nabzım şu an ... görünüyor; parmaktaki oksimetre ... gösteriyor. Uygulama ölçümden sonra durumumu soruyor, ona göre kısa bir bilgi veriyor. Teşekkür ederim, sorularınızı alabilirim.\n\nYEDEK: Canlı ölçüm çalışmazsa en fazla 10 saniye bekle, önceden çekilen demo videosunu (oksimetreyle birlikte) oynat ve bitir. Sağdaki ekran görüntüsündeki yüz gerçek bir kişi değil, sentetik test videosudur.\n\nBundan sonraki slaytlar sunulmaz; yalnız ilgili soru gelirse açılır. Slayt gösterisinde numarayı yazıp Enter'a bas: 11 doğruluk, 12 başka modeller, 13 veri sorunu, 14 uygulama hatası, 15 ağ ve eğitim.");
+s.addNotes("[3:35–4:25]\nŞimdi canlı deneyelim. QR kodu okutup siz de açabilirsiniz. “Nabzımı ölç”e dokunuyorum; yüzüm aydınlık, hareketsiz duruyorum. Sinyal iyiyse ölçüm 15 saniye civarında kendisi bitiyor.\n(Ölçüm sürerken:) Sıradaki adım, gerçek telefonlarla yeni kişilerde ölçüm yapmak.\n(Sayı çıkınca:) Nabzım şu an ... görünüyor; parmaktaki oksimetre ... gösteriyor. Uygulama ölçümden sonra durumumu soruyor, ona göre kısa bir bilgi veriyor. Teşekkür ederim, sorularınızı alabilirim.\n\nYEDEK: Canlı ölçüm çalışmazsa en fazla 10 saniye bekle, önceden çekilen demo videosunu (oksimetreyle birlikte) oynat ve bitir. Sağdaki ekran görüntüsündeki yüz gerçek bir kişi değil; yapay zekâ fotoğrafına yapay nabız eklenmiş videodur.\n\nBundan sonraki slaytlar sunulmaz; yalnız ilgili soru gelirse açılır. Slayt gösterisinde numarayı yazıp Enter'a bas: 11 doğruluk, 12 başka modeller, 13 veri sorunu, 14 uygulama hatası, 15 ağ ve eğitim.");
 
 // ==================================================================== ek slaytlar
 bolum = "Ek: sorular için";
@@ -323,7 +321,7 @@ s.addNotes("Soru: \"Uygulamadaki hata neden düştü, modeli mi değiştirdin?\"
 
 // 15 ----------------------------------------------------------------- ağ ve eğitim
 s = add("EK", "Küçük bir ağ, kare farklarını dalgaya çeviriyor");
-for (let i = 4; i >= 0; i--) s.addImage({ path: G("yuz_72.png"), x: 0.7 + i * 0.16, y: 2.1 - i * 0.12, w: 1.6, h: 1.6, altText: "Yüz karesi", objectName: `Kare ${i + 1}` });
+for (let i = 4; i >= 0; i--) s.addImage({ path: G("foto_72.png"), x: 0.7 + i * 0.16, y: 2.1 - i * 0.12, w: 1.6, h: 1.6, altText: "Yüz karesi", objectName: `Kare ${i + 1}` });
 ikili(s, "161 kare", "yaklaşık 5,3 saniye", 0.7, 3.85, 2.4, 0.7, { h: { fontSize: 16, color: C.text1 } });
 [["Fark", "ardışık kareler", 3.6, 1.6, C.accent3, C.text1], ["3B evrişim", "uzay ve zaman birlikte", 5.65, 1.95, C.accent1, C.background1], ["Dikkat", "matris ayrıştırma ile", 8.05, 1.95, C.text2, C.background1]].forEach(([h, t, x, w, z, c]) => {
   ok(s, x - 0.41, 2.65, C.accent2);
