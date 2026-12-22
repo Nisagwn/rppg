@@ -17,13 +17,14 @@
 |---|---|---|
 | Yöntemin adımları, veri ve test ayrımı, etiket kayması, ağ | Makale Şekil 1–4 | `scripts/makale_gorselleri.py` |
 | Uygulamanın mimarisi | Makale Şekil 5 | `scripts/makale_gorselleri.py` |
-| Uygulamanın ekranları (sürüm 22, sentetik yüz) | Makale Şekil 6; canlı ekran: slayt 1, 7 ve 10 | `scripts/uygulama_ekranlari.py`, `scripts/uygulama_ekranlari.mjs` |
+| Uygulamanın ekranları (sürüm 25; yapay zekâ fotoğrafına 84 BPM yapay nabız eklenmiş video) | Makale Şekil 6; canlı ekran: slayt 1, 7 ve 10 | `scripts/sunum_foto.py --y4m`, `scripts/uygulama_ekranlari.mjs` |
 | Yöntemlerin hatası ve güven aralıkları | Makale Şekil 7 | `scripts/makale_yontem_sekli.py` |
 | Her videoda önceki ve sonraki hata | Makale Şekil 8, slayt 6 | `scripts/makale_gorselleri.py` |
 | Nabız dalgası, spektrum, nabzın değişimi | Makale Şekil 9 (dalga: slayt 4) | `scripts/makale_ornek_dalga.py` |
 | Referansla uyum, gecikme, kişi ve kamera başına hata | Makale Şekil 10–12 (slayt 11, 8 ve 14, 9) | `scripts/makale_gorselleri.py` |
 | Grafikler (PowerPoint'te düzenlenebilir) | Slayt 3, 4, 6, 9, 12–15 | `scripts/sunum_pptx.js` |
-| Hareketli yüz (sentetik), adım görselleri, kişi simgeleri, dağılım | Slayt 2, 3, 5, 11, 15 | `scripts/sunum_gorselleri.py` |
+| Yüz görselleri ve renk büyütmeli GIF'ler (yapay zekâ fotoğrafı) | Makale Şekil 1, 4; slayt 2, 3, 15 | `scripts/sunum_foto.py` |
+| Adım grafikleri, kişi simgeleri, dağılım | Slayt 3, 5, 11 | `scripts/sunum_gorselleri.py` |
 
 İsteğe bağlı: uygulamayı gerçek telefonda kullanırken çekilmiş bir fotoğraf (yüzü görünen kişinin izniyle).
 Veri setlerindeki kişilerin yüzleri lisans ve gizlilik nedeniyle kullanılmaz. `docs/canli_demo_arayuz.png` gerçek bir
