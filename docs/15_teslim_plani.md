@@ -7,7 +7,7 @@
 | Teslim | Dosya | Durum |
 |---|---|---|
 | Makale (PDF) | `docs/makale.pdf` (kaynağı `docs/makale.docx`) | Hazır: 17 sayfa, 12 şekil, 6 tablo, İngilizce özet; uygulama sürüm 35, sıfırdan eğitilen model Tablo 3'te. Yazar bilgisi ve kaynakça kontrol edilecek |
-| Sunum | `docs/sunum.pptx` | Hazır: kırmızı-siyah (uygulamanın renkleri), kapakta QR; 11 ana slayt (4 dk 40 sn) + sorular için 6 ek slayt, konuşma metni notlarda. Prova yapılacak |
+| Sunum | `docs/sunum.pptx` | Hazır: kırmızı-siyah (uygulamanın renkleri), kapakta QR; 11 ana slayt (4 dk 40 sn) + sorular için 6 ek slayt (her birinin başında cevapladığı soru yazar), konuşma metni notlarda. Prova yapılacak |
 | Demo videosu | `docs/demo_video.mp4` (`scripts/demo_video.py`) | Gerçek kayıt bekleniyor |
 | Kod | `rppg_kod.zip` (`python scripts/teslim_paketi.py`) | Hazır |
 
@@ -17,15 +17,16 @@
 |---|---|---|
 | Yöntemin adımları, veri ve test ayrımı, etiket kayması, ağ | Makale Şekil 1–4 | `scripts/makale_gorselleri.py` |
 | Uygulamanın mimarisi | Makale Şekil 5 | `scripts/makale_gorselleri.py` |
-| Uygulamanın çalışma adımları | Slayt 7 | `scripts/sunum_pptx.js` |
+| Parmak sensörü (PPG) ile yüzün bağlantısı | Slayt 5 | `scripts/sunum_pptx.js` |
+| Uygulamanın çalışma adımları | Slayt 8 | `scripts/sunum_pptx.js` |
 | QR kodu (https://nisagwn.github.io/rppg/) | Slayt 1 ve 11 | `results/makale/sunum/qr.png` (npm `qrcode`) |
-| Uygulamanın ekranları (sürüm 35; yapay zekâ fotoğrafına 84 BPM yapay nabız eklenmiş video) | Makale Şekil 6; canlı ekran: slayt 1 ve 8, sonuç ekranı: slayt 11 | `scripts/sunum_foto.py --y4m`, `scripts/uygulama_ekranlari.mjs` |
+| Uygulamanın ekranları (sürüm 35; yapay zekâ fotoğrafına 84 BPM yapay nabız eklenmiş video) | Makale Şekil 6; canlı ekran: slayt 1 ve 9, sonuç ekranı: slayt 11 | `scripts/sunum_foto.py --y4m`, `scripts/uygulama_ekranlari.mjs` |
 | Yöntemlerin hatası ve güven aralıkları (iki modelimiz renkli) | Makale Şekil 7 | `scripts/makale_yontem_sekli.py` |
-| Her videoda önceki ve sonraki hata | Makale Şekil 8, slayt 6 |
-| İnce ayar ve sıfırdan eğitim karşılaştırması | Makale Tablo 3, slayt 5 | `scripts/sunum_pptx.js` | `scripts/makale_gorselleri.py` |
+| Her videoda önceki ve sonraki hata | Makale Şekil 8, slayt 7 |
+| 20'ye yakın eğitimden en iyi ince ayar ve en iyi sıfırdan eğitim | Makale Tablo 3, slayt 6 | `scripts/sunum_pptx.js` | `scripts/makale_gorselleri.py` |
 | Nabız dalgası, spektrum, nabzın değişimi | Makale Şekil 9 (dalga: slayt 12) | `scripts/makale_ornek_dalga.py` |
-| Referansla uyum, gecikme, kişi ve kamera başına hata | Makale Şekil 10–12 (slayt 13, 9 ve 16, 10) | `scripts/makale_gorselleri.py` |
-| Grafikler (PowerPoint'te düzenlenebilir) | Slayt 3, 5, 6, 10, 12, 14–17 | `scripts/sunum_pptx.js` |
+| Referansla uyum, gecikme, kişi ve kamera başına hata | Makale Şekil 10–12 (slayt 13, 16, 10) | `scripts/makale_gorselleri.py` |
+| Grafikler (PowerPoint'te düzenlenebilir) | Slayt 3, 5–7, 10, 12, 14–17 | `scripts/sunum_pptx.js` |
 | Yüz görselleri ve renk büyütmeli GIF'ler (yapay zekâ fotoğrafı) | Makale Şekil 1, 4; slayt 2, 3, 17 | `scripts/sunum_foto.py` |
 | Adım grafikleri, kişi simgeleri, dağılım (kırmızı-siyah) | Slayt 3, 4, 13 | `scripts/sunum_gorselleri.py` |
 
@@ -51,24 +52,24 @@ ekran görüntüsü olarak sunulmaz.
 | 0:00–0:10 | 1 | Temas olmadan, telefon kamerasıyla nabız; QR ile herkes açabilir |
 | 0:10–0:35 | 2 | Yüzün rengi her atışta çok az değişir |
 | 0:35–1:05 | 3 | Dört adım: yüz, dalga, süzgeç, spektrum |
-| 1:05–1:25 | 4 | 634 kişiyle eğitim, 18 kişi ayrı tutuldu |
-| 1:25–1:55 | 5 | İki yol: ince ayar 1,64, sıfırdan eğitim 1,96; hazır model 7,47 |
-| 1:55–2:20 | 6 | İnce ayarda hata 28 kaydın hepsinde azaldı |
-| 2:20–2:55 | 7 | Uygulama nasıl çalışıyor: kamera → yüz → kırpma → model → birleştirme → süzgeç → sonuç; HRV |
-| 2:55–3:15 | 8 | Ekranda nabız, kayan dalga, HRV, stres, sinyal |
-| 3:15–3:40 | 9 | Uygulamadaki hatanın bir nedeni gecikmeydi |
-| 3:40–3:55 | 10 | Kalan hata birkaç kişide toplanıyor |
-| 3:55–4:40 | 11 | Canlı deneme, kapanış |
+| 1:10–1:25 | 4 | 634 kişiyle eğitim, 18 kişi ayrı tutuldu |
+| 1:25–1:50 | 5 | Doğru cevap parmak sensöründen: ışıkla PPG; aynı atım yüzün rengini de değiştirir |
+| 1:50–2:15 | 6 | 20'ye yakın eğitim; en iyi ince ayar 1,64, en iyi sıfırdan 1,96; hazır model 7,47 |
+| 2:15–2:35 | 7 | İnce ayarda hata 28 kaydın hepsinde azaldı |
+| 2:35–3:10 | 8 | Uygulama nasıl çalışıyor: kamera → yüz → kırpma → model → birleştirme → süzgeç → nabız (BPM); yan çıktı HRV |
+| 3:10–3:30 | 9 | Ekranda nabız (BPM), kayan dalga, HRV, stres, sinyal |
+| 3:30–3:45 | 10 | Kalan hata birkaç kişide toplanıyor |
+| 3:45–4:40 | 11 | Canlı deneme, kapanış |
 
 Ek slaytlar sunulmaz, ilgili soru gelirse numarası yazılıp Enter'a basılarak açılır: 12 dalga benzerliği, 13 doğruluk,
-14 başka modeller, 15 etiket kayması, 16 uygulama hatası, 17 ağ ve eğitim. Süre uzarsa önce 6. slayt gizlenir.
+14 başka modeller, 15 etiket kayması, 16 uygulama hatası ve gecikme, 17 ağ ve eğitim. Süre uzarsa önce 7. slayt gizlenir.
 
 Sunumdan önce: uygulama telefonda açık ve kamera izni verilmiş olsun, ekran kapanmasın, ışık yüze önden gelsin.
 
 ## Gelebilecek sorular
 
 - **Hazır model kullandın, katkın ne?** Hazır model telefonda 7,47 BPM yanılıyor; bizim veriyle 1,64. Aynı ağı hiçbir hazır
-  ağırlık kullanmadan sıfırdan da eğittim: 1,96 (slayt 5). Ayrıca etiket kaymalarını buldum ve modeli tarayıcıya taşıyıp uçtan uca ölçtüm.
+  ağırlık kullanmadan sıfırdan da eğittim: 1,96 (slayt 6). Ayrıca etiket kaymalarını buldum ve modeli tarayıcıya taşıyıp uçtan uca ölçtüm.
 - **Görüntü işleme nerede?** Yüz tespiti, kırpma ve ölçekleme, renk kanalları (POS), süzgeçleme, frekans analizi.
 - **Daha yeni bir model denedin mi?** Evet, 2026 tarihli FacePhys'i bizim veriyle ince ayarladım. Telefon/USB'de 2,97 BPM verdi,
   benimki 1,64; bu yüzden modeli değiştirmedim.
