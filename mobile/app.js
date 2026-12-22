@@ -720,12 +720,12 @@ function drawWave(now = performance.now()) {
   if (!w || !h) return;
   const hx = HEAD_X * w, sx = (t) => hx + ((t - wave.head) / WAVE_SEC) * w;
   const sy = (v) => h / 2 - (Math.max(-WAVE_AMP, Math.min(WAVE_AMP, v)) / WAVE_AMP) * (h / 2 - 14 * dpr);
-  // ölçüm bitti ve sonuç var: kalp şeridin ortasına kayıp büyür, sayı içinde belirir, dalga soluklaşır
+  // ölçüm bitti ve sonuç var: çizginin sonundaki kalp yerinde büyür, sayı içinde belirir, dalga biraz soluklaşır
   const res = waveResult();
   if (!res) wave.revealAt = 0;
   else if (!wave.revealAt) wave.revealAt = now;
   const p = res ? easeOut(Math.min(1, (now - wave.revealAt) / REVEAL_MS)) : 0;
-  ctx.globalAlpha = 1 - 0.72 * p;
+  ctx.globalAlpha = 1 - 0.35 * p;
   // monitör ızgarası: dikey çizgiler 0.5 s aralıkla çizgiyle birlikte kayar
   ctx.lineWidth = 1;
   ctx.strokeStyle = "rgba(239,68,68,.08)";
@@ -773,8 +773,8 @@ function drawWave(now = performance.now()) {
   }
   ctx.globalAlpha = 1;
   if (!res) { drawHeart(ctx, hx, sy(vh), dpr, now); return; }
-  drawResultHeart(ctx, res, p, hx + (w / 2 - hx) * p, sy(vh) + (h / 2 + 2 * dpr - sy(vh)) * p,
-    22 * dpr + (h * 0.9 - 22 * dpr) * p, now);
+  const big = Math.min(h * 0.88, 2 * (w - hx) - 4 * dpr);          // sağ kenara taşmasın
+  drawResultHeart(ctx, res, p, hx, sy(vh) + (h / 2 + 2 * dpr - sy(vh)) * p, 22 * dpr + (big - 22 * dpr) * p, now);
   if (!wave.resRaf) wave.resRaf = requestAnimationFrame(() => { wave.resRaf = 0; if (wave.mode === "done") drawWave(); });
 }
 
@@ -786,7 +786,7 @@ function waveResult() {
   return wave.mode === "done" && wave.hasHr && !quick.on && /^\d+$/.test(val) ? val : null;
 }
 
-// Sonuç kalbi: p (0→1) ile çizginin ucundan ortaya gelir; yerleşince ölçülen nabız hızında atar, sayı içinde yazar.
+// Sonuç kalbi: p (0→1) ile çizginin sonunda yerinde büyür; yerleşince ölçülen nabız hızında atar, sayı içinde yazar.
 function drawResultHeart(ctx, val, p, x, y, size, now) {
   if (!HEART_PATH) return;
   const bpm = Number(val), period = 60000 / Math.max(30, Math.min(220, bpm));
