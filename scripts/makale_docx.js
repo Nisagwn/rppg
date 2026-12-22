@@ -209,7 +209,7 @@ const body = [
   P("Yöntem dört adımdan oluşur (Şekil 1): videoda yüz bulunur, derin ağ yüz kırpıntılarından nabız dalgasını kestirir, dalga süzülür ve " +
     "nabız, güç spektrumunun tepesinden okunur. Aynı hat, çevrimdışı değerlendirmede ve tarayıcı uygulamasında kullanılır; iki ortam " +
     "yüz bulma ve zamansal izleme yöntemlerinde ayrılır."),
-  ...figure(FIG("akis"), TAM, "Şekil 1. Yöntemin adımları ve aynı kayıttaki gerçek çıktıları. Girdi 30 saniyelik sentetik yüz videosudur (gerçek ortalama nabız 76,2 BPM); spektrum 10 saniyelik tek bir pencereye aittir."),
+  ...figure(FIG("akis"), TAM, "Şekil 1. Yöntemin adımları ve aynı kayıttaki gerçek çıktıları. Birinci adımdaki yüz yapay zekâyla üretilmiş bir fotoğraftır; diğer adımların girdisi 30 saniyelik sentetik yüz videosudur (gerçek ortalama nabız 76,2 BPM). Spektrum 10 saniyelik tek bir pencereye aittir."),
   H2("2.1. Kuramsal Temel"),
   P("Kameranın k. cilt pikselinde t anında kaydettiği renk vektörü, iki renkli yansıma modeline göre Denklem 1 ile ifade edilir [@wang]:"),
   eq([sub("C", "k"), mr("(t)=I(t)·("), sub("v", "s"), mr("(t)+"), sub("v", "d"), mr("(t))+"), sub("v", "n"), mr("(t)")], 1),
@@ -304,7 +304,7 @@ const body = [
     "genel bilgi niteliğinde bir yorumu gösterilir. Canlı izleme kipi nabzı her saniye günceller. Bu makaledeki uçtan uca test canlı kipte " +
     "yapılmıştır; tek ölçüm kipinin süresi Bölüm 3.4'te kayıtlı videolarla incelenmiştir."),
   ...figure(FIG("mimari"), 580, "Şekil 5. Tarayıcı uygulamasının mimarisi. Altta, örtüşen model pencerelerinin ağırlıkları gösterilmiştir."),
-  ...figure(FIG("ekranlar"), TAM, "Şekil 6. Uygulamanın ekranları (sürüm 22). Testlerin yapıldığı sürüm 20'den sonra canlı kipin ölçüm yöntemi değişmemiştir; sürüm 23'te tek ölçüme erken bitirme, sürüm 24'te durum sorusu eklenmiştir. Girdi, gerçek bir kişi değil, 84 BPM'lik sentetik yüz videosudur."),
+  ...figure(FIG("ekranlar"), TAM, "Şekil 6. Uygulamanın ekranları (sürüm 25). Testlerin yapıldığı sürüm 20'den sonra canlı kipin ölçüm yöntemi değişmemiştir; sürüm 23'te tek ölçüme erken bitirme, sürüm 24'te durum sorusu eklenmiştir. Girdi gerçek bir kişi değildir: yapay zekâyla üretilmiş bir yüz fotoğrafının cildine 84 BPM'lik yapay nabız eklenerek elde edilen videodur. Ekrandaki değerler uygulamanın bu video üzerindeki gerçek çıktılarıdır."),
 
   H2("2.7. Değerlendirme Düzeni ve İstatistiksel Analiz"),
   P("Pencere başına kestirilen nabız ŷᵢ, referans nabız yᵢ ve pencere sayısı N olmak üzere ortalama mutlak hata (MAE), kök ortalama kare " +
