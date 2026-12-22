@@ -3,7 +3,7 @@
 Makalenin açıklayıcı ve bulgu şekilleri -> results/makale/sekil_*.png (gerçek basım boyutunda, 17 cm, 300 dpi)
 
 Kayıtlı CSV'leri ve scripts/sunum_gorselleri.py ile scripts/uygulama_ekranlari.mjs çıktılarını okur; model çalıştırmaz.
-Yüzlerin tamamı sentetiktir.
+Yüz görselleri yapay zekâyla üretilmiş bir fotoğraftandır (scripts/sunum_foto.py); gerçek bir kişi yoktur.
 
     python scripts/makale_gorselleri.py [akis veri ...]     # ad verilmezse hepsi
 """
@@ -86,9 +86,9 @@ def akis():
         yaz(ax, x + w / 2, y - 0.42, t, fontsize=9)
     for x in X[1:]:
         ok(ax, (x - bosluk + 0.03, y + w / 2), (x - 0.03, y + w / 2))
-    resim(fig, os.path.join(SN, "yuz_kutu.png"), X[0], y, w, w)
+    resim(fig, os.path.join(SN, "foto_kutu.png"), X[0], y, w, w)
     ax2 = ic_eksen(fig, X[0] + 0.86, y + 0.04, 0.55, 0.55)
-    ax2.imshow(Image.open(os.path.join(SN, "yuz_72.png")).convert("RGB"))
+    ax2.imshow(Image.open(os.path.join(SN, "foto_72.png")).convert("RGB"))
     ax2.add_patch(Rectangle((0, 0), 1, 1, transform=ax2.transAxes, fill=False, ec="white", lw=2.5))
     for i, (k, c) in ((1, ("ham", GRI)), (2, ("temiz", YESIL))):
         a = ic_eksen(fig, X[i] + 0.08, y + 0.3, w - 0.16, w - 0.6)
@@ -192,7 +192,7 @@ def ag():
     """FactorizePhys: katman boyutları external/MMRPhys FactorizePhys.py'dekiyle aynı."""
     d = pd.read_csv(os.path.join(SN, "boru_dalga.csv"))
     fig, ax = tuval(1.95)
-    yuz = os.path.join(SN, "yuz_72.png")
+    yuz = os.path.join(SN, "foto_72.png")
     for i in range(4, -1, -1):
         resim(fig, yuz, 0.02 + i * 0.07, 0.72 + i * 0.06, 0.78, 0.78)
     yaz(ax, 0.55, 0.42, "161 kare", weight="bold")
@@ -259,11 +259,11 @@ def mimari():
 
 
 def ekranlar():
-    """Uygulamanın dört durumu (sürüm 22), telefon çerçevesinde."""
+    """Uygulamanın dört durumu (sürüm 25), telefon çerçevesinde."""
     fig, ax = tuval(3.62)
     w = 1.5
     h = w * 2
-    for i, (ad, t) in enumerate((("baslangic", "(a) Başlangıç"), ("kayit", "(b) 20 saniyelik ölçüm"), ("sonuc", "(c) Sonuç"), ("canli", "(d) Canlı izleme"))):
+    for i, (ad, t) in enumerate((("baslangic", "(a) Başlangıç"), ("kayit", "(b) Ölçüm sürerken"), ("sonuc", "(c) Sonuç"), ("canli", "(d) Canlı izleme"))):
         x = 0.05 + i * (W - 0.1 - w - 0.1) / 3
         ax.add_patch(FancyBboxPatch((x + 0.05, 0.35), w, h + 0.1, boxstyle="round,pad=0.05,rounding_size=0.14", fc="#0A0D0D", ec=GRI, lw=1))
         resim(fig, os.path.join(MK, f"ekran_{ad}.png"), x + 0.05, 0.4, w, h)
