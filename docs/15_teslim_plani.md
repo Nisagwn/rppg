@@ -8,6 +8,7 @@
 |---|---|---|
 | Makale (PDF) | `docs/makale.pdf` (kaynağı `docs/makale.docx`) | Hazır: 16 sayfa, 12 şekil, 6 tablo, İngilizce özet. Yazar bilgisi ve kaynakça kontrol edilecek |
 | Sunum | `docs/sunum.pptx` | Hazır: 10 ana slayt (4 dk 25 sn) + sorular için 5 ek slayt, konuşma metni notlarda. Prova yapılacak |
+| Demo videosu | `docs/demo_video.mp4` (`scripts/demo_video.py`) | Gerçek kayıt bekleniyor |
 | Kod | `rppg_kod.zip` (`python scripts/teslim_paketi.py`) | Hazır |
 
 ## Görseller
@@ -35,7 +36,8 @@ ekran görüntüsü olarak sunulmaz.
 3. [ ] Hocanın sitesindeki teslim şartlarına bak: tarih, dosya adı, sayfa sınırı.
 4. [ ] Sunumu süre tutarak en az üç kez prova et; hedef 4 dakika 30 saniye.
 5. [ ] Canlı denemeyi sunumda kullanılacak telefonla ve mümkünse aynı sınıfta dene.
-6. [ ] Yedek olarak telefonda 20 saniyelik bir ekran kaydı al.
+6. [ ] Yedek demo videosu: gerçek ölçümü kesmeden kaydet, oksimetre fotoğrafıyla birleştir:
+   `python scripts/demo_video.py --video kayit.mp4 --oksimetre oks.jpg --uygulama 72 --oks 73` → `docs/demo_video.mp4`
 7. [ ] Düzeltmelerden sonra PDF'i ve kod paketini yeniden üret, sonra teslim et.
 
 ## Sunum akışı
