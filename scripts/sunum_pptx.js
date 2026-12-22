@@ -1,4 +1,4 @@
-// 5 dakikalık canlı sunumu üretir: docs/sunum.pptx (11 ana slayt + sorular için 6 ek slayt)
+// 5 dakikalık canlı sunumu üretir: docs/sunum.pptx (11 ana slayt + sorular için 6 ek slayt; ek slaytların başında soru yazar)
 // Sayılar results/makale/ altındaki CSV'lerden ve makaledeki Tablo 3'ten gelir. Konuşma metni slayt notlarındadır.
 // Renkler uygulamanın arayüzüyle aynıdır: siyah zemin, kırmızı vurgu (mobile/style.css).
 //
@@ -55,13 +55,16 @@ pres.defineSlideMaster({ title: "KAPAK", background: { color: BG }, objects: [
   ph("body", "body", 0.8, 4.75, 4.9, 1.6, { fontSize: 18, color: C.accent6, align: "left", valign: "top" })] });
 pres.defineSlideMaster({ title: "ICERIK", background: { color: BG }, objects: [baslik(C.text2)], slideNumber: no(C.accent4) });
 pres.defineSlideMaster({ title: "KOYU", background: { color: KOYU_KIRMIZI }, objects: [baslik(C.background1)], slideNumber: no(C.accent3) });
-pres.defineSlideMaster({ title: "EK", background: { color: BG }, objects: [baslik(C.text2),
+pres.defineSlideMaster({ title: "EK", background: { color: BG }, objects: [ph("title", "title", 0.7, 0.72, 11.9, 0.72, { fontSize: 32, bold: true, color: C.text2, align: "left", valign: "middle" }),
   { text: { text: "Ek: sorular için", options: { x: 0.7, y: 6.98, w: 3, h: 0.3, margin: 0, fontSize: 12, color: C.accent4 } } }], slideNumber: no(C.accent4) });
 
 const T = (s, text, x, y, w, h, o = {}) => s.addText(text, { isTextBox: true, margin: 0, x, y, w, h, valign: "top", color: C.text1, fontSize: 18, ...o });
 let bolum = "Sunum";
 pres.addSection({ title: bolum });
 const add = (masterName, title) => { const s = pres.addSlide({ masterName, sectionTitle: bolum }); s.addText(title, { placeholder: "title" }); return s; };
+// Ek slayt: en üstte hangi soruya cevap olduğu yazar
+const ek = (soru, title) => { const s = add("EK", title); s.addText([{ text: "Soru: ", options: { bold: true, color: C.accent1 } }, { text: `“${soru}”`, options: { color: C.accent2 } }],
+  { isTextBox: true, margin: 0, x: 0.7, y: 0.28, w: 11.9, h: 0.42, fontSize: 20, valign: "middle", objectName: "Soru" }); return s; };
 const kutu = (s, x, y, w, h, color, objectName) => s.addShape(S.roundRect, { x, y, w, h, rectRadius: 0.12, fill: { color }, objectName });
 const cizgi = (s, x, y, w, h, color, o = {}) => s.addShape(S.line, { x, y, w, h, line: { color, width: 2, ...o }, objectName: "Çizgi" });
 const ok = (s, x, y, color, w = 0.36, shape = S.rightArrow, h = 0.36) => s.addShape(shape, { x, y, w, h, fill: { color }, objectName: "Ok" });
@@ -149,38 +152,64 @@ s.addImage({ path: G("kisiler.png"), x: 0.7, y: 1.6, w: 7.4, h: 7.4 * 17 * 1.35 
 kutu(s, 8.6, 4.6, 4.1, 1.75, C.background2, "Test zemini");
 s.addImage({ path: G("test_kisileri.png"), x: 8.9, y: 4.82, w: 3.5, h: 3.5 * 1.35 / 18, altText: "18 test kişisi", objectName: "Test kişileri" });
 ikili(s, "18 test kişisi ayrı tutuldu", "Eğitimde hiç kullanılmadılar", 8.9, 5.3, 3.6, 0.9, { h: { fontSize: 18, color: C.text2 }, t: { fontSize: 18 } });
-s.addNotes("[1:05–1:25]\nAğ hazır bir modeldi; ben onu üç açık veri setiyle yeniden eğittim. Buradaki her simge bir kişi: toplam 634 kişi, yaklaşık 39 saat video. En önemlisi, sağdaki 18 test kişisi eğitimde hiç yer almadı. Yani sonuçlar modelin daha önce görmediği kişilerden geliyor.\n(Sorulursa: 634 kişinin yaklaşık yüzde 10'u doğrulama için ayrıldı.)");
+s.addNotes("[1:10–1:25]\nAğ hazır bir modeldi; ben onu üç açık veri setiyle yeniden eğittim. Buradaki her simge bir kişi: toplam 634 kişi, yaklaşık 39 saat video. En önemlisi, sağdaki 18 test kişisi eğitimde hiç yer almadı. Yani sonuçlar modelin daha önce görmediği kişilerden geliyor.\n(Sorulursa: 634 kişinin yaklaşık yüzde 10'u doğrulama için ayrıldı.)");
 
-// 5 ------------------------------------------------------------------ iki eğitim yolu
-s = add("ICERIK", "İki yol denedim: ince ayar ve sıfırdan eğitim");
-[["İnce ayar", "Hazır modelden (PURE'da eğitilmiş) başladım", "634 kişi · MCD, UBFC, PURE · uygulamadaki model", C.accent1],
- ["Sıfırdan eğitim", "Hazır ağırlık yok: rastgele başladım", "712 kişi · VIPL-HR de eklendi · 143 epoch", C.accent2]].forEach(([h, t, u, c], i) => {
-  const y = 1.6 + i * 2.05;
-  kutu(s, 0.7, y, 4.9, 1.8, C.background2, `${h} zemini`);
-  s.addShape(S.rect, { x: 0.7, y: y + 0.2, w: 0.09, h: 1.4, fill: { color: c }, objectName: `${h} rengi` });
-  T(s, [{ text: h, options: { bold: true, fontSize: 24, color: c, breakLine: true } }, { text: t, options: { fontSize: 18, breakLine: true } },
-    { text: u, options: { fontSize: 15, color: C.accent4 } }], 1.05, y + 0.2, 4.4, 1.5, { paraSpaceAfter: 4 });
+// 5 ------------------------------------------------------------------ parmak sensörü ve yüz
+s = add("ICERIK", "Doğru cevabı parmaktaki sensör veriyor");
+s.addText([{ text: "♥", options: { fontSize: 30, breakLine: true } }, { text: "Kalp", options: { fontSize: 16, bold: true } }],
+  { shape: S.ellipse, x: 3.5, y: 1.5, w: 1.3, h: 1.3, margin: 0, align: "center", valign: "middle", color: C.background1, fill: { color: C.accent1 }, objectName: "Kalp" });
+s.addShape(S.line, { x: 2.3, y: 2.55, w: 1.25, h: 0.75, flipH: true, line: { color: C.accent1, width: 2.5, endArrowType: "triangle" }, objectName: "Ok yüze" });
+s.addShape(S.line, { x: 4.75, y: 2.55, w: 1.25, h: 0.75, line: { color: C.accent1, width: 2.5, endArrowType: "triangle" }, objectName: "Ok parmağa" });
+T(s, "her atımda kan pompalar", 0.7, 1.9, 2.7, 0.35, { fontSize: 14, color: C.accent4, align: "right" });
+const TD = csv(G("tipik_dalga.csv")), tdT = TD.map((r) => String(Math.round(+r.t)));
+[["Yüz", "kamera, temassız", "Cilt rengi atımla gidip gelir", "yuz", ACIK, 0.7], ["Parmak", "nabız oksimetresi, temaslı", "Geçen ışık atımla azalıp artar", "parmak", C.accent1, 4.4]].forEach(([h, a, t, k, c, x]) => {
+  kutu(s, x, 3.4, 3.4, 3.05, C.background2, `${h} zemini`);
+  if (k === "yuz") s.addImage({ path: G("foto_72.png"), x: x + 0.2, y: 3.6, w: 0.85, h: 0.85, altText: "Yüz kırpıntısı", objectName: "Yüz" });
+  else s.addText("PPG", { shape: S.ellipse, x: x + 0.2, y: 3.6, w: 0.85, h: 0.85, margin: 0, align: "center", valign: "middle", fontSize: 16, bold: true, color: C.background1, fill: { color: "7F1D1D" }, objectName: "Parmak" });
+  ikili(s, h, a, x + 1.2, 3.6, 2.1, 0.85, { h: { fontSize: 22, color: C.text2 }, t: { fontSize: 14, color: C.accent4 } });
+  dalga(s, [[h, TD.map((r) => +r[k])]], tdT, x + 0.1, 4.55, 3.2, 1.3, [c], { valAxisMinVal: -3, valAxisMaxVal: 3, altText: `${h}: aynı kayıttan nabız dalgası` });
+  T(s, t, x + 0.2, 5.9, 3.0, 0.4, { fontSize: 15, color: C.accent6 });
 });
-const YOL = [["Hazır model", HAZIR, "accent3"], ["Sıfırdan eğitim", "FactorizePhys, sıfırdan", "accent2"], ["İnce ayar", "Bu çalışma", "accent1"]];
+[["Sensör nasıl ölçer?", "Parmağa ışık tutar. Her atımda damar kanla dolar ve ışığı daha çok emer; geçen ışığın iniş çıkışı nabız dalgasıdır (PPG)."],
+ ["Yüzle bağlantısı", "Aynı atım kanı yüze de gönderir, cilt rengi aynı ritimde değişir. Kamera bunu dokunmadan ölçer: uzaktan PPG."],
+ ["Eğitimde ve testte", "Videolar sensörle aynı anda kaydedildi. Model yüzden parmaktaki dalgayı üretmeyi öğrenir; hatayı sensörün nabzına göre ölçüyoruz."]].forEach(([h, t], i) =>
+  ikili(s, h, t, 8.3, 1.5 + i * 1.62, 4.4, 1.5, { h: { fontSize: 20 }, t: { fontSize: 16 } }));
+T(s, "Kan parmağa yüzden biraz geç varır, dalga şekli de farklıdır; ama atım sayısı aynıdır. Dalgalar aynı telefon kaydından.", 0.7, 6.6, 12, 0.3, { fontSize: 14, color: C.accent4 });
+s.addNotes("[1:25–1:50]\nModelin doğru cevabı nereden öğrendiğini anlatayım. Parmağa takılan nabız oksimetresi parmağa ışık tutuyor; her kalp atışında damar kanla doluyor, ışığı daha çok emiyor ve geçen ışık azalıyor. Bu iniş çıkış nabız dalgası. Aynı kalp atışı kanı yüze de gönderiyor, cildin rengi aynı ritimde değişiyor; kamera bunu dokunmadan görüyor. Veri setlerinde yüz videosu ile parmak sensörü aynı anda kaydedildi. Model yüz videosundan parmaktaki dalgayı üretmeyi öğreniyor; testte de bulduğu nabzı sensörün nabzıyla karşılaştırıyoruz.\n(Sorulursa: kan parmağa yüzden birkaç yüz milisaniye geç ulaşır, bu yüzden dalgalar birebir çakışmaz; nabız sayısı ise aynıdır. Bir veri setinde etiket zamanının kayık olduğunu da bu yüzden fark ettim, ek slayt 15.)");
+
+// 6 ------------------------------------------------------------------ eğitimler: en iyi iki sonuç
+s = add("ICERIK", "20'ye yakın eğitim denedim: en iyi ikisi");
+kutu(s, 0.7, 1.5, 4.9, 1.6, C.background2, "Denenenler zemini");
+T(s, [{ text: "Neleri denedim?", options: { bold: true, fontSize: 20, color: C.text2, breakLine: true } },
+  ...[["3 ağ", "FactorizePhys, MMRPhys, FacePhys"], ["9 veri seti", "MCD, UBFC, PURE, VIPL-HR, …"], ["2 başlangıç", "hazır ağırlık ya da sıfırdan"]].map(([a, b], i) =>
+    ({ text: `${a}: ${b}`, options: { fontSize: 15, bullet: true, breakLine: i < 2 } }))], 0.95, 1.62, 4.5, 1.4, { paraSpaceAfter: 2 });
+[["En iyi ince ayar", "Hazır modelden · 634 kişi · uygulamadaki model", C.accent1],
+ ["En iyi sıfırdan eğitim", "Rastgele başlangıç · 712 kişi, VIPL-HR dahil", C.accent2]].forEach(([h, u, c], i) => {
+  const y = 3.35 + i * 1.25;
+  kutu(s, 0.7, y, 4.9, 1.0, C.background2, `${h} zemini`);
+  s.addShape(S.rect, { x: 0.7, y: y + 0.15, w: 0.09, h: 0.7, fill: { color: c }, objectName: `${h} rengi` });
+  T(s, [{ text: h, options: { bold: true, fontSize: 20, color: c, breakLine: true } }, { text: u, options: { fontSize: 15, color: C.accent6 } }], 1.05, y + 0.14, 4.4, 0.9);
+});
+const YOL = [["Hazır model", HAZIR, "accent3"], ["En iyi sıfırdan", "FactorizePhys, sıfırdan", "accent2"], ["En iyi ince ayar", "Bu çalışma", "accent1"]];
 s.addChart(pres.charts.BAR, YOL.map(([name, k]) => ({ name, labels: ["Önden kamera", "Telefon ve yan kamera"], values: [maeOf(ANA, k), maeOf(TEL, k)] })),
   { ...YAZI(), ...BASLIK("Ortalama hata (atım/dakika), test kişileri"), x: 6.0, y: 1.5, w: 6.8, h: 4.3, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60,
     chartColors: YOL.map((r) => THEME.colors[r[2]]),
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 8.5,
-    showLegend: true, legendPos: "b", catAxisLabelFontSize: 18, altText: "Hazır model, sıfırdan eğitim ve ince ayarın iki testteki ortalama hatası" });
+    showLegend: true, legendPos: "b", catAxisLabelFontSize: 18, altText: "Hazır model ile en iyi sıfırdan eğitim ve en iyi ince ayarın iki testteki ortalama hatası" });
 kutu(s, 0.7, 5.85, 12.0, 0.95, PANEL_KIRMIZI, "Mesaj zemini");
-T(s, [{ text: "İki model de hazır modelden çok daha iyi. ", options: { bold: true, color: C.background1 } },
+T(s, [{ text: "İkisi de hazır modelden çok daha iyi. ", options: { bold: true, color: C.background1 } },
   { text: `Aralarındaki fark anlamlı değil (p = 0,32): kazancı hazır ağırlık değil, telefona benzer görüntülerle eğitmek sağlıyor.`, options: { color: C.accent6 } }],
   1.0, 5.85, 11.5, 0.95, { valign: "middle", fontSize: 18 });
-s.addNotes(`[1:25–1:55]\nModeli iki yoldan eğittim. Birincisi ince ayar: hazır bir modelden başlayıp bizim veriyle yeniden eğittim; uygulamadaki model bu. İkincisi sıfırdan eğitim: hiçbir hazır ağırlık kullanmadan, rastgele başlayan aynı ağı bütün veriyle eğittim. Sağdaki grafikte gri hazır model, açık kırmızı sıfırdan, kırmızı ince ayar. Telefonda hazır model ${tr(maeOf(TEL, HAZIR))} atım yanılıyor; sıfırdan eğittiğimiz model ${tr(maeOf(TEL, "FactorizePhys, sıfırdan"))}, ince ayar ${tr(maeOf(TEL, "Bu çalışma"))}. Yani asıl farkı yaratan, modeli telefona benzer görüntülerle eğitmek.\n(Sorulursa: sıfırdan eğitimde VIPL-HR de vardı, öğrenme oranı 10 kat yüksekti, Kaggle'da tek oturumda 143 epoch sürdü. İki model arasındaki fark kişi düzeyinde anlamlı değil, Holm düzeltmeli p = 0,32.)`);
+s.addNotes(`[1:50–2:15]\nTek bir eğitim yapmadım: üç farklı ağ, dokuz veri seti, hazır ağırlıktan ya da sıfırdan başlayarak 20'ye yakın eğitim denedim. Burada her yolun en iyisini karşılaştırıyorum. İnce ayar: hazır bir modelden başlayıp üç veri setiyle yeniden eğittim; uygulamadaki model bu. Sıfırdan eğitim: hiçbir hazır ağırlık kullanmadan, aynı ağı rastgele başlatıp eğittim. Grafikte gri hazır model, açık kırmızı sıfırdan, kırmızı ince ayar. Telefonda hazır model ${tr(maeOf(TEL, HAZIR))} atım yanılıyor; sıfırdan eğitilen ${tr(maeOf(TEL, "FactorizePhys, sıfırdan"))}, ince ayarlı ${tr(maeOf(TEL, "Bu çalışma"))}. Asıl farkı yaratan, modeli telefona benzer görüntülerle eğitmek.\n(Sorulursa: denenenler arasında MMRPhys sıfırdan, FacePhys ince ayarı, veri ekleme ve yeni eğitim teknikleri var; bir kısmı işe yaramadı, araştırma günlüğünde. Sıfırdan eğitimde VIPL-HR de vardı, öğrenme oranı 10 kat yüksekti, Kaggle'da 143 epoch sürdü. İki model arasındaki fark kişi düzeyinde anlamlı değil, Holm düzeltmeli p = 0,32.)`);
 
-// 6 ------------------------------------------------------------------ sonuç
+// 7 ------------------------------------------------------------------ sonuç
 s = add("ICERIK", "İnce ayar, telefondaki hatayı 7,5'ten 1,6'ya indirdi");
 const TESTLER = ["Önden kamera", "Telefon ve yan kamera"];
 const ES = csv(M("tablo_eslesmis_test_kamera_tur5.csv"));
-if (ES.length !== 28 || ES.some((r) => +r.b >= +r.a)) throw new Error("slayt 6 metni veriyle uyuşmuyor");
+if (ES.length !== 28 || ES.some((r) => +r.b >= +r.a)) throw new Error("slayt 7 metni veriyle uyuşmuyor");
 s.addChart(pres.charts.LINE, ES.map((r) => ({ name: r.video.includes("USB") ? "Yan kamera" : "Telefon", labels: ["Hazır model", "İnce ayarlı model"], values: [+r.a, +r.b] })),
   { ...YAZI(), ...BASLIK("Her çizgi bir kayıt: ortalama hata (atım/dakika)"), x: 0.5, y: 1.5, w: 7.6, h: 5.4, catAxisLabelFontSize: 18, chartColors: ES.map((r) => THEME.colors[r.video.includes("USB") ? "accent2" : "accent1"]), lineSize: 2.25, lineDataSymbol: "circle", lineDataSymbolSize: 8,
-    valAxisMinVal: 0, valAxisMaxVal: 25, valAxisMajorUnit: 5, valGridLine: { color: IZGARA, size: 0.75 }, showLegend: false, altText: "28 telefon ve yan kamera kaydının hatası: hazır modelden bizim modele geçince hepsinde azalıyor" });
+    valAxisMinVal: 0, valAxisMaxVal: 25, valAxisMajorUnit: 5, valGridLine: { color: IZGARA, size: 0.75 }, showLegend: false, altText: "28 telefon ve yan kamera kaydının hatası: hazır modelden ince ayarlı modele geçince hepsinde azalıyor" });
 kutu(s, 8.6, 1.6, 4.1, 2.75, PANEL_KIRMIZI, "Sonuç zemini");
 T(s, "28 kaydın ortalaması", 8.9, 1.82, 3.6, 0.35, { fontSize: 18, color: C.accent6 });
 T(s, tr(maeOf(TEL, HAZIR)), 8.9, 2.35, 1.3, 1.0, { fontSize: 40, bold: true, color: C.accent3, valign: "middle" });
@@ -192,19 +221,20 @@ T(s, "Hata 28 kaydın hepsinde azaldı", 8.9, 3.6, 3.6, 0.45, { color: C.backgro
   T(s, t, 9.05 + i * 1.6, 4.64, 1.5, 0.4, { valign: "middle" });
 });
 ikili(s, `Önden kamerada ${tr(maeOf(ANA, HAZIR))} → ${tr(mae(ANA))}`, "Kazanç daha küçük; test 18 kişi, telefonda 10 kişi", 8.7, 5.35, 4.0, 1.1);
-s.addNotes("[1:55–2:20]\nİnce ayarlı modelin ayrıntısı bu. Her çizgi bir kayıt; solda hazır modelin hatası, sağda bizim eğittiğimiz modelinki. Çizgilerin hepsi aşağı iniyor. Ortalama hata 7,5 atımdan 1,64'e düşüyor. Kazancı sağlayan, modeli telefona benzer görüntülerle eğitmek oldu.\n(Sorulursa: klasik yöntem POS aynı testte 15,63 atım yanılıyor. Kişi düzeyinde %95 güven aralığı önden 0,69–1,91, telefonda 1,06–2,46. Telefondaki fark anlamlı, düzeltilmiş p = 0,023; önden testte hazır modele göre fark kişi düzeyinde anlamlı değil.)");
+s.addNotes("[2:15–2:35]\nİnce ayarlı modelin ayrıntısı bu. Her çizgi bir kayıt; solda hazır modelin hatası, sağda ince ayarlı modelinki. Çizgilerin hepsi aşağı iniyor. Ortalama hata 7,5 atımdan 1,64'e düşüyor. Kazancı sağlayan, modeli telefona benzer görüntülerle eğitmek oldu.\n(Sorulursa: klasik yöntem POS aynı testte 15,63 atım yanılıyor. Kişi düzeyinde %95 güven aralığı önden 0,69–1,91, telefonda 1,06–2,46. Telefondaki fark anlamlı, düzeltilmiş p = 0,023; önden testte hazır modele göre fark kişi düzeyinde anlamlı değil.)");
 
-// 7 ------------------------------------------------------------------ uygulama nasıl çalışıyor
+// 8 ------------------------------------------------------------------ uygulama nasıl çalışıyor
 s = add("ICERIK", "Uygulama nasıl çalışıyor?");
 const AKIS = [["Kamera", "Saniyede 30 kare; ön ya da arka kamera"], ["Yüzü bul", "pico, bulamazsa YuNet; 4 karede bir"],
   ["Kırp", "Yüz kutusu × 1,5 → 72 × 72 piksel"], ["Model", "161 kareden 160 örneklik nabız dalgası (ONNX)"],
-  ["Birleştir", "Üst üste binen pencereler, ortası ağır basar"], ["Süz ve say", "42–210 atım dışı atılır; spektrumun tepesi"],
-  ["Sonuç", "Sinyal iyiyse 12–15 s'de, en geç 20 s'de biter"]];
+  ["Birleştir", "Üst üste binen pencereler, ortası ağır basar"], ["Süz", "Dakikada 42–210 atım dışı atılır"],
+  ["Nabız (BPM)", "Spektrumun tepesi; 12–15 s'de, en geç 20 s'de"]];
 const AX = [0.7, 3.8, 6.9, 10.0], AW2 = 2.7, AH = 1.75, AY = [1.55, 3.85];
 const yer = (i) => (i < 4 ? [AX[i], AY[0]] : [AX[6 - i + 1], AY[1]]);    // yılan düzeni: üst satır sağa, alt satır sola
 AKIS.forEach(([h, t], i) => {
   const [x, y] = yer(i), ana = i === 3;
   kutu(s, x, y, AW2, AH, ana ? C.accent1 : C.background2, `${h} zemini`);
+  if (i === 6) s.addShape(S.roundRect, { x, y, w: AW2, h: AH, rectRadius: 0.12, fill: { color: BG, transparency: 100 }, line: { color: C.accent1, width: 2.5 }, objectName: "Sonuç çerçevesi" });
   s.addText(String(i + 1), { shape: S.ellipse, x: x + 0.18, y: y + 0.18, w: 0.46, h: 0.46, margin: 0, align: "center", valign: "middle", bold: true, fontSize: 16,
     color: ana ? C.accent1 : C.background1, fill: { color: ana ? C.background1 : C.accent1 }, objectName: `Adım ${i + 1}` });
   T(s, h, x + 0.76, y + 0.18, AW2 - 0.9, 0.46, { bold: true, fontSize: 20, color: C.background1, valign: "middle" });
@@ -220,14 +250,14 @@ T(s, [{ text: "Atımlar → HRV, stres", options: { bold: true, fontSize: 18, co
 ok(s, AX[1] - 0.36, AY[1] + AH / 2 - 0.18, C.accent5, 0.3, S.leftArrow);
 [["Kurulum yok", "web uygulaması, internetsiz de açılır"], ["Görüntü telefondan çıkmaz", "her şey cihazda hesaplanır"], ["Model 252 KB", "yaklaşık 52 bin parametre"]].forEach(([h, t], i) =>
   ikili(s, h, t, 0.7 + i * 4.1, 6.0, 3.9, 0.9, { h: { fontSize: 18 }, t: { fontSize: 15, color: C.accent4 } }));
-s.addNotes("[2:20–2:55]\nUygulama telefonun tarayıcısında çalışıyor, kurulum gerekmiyor. Kamera saniyede 30 kare veriyor. Önce yüzü buluyoruz; hızlı bir dedektör bulamazsa küçük bir sinir ağı devreye giriyor. Yüzü 72'ye 72 piksele küçültüyoruz, eğitimdeki gibi. Model ayrı bir iş parçacığında, 161 karelik pencerelerden nabız dalgasını çıkarıyor; pencereler üst üste biniyor ve birleştiriliyor. Sonra insan nabzı olamayacak frekansları atıp spektrumun tepesini okuyoruz. Sinyal iyiyse ölçüm 12–15 saniyede kendisi bitiyor. Ayrıca dalgadaki atımların arasındaki süreden HRV ve kaba bir stres tahmini çıkarıyoruz; bunlar deneysel.\n(Sorulursa: tek kötü pencere sonucu sıçratmasın diye spektrumlar bir takip süzgecinden geçiyor. Erken bitirme şartı: en az 12 s, sinyal-gürültü oranı 3 dB üstü, art arda iki tahmin farkı en fazla 2 atım.)");
+s.addNotes("[2:35–3:10]\nUygulama telefonun tarayıcısında çalışıyor, kurulum gerekmiyor. Kamera saniyede 30 kare veriyor. Önce yüzü buluyoruz; hızlı bir dedektör bulamazsa küçük bir sinir ağı devreye giriyor. Yüzü 72'ye 72 piksele küçültüyoruz, eğitimdeki gibi. Model ayrı bir iş parçacığında, 161 karelik pencerelerden nabız dalgasını çıkarıyor; pencereler üst üste biniyor ve birleştiriliyor. Sonra insan nabzı olamayacak frekansları atıyoruz; spektrumun tepesi nabzı, yani dakikadaki atım sayısını veriyor. Asıl çıktı bu. Sinyal iyiyse ölçüm 12–15 saniyede kendisi bitiyor. Yan çıktı olarak dalgadaki atımların arasındaki süreden HRV ve kaba bir stres tahmini çıkarıyoruz; bunlar deneysel.\n(Sorulursa: tek kötü pencere sonucu sıçratmasın diye spektrumlar bir takip süzgecinden geçiyor. Erken bitirme şartı: en az 12 s, sinyal-gürültü oranı 3 dB üstü, art arda iki tahmin farkı en fazla 2 atım.)");
 
-// 8 ------------------------------------------------------------------ ekranda neler var
+// 9 ------------------------------------------------------------------ ekranda neler var
 s = add("ICERIK", "Ekranda neler var?");
 const TX = 5.2, TY = 1.5, TH = 5.5, TW = telefon(s, TX, TY, TH);
 const ekY = (p) => TY + 0.1 + p / 780 * (TH - 0.2);
 // [başlık, açıklama, ekrandaki y pikseli, sağ tarafta mı, hedefin x pikseli] (390 × 780 ekran, sürüm 35)
-[["Yüz kutusu", "modelin baktığı bölge", 72, 0, 113], ["Nabız", "dakikadaki atım sayısı", 272, 0, 30], ["HRV", "atımlar arası değişim, deneysel", 418, 0, 30],
+[["Yüz kutusu", "modelin baktığı bölge", 72, 0, 113], ["Nabız (BPM)", "dakikadaki atım sayısı", 272, 0, 30], ["HRV", "atımlar arası değişim, deneysel", 418, 0, 30],
  ["Nabız geçmişi", "ölçüm boyunca", 622, 0, 40], ["Kayan dalga", "her atımda kalp bir kez atar", 262, 1, 328], ["Stres ve sinyal", "tahmini stres, ölçüm kalitesi", 432, 1, 300]].forEach(([h, t, py, sag, px]) => {
   const y = ekY(py), hx = TX + 0.1 + px / 390 * (TW - 0.2), x0 = sag ? hx : 3.95, x1 = sag ? 9.35 : hx;
   cizgi(s, x0, y, x1 - x0, 0, C.accent1, sag ? { beginArrowType: "oval" } : { endArrowType: "oval" });
@@ -236,27 +266,7 @@ const ekY = (p) => TY + 0.1 + p / 780 * (TH - 0.2);
 kutu(s, 9.0, 1.5, 3.7, 1.4, C.background2, "Kip zemini");
 T(s, [{ text: "Nabzımı ölç", options: { bold: true, color: C.accent1 } }, { text: "  tek sonuç, ~15 s", options: { breakLine: true } },
   { text: "Canlı izle", options: { bold: true, color: C.accent1 } }, { text: "  siz durdurana kadar", options: {} }], 9.2, 1.5, 3.4, 1.4, { fontSize: 17, valign: "middle", paraSpaceAfter: 6 });
-s.addNotes("[2:55–3:15]\nEkranda nabzı büyük sayıyla görüyoruz. Yanında dalga kayıyor; dalgada bulunan her atımda kalp bir kez atıyor, yani bu bir süs değil, ölçülen atımlar. Altta HRV, stres tahmini ve sinyal kalitesi var. İki kip var: tek ölçüm yaklaşık 15 saniyede biter, canlı izleme siz durdurana kadar sürer.\n(Sorulursa: ekrandaki yüz yapay zekâyla üretilmiş bir fotoğraf; nabzı videoya yapay olarak ekledim, uygulama onu gerçekten ölçtü. Düzenli yapay nabızda HRV sıfır olmalı, uygulama 20–40 ms gösteriyor; bu kameranın gürültü tabanı, o yüzden HRV deneysel.)");
-
-// 9 ------------------------------------------------------------------ gecikme
-s = add("ICERIK", "Uygulamadaki hatanın bir nedeni gecikmeydi");
-const ZX = (t) => 1.0 + (t + 14) * 0.79;                  // zaman (s, şimdi = 0) -> inç
-const blok = (metin, a, b, color, objectName) => s.addText(metin, { shape: S.roundRect, rectRadius: 0.08, x: ZX(a), y: 2.25, w: ZX(b) - ZX(a) - 0.05, h: 0.8, margin: 0, align: "center", valign: "middle", fontSize: 20, bold: true, color: C.background1, fill: { color }, objectName });
-cizgi(s, ZX(-14), 3.35, ZX(0.6) - ZX(-14), 0, C.accent4, { endArrowType: "triangle" });
-blok("Sayının hesaplandığı 10 saniyelik dalga", -12.2, -2.2, C.accent1, "10 saniyelik pencere");
-blok("2,2 s", -2.2, 0, "7F1D1D", "Gecikme");
-T(s, "Sayının ekranda göründüğü an", ZX(0) - 4.5, 1.65, 4.5, 0.4, { fontSize: 16, bold: true, align: "right", color: C.accent2 });
-cizgi(s, ZX(0), 2.1, 0, 1.35, C.accent2, { dashType: "dash" });
-[-12, -10, -8, -6, -4, -2, 0].forEach((t) => T(s, t ? `${t} s`.replace("-", "−") : "şimdi", ZX(t) - 0.5, 3.5, 1, 0.3, { fontSize: 14, align: "center", color: C.accent4 }));
-[[LAG[0].MAE, "Şu anki nabızla karşılaştırınca", C.background2, C.accent4, C.text1], [ST[UYG].MAE_video, "Ait olduğu anla karşılaştırınca", C.accent1, C.background1, C.background1], [1.72, "Aynı model, uygulama dışında", C.background2, C.accent1, C.text1]].forEach(([v, t, z, c, ct], i) => {
-  const x = 0.7 + i * 4.13;
-  kutu(s, x, 4.25, 3.64, 2.0, z, `Sonuç ${i + 1}`);
-  T(s, tr(+v), x, 4.4, 3.64, 1.05, { fontSize: 60, bold: true, color: c, align: "center", valign: "middle" });
-  T(s, t, x + 0.1, 5.55, 3.44, 0.4, { color: ct, align: "center" });
-});
-ok(s, 4.4, 5.07, C.accent1);
-T(s, "Ortalama hata, atım/dakika; 60 video kesiti", 0.7, 6.45, 8, 0.35, { fontSize: 16, color: C.accent4 });
-s.addNotes("[3:15–3:40]\nUygulama ilk ölçümde, aynı modelden çok daha kötü görünüyordu. Önemli bir neden buldum: ekrandaki sayı yaklaşık iki saniye önce biten bir dalgaya aitti, ben ise onu şu anki nabızla karşılaştırıyordum. Doğru anla eşleştirince hata 2,89'dan 1,78'e indi; modelin kendi hatası da 1,72. Demek ki gerçek zamanlı sistemde her sonucun hangi ana ait olduğunu kaydetmek gerekiyor.\n(Sorulursa: test bilgisayarda, kayıtlı 60 video kesitiyle yapıldı. İlk ölçüm 4,28'di; ayrıntı slayt 16'da.)");
+s.addNotes("[3:10–3:30]\nEkranda nabzı büyük sayıyla görüyoruz. Yanında dalga kayıyor; dalgada bulunan her atımda kalp bir kez atıyor, yani bu bir süs değil, ölçülen atımlar. Altta HRV, stres tahmini ve sinyal kalitesi var. İki kip var: tek ölçüm yaklaşık 15 saniyede biter, canlı izleme siz durdurana kadar sürer.\n(Sorulursa: ekrandaki yüz yapay zekâyla üretilmiş bir fotoğraf; nabzı videoya yapay olarak ekledim, uygulama onu gerçekten ölçtü. Düzenli yapay nabızda HRV sıfır olmalı, uygulama 20–40 ms gösteriyor; bu kameranın gürültü tabanı, o yüzden HRV deneysel.)");
 
 // 10 ----------------------------------------------------------------- sınırlar
 s = add("ICERIK", "Kalan hata birkaç kişide toplanıyor");
@@ -266,7 +276,7 @@ const ort = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 const KK = csv(M("tablo_kisi_kamera.csv"));               // kişi × kamera, ortalama hataya göre sıralı
 const KISI = Object.values(kg).map((v) => ort(Object.values(v).map(ort))).sort((a, b) => a - b);
 if (KK.some((r, i) => Math.abs(+r.ort - KISI[i]) > 0.01)) throw new Error("tablo_kisi_kamera.csv eski");
-if (KISI.filter((v) => v < 1.3).length !== 7 || KISI.length !== 10) throw new Error("slayt 9 metni veriyle uyuşmuyor");
+if (KISI.filter((v) => v < 1.3).length !== 7 || KISI.length !== 10) throw new Error("slayt 10 metni veriyle uyuşmuyor");
 const KX = (i) => 1.95 + i * 0.66, KW = 0.6, TABAN = 4.35;
 T(s, "Kişi başına ortalama hata (atım/dakika), uygulama testi", 0.7, 1.45, 7.9, 0.35, { fontSize: 16 });
 KISI.forEach((v, i) => {
@@ -290,7 +300,7 @@ T(s, "Kutular: aynı kişinin her kameradaki hatası", 0.7, 6.6, 7.9, 0.3, { fon
 kutu(s, 8.95, 4.5, 3.75, 1.95, C.background2, "Gözlem zemini");
 T(s, [{ text: "Telefon ve yan kayıtlarında", options: { bold: true, fontSize: 18, color: C.text2, breakLine: true } },
   ...["baş kameraya dönük değil", "saç yanağı kısmen örtüyor", "el bazen yüze değiyor"].map((t, i) => ({ text: t, options: { fontSize: 18, bullet: true, breakLine: i < 2 } }))], 9.2, 4.68, 3.35, 1.65, { paraSpaceAfter: 4 });
-s.addNotes("[3:40–3:55]\nHata herkeste aynı değil. On kişinin yedisinde en fazla 1,3 atım, bir kişide ise 7,8. Alttaki kutulara bakın: aynı kişide önden hata yalnız 1,3; sorun telefon ve yan kamerada. O kayıtlarda baş dönük, saç yanağı örtüyor. Yani sistem her koşulda güvenilir değil; tıbbi cihaz da değil.\n(Sorulursa: tek kişiye dayandığı için bu bir gözlem, kanıtlanmış bir neden değil.)");
+s.addNotes("[3:30–3:45]\nHata herkeste aynı değil. On kişinin yedisinde en fazla 1,3 atım, bir kişide ise 7,8. Alttaki kutulara bakın: aynı kişide önden hata yalnız 1,3; sorun telefon ve yan kamerada. O kayıtlarda baş dönük, saç yanağı örtüyor. Yani sistem her koşulda güvenilir değil; tıbbi cihaz da değil.\n(Sorulursa: tek kişiye dayandığı için bu bir gözlem, kanıtlanmış bir neden değil.)");
 
 // 11 ----------------------------------------------------------------- demo + kapanış
 s = add("KOYU", "Şimdi canlı deneyelim");
@@ -304,7 +314,7 @@ T(s, "nisagwn.github.io/rppg", 0.7, 5.8, 4.0, 0.45, { fontSize: 20, bold: true, 
 ikili(s, "Sırada", "Gerçek telefonlarla,\nyeni kişilerde ölçüm", 5.3, 4.4, 3.7, 1.15, { h: { color: C.accent1 }, t: { fontSize: 18, color: C.background1 } });
 T(s, "Tıbbi cihaz değildir; tanı için kullanılmaz.", 5.3, 5.8, 4.1, 0.45, { fontSize: 16, color: C.accent6, valign: "middle" });
 telefon(s, 9.5, 0.45, 6.4, "sonuc");
-s.addNotes("[3:55–4:40]\nŞimdi canlı deneyelim. QR kodu okutup siz de açabilirsiniz. “Nabzımı ölç”e dokunuyorum; yüzüm aydınlık, hareketsiz duruyorum. Sinyal iyiyse ölçüm 15 saniye civarında kendisi bitiyor.\n(Ölçüm sürerken:) Sıradaki adım, gerçek telefonlarla yeni kişilerde ölçüm yapmak.\n(Sayı çıkınca:) Nabzım şu an ... görünüyor; parmaktaki oksimetre ... gösteriyor. Uygulama ölçümden sonra durumumu soruyor, ona göre kısa bir bilgi veriyor; altta HRV ve stres tahmini de çıkıyor. Teşekkür ederim, sorularınızı alabilirim.\n\nYEDEK: Canlı ölçüm çalışmazsa en fazla 10 saniye bekle, önceden çekilen demo videosunu (oksimetreyle birlikte) oynat ve bitir. Sağdaki ekran görüntüsündeki yüz gerçek bir kişi değil; yapay zekâ fotoğrafına yapay nabız eklenmiş videodur.\n\nBundan sonraki slaytlar sunulmaz; yalnız ilgili soru gelirse açılır. Slayt gösterisinde numarayı yazıp Enter'a bas: 12 dalga benzerliği, 13 doğruluk, 14 başka modeller, 15 veri sorunu, 16 uygulama hatası, 17 ağ ve eğitim.");
+s.addNotes("[3:45–4:40]\nŞimdi canlı deneyelim. QR kodu okutup siz de açabilirsiniz. “Nabzımı ölç”e dokunuyorum; yüzüm aydınlık, hareketsiz duruyorum. Sinyal iyiyse ölçüm 15 saniye civarında kendisi bitiyor.\n(Ölçüm sürerken:) Sıradaki adım, gerçek telefonlarla yeni kişilerde ölçüm yapmak.\n(Sayı çıkınca:) Nabzım şu an ... görünüyor; parmaktaki oksimetre ... gösteriyor. Uygulama ölçümden sonra durumumu soruyor, ona göre kısa bir bilgi veriyor; altta HRV ve stres tahmini de çıkıyor. Teşekkür ederim, sorularınızı alabilirim.\n\nYEDEK: Canlı ölçüm çalışmazsa en fazla 10 saniye bekle, önceden çekilen demo videosunu (oksimetreyle birlikte) oynat ve bitir. Sağdaki ekran görüntüsündeki yüz gerçek bir kişi değil; yapay zekâ fotoğrafına yapay nabız eklenmiş videodur.\n\nBundan sonraki slaytlar sunulmaz; yalnız ilgili soru gelirse açılır. Slayt gösterisinde numarayı yazıp Enter'a bas: 12 dalga benzerliği, 13 doğruluk, 14 başka modeller, 15 etiket kayması, 16 uygulama hatası ve gecikme, 17 ağ ve eğitim. Her ek slaytın başında hangi soruya cevap olduğu yazıyor.");
 
 // ==================================================================== ek slaytlar
 bolum = "Ek: sorular için";
@@ -314,8 +324,7 @@ const tablo = (s, rows, x, y, colW, rowH) => s.addTable(rows.map((r, i) => r.map
   { x, y, w: colW.reduce((a, b) => a + b, 0), colW, fontSize: 16, rowH, valign: "middle", border: { type: "solid", pt: 1, color: BG }, margin: [0.03, 0.1, 0.03, 0.1] });
 
 // 12 ----------------------------------------------------------------- kanıt
-s = add("EK", "Kamera, parmaktaki sensöre yakın bir ritim buluyor");
-const TD = csv(G("tipik_dalga.csv"));
+s = ek("Yüzden bulunan dalga gerçekten nabza benziyor mu?", "Kamera, parmaktaki sensöre yakın bir ritim buluyor");
 dalga(s, [["Parmaktaki sensör", TD.map((r) => +r.parmak)], ["Yüz videosu", TD.map((r) => +r.yuz)]], TD.map((r) => String(Math.round(+r.t))), 0.5, 1.5, 12.3, 3.75, [C.accent1, ACIK],
   { lineSize: 4, showLegend: true, legendPos: "t", legendFontSize: 18, catAxisHidden: false, catAxisLabelFrequency: 30, ...EKSEN("Zaman (saniye)"), catAxisLineShow: false, valAxisMinVal: -3, valAxisMaxVal: 3, catAxisLabelPos: "low", altText: "Yüz videosundan kestirilen dalga ile parmak PPG'si, 9 saniye" });
 [["0,96", "atım/dakika: bu kayıttaki ortalama hata"], ["0,97", "atım/dakika: 28 kaydın ortancası"]].forEach(([a, b], i) => {
@@ -323,10 +332,10 @@ dalga(s, [["Parmaktaki sensör", TD.map((r) => +r.parmak)], ["Yüz videosu", TD.
   T(s, b, 2.2 + i * 4.1, 5.6, 2.2, 0.8, { fontSize: 16, valign: "middle" });
 });
 T(s, "En iyisi değil, tipik bir telefon kaydı", 9.0, 5.6, 3.6, 0.8, { fontSize: 18, bold: true, color: C.text2, valign: "middle" });
-s.addNotes("Soru: \"Yüzden bulunan dalga gerçekten nabza benziyor mu?\"\nBu gerçek bir telefon kaydı. Kırmızı çizgi parmaktaki sensör, açık çizgi bizim yüzden bulduğumuz dalga. Birebir aynı değiller ama atım aralıkları benzer; nabız için gereken de bu. En iyi kaydı değil, tipik olanı seçtim.\n(Sorulursa: iki dalga, karşılaştırma için zamanda 0,33 saniye hizalandı; korelasyon 0,53.)");
+s.addNotes("Soru: \"Yüzden bulunan dalga gerçekten nabza benziyor mu?\"\nBu gerçek bir telefon kaydı. Kırmızı çizgi parmaktaki sensör, açık çizgi ince ayarlı modelin yüzden bulduğu dalga. Birebir aynı değiller ama atım aralıkları benzer; nabız için gereken de bu. En iyi kaydı değil, tipik olanı seçtim.\n(Sorulursa: iki dalga, karşılaştırma için zamanda 0,33 saniye hizalandı; korelasyon 0,53.)");
 
 // 13 ----------------------------------------------------------------- dağılım
-s = add("EK", "Telefon testinde ölçümlerin %92,8'i 5 atım içinde");
+s = ek("Ne kadar doğru?", "Telefon testinde ölçümlerin %92,8'i 5 atım içinde");
 { const { w, h } = png(G("dagilim.png")), H = 5.3;
   s.addImage({ path: G("dagilim.png"), x: 0.7, y: 1.5, w: H * w / h, h: H, altText: "4.746 pencerede yüz videosundan ölçülen nabız ile parmaktaki sensör", objectName: "Dağılım" }); }
 [[ACIK, "Fark en fazla 5 atım/dakika"], [C.accent1, "Fark 5 atımdan büyük"]].forEach(([c, t], i) => {
@@ -339,8 +348,8 @@ T(s, "Önden test 18 kişi, telefon/yan test 10 kişi; ikisi de 28 video. Hata b
 s.addNotes("Soru: \"Ne kadar doğru?\"\nHer nokta 10 saniyelik bir ölçüm. Çizgiye yakın olan nokta doğru demek. Kırmızı noktalar 5 atımdan fazla yanılanlar. Telefon testinde genel bir kayma yok; hata, bazı pencerelerdeki büyük yanılmalardan geliyor.\nKorelasyon kişiler arası nabız farkını da yansıttığı için tek başına doğruluk ölçütü değil.");
 
 // 14 ----------------------------------------------------------------- modeller
-s = add("EK", "Denediğim modeller içinde en düşük hata bizimkinde");
-const MOD = [["Klasik yöntem (POS)", "POS (yüz kırpıntısı)"], ["FactorizePhys, hazır", HAZIR], ["FacePhys, hazır", "FacePhys, hazır ağırlık"], ["FacePhys, ince ayarlı", "FacePhys, ince ayarlı"], ["Bizim: sıfırdan", "FactorizePhys, sıfırdan"], ["Bizim: ince ayar", "Bu çalışma"]].map(([a, k]) => [a, maeOf(TEL, k)]);
+s = ek("Hazır model kullandın, katkın ne? Daha yeni bir model denedin mi?", "En düşük hata ince ayarlı FactorizePhys'te");
+const MOD = [["Klasik yöntem (POS)", "POS (yüz kırpıntısı)"], ["FactorizePhys, hazır", HAZIR], ["FacePhys, hazır", "FacePhys, hazır ağırlık"], ["FacePhys, ince ayarlı", "FacePhys, ince ayarlı"], ["FactorizePhys, sıfırdan", "FactorizePhys, sıfırdan"], ["FactorizePhys, ince ayarlı", "Bu çalışma"]].map(([a, k]) => [a, maeOf(TEL, k)]);
 s.addChart(pres.charts.BAR, [{ name: "Ortalama hata", labels: MOD.map((r) => r[0]), values: MOD.map((r) => r[1]) }],
 { ...YAZI(), ...BASLIK("Telefon ve yan kamera: ortalama hata (atım/dakika)"), x: 0.6, y: 1.5, w: 7.6, h: 5.3, barDir: "bar", barGapWidthPct: 40, catAxisOrientation: "maxMin", chartColors: MOD.map((_, i) => THEME.colors[i === 5 ? "accent1" : i === 4 ? "accent2" : "accent3"]),
   altText: "Altı modelin telefon ve yan kamera testindeki ortalama hatası", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", valAxisHidden: true, showLegend: false });
@@ -351,25 +360,29 @@ sutun(s, [["Sıfırdan eğitim de yakın: 1,96", "Aradaki fark anlamlı değil (
   s.addShape(S.roundRect, { x: 8.62, y: 6.07, w: W + 0.16, h: H + 0.16, rectRadius: 0.06, fill: { color: "FFFFFF" }, objectName: "Logo zemini" });
   s.addImage({ path: M("logo_facephys.png"), x: 8.7, y: 6.15, w: W, h: H, altText: "FacePhys logosu (lisans koşulu)", objectName: "FacePhys logosu" });
   T(s, "p: kişi düzeyinde, Holm düzeltmeli", 8.9 + W, 6.15, 3.8 - W, H, { fontSize: 14, color: C.accent4, valign: "middle" }); }
-s.addNotes("Soru: \"Hazır model kullandın, katkın ne?\" ya da \"Daha yeni model denedin mi?\"\nHazır model telefonda 7,47 yanılıyor, bizim veriyle 1,64. Aynı ağı sıfırdan eğittiğimde de 1,96; yani belirleyici olan eğitim verisi görünüyor. 2026 tarihli FacePhys'i de ince ayarladım, 2,97 verdi. Ayrıca etiket kaymalarını buldum ve modeli tarayıcıya taşıyıp uçtan uca ölçtüm.\n(FacePhys logosu lisansı gereği gösteriliyor; silme.)");
+s.addNotes("Soru: \"Hazır model kullandın, katkın ne?\" ya da \"Daha yeni model denedin mi?\"\nHazır model telefonda 7,47 yanılıyor, ince ayardan sonra 1,64. Aynı ağı sıfırdan eğittiğimde de 1,96; yani belirleyici olan eğitim verisi görünüyor. 2026 tarihli FacePhys'i de ince ayarladım, 2,97 verdi. Ayrıca etiket kaymalarını buldum ve modeli tarayıcıya taşıyıp uçtan uca ölçtüm.\n(FacePhys logosu lisansı gereği gösteriliyor; silme.)");
 
 // 15 ----------------------------------------------------------------- etiket kayması
-s = add("EK", "İki kameranın etiketleri görüntüden kayıktı");
+s = ek("Veride sorun var mıydı?", "İki kameranın etiketleri görüntüden kayıktı");
 const nabiz = (t) => { const f = 2 * Math.PI * t / 0.75; return Math.sin(f) + 0.45 * Math.sin(2 * f - 0.9); };   // şematik, 80 atım/dk
 const te = Array.from({ length: 91 }, (_, i) => i / 30);
 [["Önden kamera", 0, "karşılaştırma ölçütü"], ["Telefon", 4, "yaklaşık 130 ms"], ["Yan USB kamera", 8, "yaklaşık 270 ms"]].forEach(([ad, k, t], i) => {
-  const y = 1.6 + i * 1.5;
-  kutu(s, 0.7, y, 7.6, 1.35, C.background2, `${ad} zemini`);
-  ikili(s, ad, t, 0.95, y, 2.2, 1.35, { h: { fontSize: 18, color: C.text2 }, t: { color: k ? C.accent2 : C.accent4 }, kutu: { valign: "middle" } });
-  dalga(s, [["Görüntüdeki nabız", te.map(nabiz)], ["Etiket (parmak sensörü)", te.map((x) => nabiz(x + k / 30))   /* etiket erken: CAMERA_SHIFT onu geciktirir */]], te.map(String), 3.2, y + 0.05, 5.0, 1.25, [C.accent1, C.accent2], { valAxisMinVal: -1.5, valAxisMaxVal: 1.5, altText: `${ad}: etiket ile görüntü arasındaki kayma, şematik` });
+  const y = 1.55 + i * 1.2;
+  kutu(s, 0.7, y, 7.6, 1.1, C.background2, `${ad} zemini`);
+  ikili(s, ad, t, 0.95, y, 2.2, 1.1, { h: { fontSize: 18, color: C.text2 }, t: { color: k ? C.accent2 : C.accent4 }, kutu: { valign: "middle" } });
+  dalga(s, [["Görüntüdeki nabız", te.map(nabiz)], ["Etiket (parmak sensörü)", te.map((x) => nabiz(x + k / 30))   /* etiket erken: CAMERA_SHIFT onu geciktirir */]], te.map(String), 3.2, y + 0.05, 5.0, 1.0, [C.accent1, C.accent2], { valAxisMinVal: -1.5, valAxisMaxVal: 1.5, altText: `${ad}: etiket ile görüntü arasındaki kayma, şematik` });
 });
-T(s, "Çizim şematiktir", 0.95, 6.2, 2, 0.3, { fontSize: 14, color: C.accent4, valign: "middle" });
-[[C.accent1, "Görüntüdeki nabız"], [C.accent2, "Etiket (parmak sensörü)"]].forEach(([c, t], i) => { cizgi(s, 3.35 + i * 2.3, 6.35, 0.35, 0, c, { width: 4 }); T(s, t, 3.8 + i * 2.3, 6.2, 2.3, 0.3, { fontSize: 14, valign: "middle" }); });
+T(s, "Çizim şematiktir", 0.95, 5.2, 2, 0.3, { fontSize: 14, color: C.accent4, valign: "middle" });
+[[C.accent1, "Görüntüdeki nabız"], [C.accent2, "Etiket (parmak sensörü)"]].forEach(([c, t], i) => { cizgi(s, 3.35 + i * 2.3, 5.35, 0.35, 0, c, { width: 4 }); T(s, t, 3.8 + i * 2.3, 5.2, 2.3, 0.3, { fontSize: 14, valign: "middle" }); });
+kutu(s, 0.7, 5.65, 7.6, 1.2, PANEL_KIRMIZI, "Açıklama zemini");
+T(s, [{ text: "Ne gösteriyor? ", options: { bold: true, color: C.background1 } },
+  { text: "Her satır bir kamera. Kırmızı çizgi görüntüdeki nabız, pembe çizgi o ana yazılmış sensör etiketi. Önden kamerada ikisi çakışıyor; telefonda etiket 4 kare, yan kamerada 8 kare önde. Kayık etiketle eğitilen model, dalgayı yanlış anda öğrenir.", options: { color: C.accent6 } }],
+  0.95, 5.65, 7.15, 1.2, { fontSize: 15, valign: "middle" });
 sutun(s, [["Nasıl buldum?", "Kamera başına 150 videoda görüntü ile etiketin en iyi örtüştüğü anı ölçtüm."], ["Neden gizli kalır?", "Nabız sayısı değişmez, yalnız dalganın zamanı kayar. Model ise dalgayı öğrenir."], ["Etkisi", "Etiketleri düzelttim. Hata 1,90'dan 1,71'e indi ama fark anlamlı değil (p = 0,49)."]], 8.8, 3.9);
-s.addNotes("Soru: \"Veride sorun var mıydı?\"\nMCD veri setinin üç kamerası aynı parmak sensörünü paylaşıyor. Önden kameraya göre telefonda 4 kare, yan kamerada 8 kare kayma ölçtüm. 270 milisaniye, nabız periyodunun yarısına yakın; yani yan kamerada etiket neredeyse ters duruyordu. Ayrıca bu veri setinin parmak sinyali diğerlerine göre ters işaretliydi; onu da çevirdim.\nDüzeltmenin doğruluğa katkısı istatistiksel olarak gösterilemedi.");
+s.addNotes("Soru: \"Veride sorun var mıydı?\"\nSlayt, aynı parmak sensörü etiketinin üç kamerada görüntüyle ne kadar örtüştüğünü gösteriyor. MCD veri setinin üç kamerası aynı parmak sensörünü paylaşıyor. Önden kameraya göre telefonda 4 kare, yan kamerada 8 kare kayma ölçtüm. 270 milisaniye, nabız periyodunun yarısına yakın; yani yan kamerada etiket neredeyse ters duruyordu. Ayrıca bu veri setinin parmak sinyali diğerlerine göre ters işaretliydi; onu da çevirdim.\nDüzeltmenin doğruluğa katkısı istatistiksel olarak gösterilemedi.");
 
 // 16 ----------------------------------------------------------------- uygulama hatası
-s = add("EK", "Uygulamanın hatası iki adımda 4,28'den 1,78'e indi");
+s = ek("Uygulamadaki hata neden düştü, modeli mi değiştirdin?", "Uygulamanın hatası iki adımda 4,28'den 1,78'e indi");
 s.addChart(pres.charts.BAR, [{ name: "Ortalama hata", labels: ["İlk ölçüm", "Bilgisayar boşken", "Doğru anla eşleşince"], values: [4.28, Math.round(LAG[0].MAE * 100) / 100, mae(UYG)] }],
 { ...YAZI(), ...BASLIK("Uygulamanın ortalama hatası (atım/dakika)"), x: 0.6, y: 1.5, w: 5.9, h: 4.1, barDir: "col", barGapWidthPct: 55, chartColors: ["accent3", "accent4", "accent1"].map((k) => THEME.colors[k]), altText: "Uygulama hatası: 4,28, 2,89 ve 1,78",
   showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", dataLabelFontSize: 18, valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 5, showLegend: false });
@@ -380,7 +393,7 @@ s.addChart(pres.charts.LINE, [{ name: "Ortalama hata", labels: LAG.map((r) => St
 s.addNotes("Soru: \"Uygulamadaki hata neden düştü, modeli mi değiştirdin?\"\nHayır, model aynı. İlk ölçümde bilgisayar meşguldü: boşken 4,28'den 2,89'a indi. Sonra her sonucu ait olduğu zamanla karşılaştırdım: 1,78. Bu eşleştirme ölçümü doğru yapar ama kullanıcının gördüğü gecikmeyi kaldırmaz.\nTest, masaüstü bilgisayarda kayıtlı 60 video kesitiyle yapıldı; gerçek telefonlarda yeni kişilerle henüz ölçmedim.");
 
 // 17 ----------------------------------------------------------------- ağ ve eğitim
-s = add("EK", "Küçük bir ağ, kare farklarını dalgaya çeviriyor");
+s = ek("Ağ nasıl çalışıyor, nasıl eğittin?", "Küçük bir ağ, kare farklarını dalgaya çeviriyor");
 for (let i = 4; i >= 0; i--) s.addImage({ path: G("foto_72.png"), x: 0.7 + i * 0.16, y: 2.1 - i * 0.12, w: 1.6, h: 1.6, altText: "Yüz karesi", objectName: `Kare ${i + 1}` });
 ikili(s, "161 kare", "yaklaşık 5,3 saniye", 0.7, 3.85, 2.4, 0.7, { h: { fontSize: 16, color: C.text1 } });
 [["Fark", "ardışık kareler", 3.6, 1.6, C.accent3, C.text1], ["3B evrişim", "uzay ve zaman birlikte", 5.65, 1.95, C.accent1, C.background1], ["Dikkat", "matris ayrıştırma ile", 8.05, 1.95, "7F1D1D", C.background1]].forEach(([h, t, x, w, z, c]) => {
