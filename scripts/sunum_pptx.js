@@ -250,14 +250,14 @@ s = add("KOYU", "Şimdi canlı deneyelim");
 s.addShape(S.roundRect, { x: 0.7, y: 1.6, w: 4.0, h: 4.0, rectRadius: 0.1, fill: { color: "FFFFFF" }, objectName: "QR zemini" });
 s.addImage({ path: path.join(ROOT, "docs", "mobil_qr.png"), x: 0.9, y: 1.8, w: 4.84, h: 4.84, sizing: { type: "crop", x: 0.62, y: 0.62, w: 3.6, h: 3.6 }, altText: "Uygulamanın QR kodu: nisagwn.github.io/rppg", objectName: "QR kodu" });
 T(s, "nisagwn.github.io/rppg", 0.7, 5.8, 4.0, 0.45, { fontSize: 20, bold: true, color: C.background1, align: "center" });
-["QR kodu okut", "“Nabzımı ölç”e dokun", "20 saniye hareketsiz kal"].forEach((t, i) => {
+["QR kodu okut", "“Nabzımı ölç”e dokun", "15–20 saniye hareketsiz kal"].forEach((t, i) => {
   s.addText(String(i + 1), { shape: S.ellipse, x: 5.3, y: 1.7 + i * 0.85, w: 0.6, h: 0.6, margin: 0, align: "center", valign: "middle", bold: true, fontSize: 20, color: C.text2, fill: { color: C.accent5 }, objectName: `Adım ${i + 1}` });
   T(s, t, 6.1, 1.7 + i * 0.85, 3.4, 0.6, { fontSize: 22, color: C.background1, valign: "middle" });
 });
 ikili(s, "Sırada", "Gerçek telefonlarla,\nyeni kişilerde ölçüm", 5.3, 4.4, 3.7, 1.15, { h: { color: C.accent5 }, t: { fontSize: 18, color: C.background1 } });
 T(s, "Tıbbi cihaz değildir; tanı için kullanılmaz.", 5.3, 5.8, 4.1, 0.45, { fontSize: 16, color: C.accent6, valign: "middle" });
 telefon(s, 9.5, 0.45, 6.4);
-s.addNotes("[3:35–4:25]\nŞimdi canlı deneyelim. QR kodu okutup siz de açabilirsiniz. “Nabzımı ölç”e dokunuyorum; yüzüm aydınlık, 20 saniye hareketsiz duruyorum.\n(Ölçüm sürerken:) Sıradaki adım, gerçek telefonlarla yeni kişilerde ölçüm yapmak.\n(Sayı çıkınca:) Nabzım şu an ... görünüyor. Teşekkür ederim, sorularınızı alabilirim.\n\nYEDEK: Canlı ölçüm çalışmazsa en fazla 10 saniye bekle, sağdaki ekran görüntüsünü göster ve bitir. Bu görüntüdeki yüz gerçek bir kişi değil, sentetik test videosudur.\n\nBundan sonraki slaytlar sunulmaz; yalnız ilgili soru gelirse açılır. Slayt gösterisinde numarayı yazıp Enter'a bas: 11 doğruluk, 12 başka modeller, 13 veri sorunu, 14 uygulama hatası, 15 ağ ve eğitim.");
+s.addNotes("[3:35–4:25]\nŞimdi canlı deneyelim. QR kodu okutup siz de açabilirsiniz. “Nabzımı ölç”e dokunuyorum; yüzüm aydınlık, hareketsiz duruyorum. Sinyal iyiyse ölçüm 15 saniye civarında kendisi bitiyor.\n(Ölçüm sürerken:) Sıradaki adım, gerçek telefonlarla yeni kişilerde ölçüm yapmak.\n(Sayı çıkınca:) Nabzım şu an ... görünüyor; parmaktaki oksimetre ... gösteriyor. Uygulama ölçümden sonra durumumu soruyor, ona göre kısa bir bilgi veriyor. Teşekkür ederim, sorularınızı alabilirim.\n\nYEDEK: Canlı ölçüm çalışmazsa en fazla 10 saniye bekle, önceden çekilen demo videosunu (oksimetreyle birlikte) oynat ve bitir. Sağdaki ekran görüntüsündeki yüz gerçek bir kişi değil, sentetik test videosudur.\n\nBundan sonraki slaytlar sunulmaz; yalnız ilgili soru gelirse açılır. Slayt gösterisinde numarayı yazıp Enter'a bas: 11 doğruluk, 12 başka modeller, 13 veri sorunu, 14 uygulama hatası, 15 ağ ve eğitim.");
 
 // ==================================================================== ek slaytlar
 bolum = "Ek: sorular için";
