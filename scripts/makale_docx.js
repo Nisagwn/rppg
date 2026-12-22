@@ -298,10 +298,13 @@ const body = [
     "onnxruntime-web ile ayrı bir iş parçacığında, WebAssembly ya da WebGPU üzerinde çalıştırılmıştır. Model 161 karelik pencereyi " +
     "düzenli aralıklarla işler. Ardışık çıktılar, i. örnekte wᵢ = sin²(π(i + ½)/160) ağırlığıyla üst üste eklenir; böylece parça " +
     "ortaları öne çıkar ve bağlamı kısa olan kenarlar bastırılır. Nabız, bu birleşik dalganın son 10 saniyesinden hesaplanır. Uygulamanın " +
-    "iki ölçüm kipi vardır (Şekil 6): 20 saniyelik ölçüm kaydı tamamlayıp tek bir değer verir, canlı izleme ise nabzı her saniye " +
-    "günceller. Bu makaledeki uçtan uca test canlı kipte yapılmıştır; 20 saniyelik kip ayrıca değerlendirilmemiştir."),
+    "iki ölçüm kipi vardır (Şekil 6). Tek ölçüm kipinde model kayıt sürerken çalışır; en az 12 saniye geçtiğinde sinyal-gürültü oranı " +
+    "3 dB'nin üzerindeyse ve art arda iki kestirim arasındaki fark 2 BPM'yi aşmıyorsa ölçüm erken biter, aksi halde 20 saniyede durur ve " +
+    "tek bir değer verilir. Sonuçtan sonra kullanıcıya ölçüm sırasındaki durumu (dinlenme, hareket, spor) sorulur ve değerin bu duruma göre " +
+    "genel bilgi niteliğinde bir yorumu gösterilir. Canlı izleme kipi nabzı her saniye günceller. Bu makaledeki uçtan uca test canlı kipte " +
+    "yapılmıştır; tek ölçüm kipinin süresi Bölüm 3.4'te kayıtlı videolarla incelenmiştir."),
   ...figure(FIG("mimari"), 580, "Şekil 5. Tarayıcı uygulamasının mimarisi. Altta, örtüşen model pencerelerinin ağırlıkları gösterilmiştir."),
-  ...figure(FIG("ekranlar"), TAM, "Şekil 6. Uygulamanın ekranları (sürüm 22). Testlerin yapıldığı sürüm 20'den sonra ölçüm yöntemi değişmemiştir. Girdi, gerçek bir kişi değil, 84 BPM'lik sentetik yüz videosudur."),
+  ...figure(FIG("ekranlar"), TAM, "Şekil 6. Uygulamanın ekranları (sürüm 22). Testlerin yapıldığı sürüm 20'den sonra canlı kipin ölçüm yöntemi değişmemiştir; sürüm 23'te tek ölçüme erken bitirme, sürüm 24'te durum sorusu eklenmiştir. Girdi, gerçek bir kişi değil, 84 BPM'lik sentetik yüz videosudur."),
 
   H2("2.7. Değerlendirme Düzeni ve İstatistiksel Analiz"),
   P("Pencere başına kestirilen nabız ŷᵢ, referans nabız yᵢ ve pencere sayısı N olmak üzere ortalama mutlak hata (MAE), kök ortalama kare " +
@@ -432,6 +435,11 @@ const body = [
   P("Zaman eşleştirmesi ölçümün doğru yapılmasını sağlar, ancak kullanıcının gördüğü gecikmeyi ortadan kaldırmaz. Modelin 80 yerine 40 " +
     "karede bir çalıştırılması gecikmeyi 2,20'den 1,83 saniyeye, ekranda o an görülen değerin hatasını da 2,89'dan 2,75 BPM'ye " +
     "düşürmüştür (kesit düzeyinde p < 0,001). Bu ayar, çıkarımın en fazla 600 ms sürdüğü cihazlarda kullanılmaktadır."),
+  P("Tek ölçüm kipinin süresi, 56 test videosundan ardışık 20 saniyelik 404 klip üzerinde incelenmiştir. Erken bitirme kuralı sonuçlar " +
+    "görülmeden sabitlenmiştir. Telefon ve yan USB kliplerinde (224 klip, 10 kişi) süre herkes için 12 saniyeye indirildiğinde 10 BPM'yi " +
+    "aşan hata oranı %3,1'den %9,8'e çıkmıştır. Erken bitirmede ortalama süre 16,4 saniye, MAE 1,94 BPM (20 saniyede 2,03; kişi düzeyinde " +
+    "p = 0,16) ve büyük hata oranı %3,1'dir. Ana testte ortalama süre 14,8 saniyedir. Anlamlı fark bulunmaması eşdeğerlik kanıtı " +
+    "olmadığından bu sonuç, erken bitirmenin sınanan kayıtlarda hatayı belirgin biçimde artırmadığı şeklinde yorumlanmalıdır."),
 
   H2("3.5. Kalan Hatanın Kaynağı"),
   P("60 kesitin her 10 saniyelik penceresinde üç nabız karşılaştırılmıştır: referans, çevrimdışı model ve modelden bağımsız çalışan POS. " +
