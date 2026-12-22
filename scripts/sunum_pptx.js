@@ -10,7 +10,7 @@ const pptxgen = require("pptxgenjs");
 const JSZip = require("jszip");
 
 const ROOT = path.join(__dirname, "..");
-const OUT = path.join(ROOT, "docs", "sunum.pptx");
+const OUT = process.env.SUNUM_OUT || path.join(ROOT, "docs", "sunum.pptx");
 const M = (f) => path.join(ROOT, "results", "makale", f);
 const csv = (p) => { const [h, ...l] = fs.readFileSync(p, "utf8").trim().split(/\r?\n/).map((x) => x.split(",")); return l.map((r) => Object.fromEntries(h.map((k, i) => [k, r[i]]))); };
 const csv2 = (p) => {                                   // tırnak içinde virgül olabilen tablolar
@@ -113,9 +113,11 @@ const adimX = (i) => 0.7 + i * 3.05, AW = 2.75;
   T(s, h, x + 0.62, 4.75, AW - 0.62, 0.5, { bold: true, fontSize: 22, color: C.text2, valign: "middle" });
   T(s, t, x, 5.4, AW, 0.75, { fontSize: 18 });
 });
-s.addImage({ path: G("yuz_kutu.png"), x: adimX(0), y: 1.7, w: AW, h: AW, altText: "Yüzü bulan kutu", objectName: "Yüz tespiti" });
+// Gerçek fotoğraf varsa 1. adımda o kullanılır (scripts/sunum_foto.py; depoya eklenmez), yoksa sentetik yüz
+const FOTO = fs.existsSync(G("foto_kutu.png")) && fs.existsSync(G("foto_72.png"));
+s.addImage({ path: G(FOTO ? "foto_kutu.png" : "yuz_kutu.png"), x: adimX(0), y: 1.7, w: AW, h: AW, altText: "Yüzü bulan kutu", objectName: "Yüz tespiti" });
 s.addShape(S.rect, { x: adimX(0) + 1.62, y: 3.32, w: 1.06, h: 1.06, fill: { color: C.background1 }, objectName: "Kırpıntı çerçevesi" });
-s.addImage({ path: G("yuz_72.png"), x: adimX(0) + 1.65, y: 3.35, w: 1.0, h: 1.0, altText: "72 × 72 piksellik yüz kırpıntısı", objectName: "72 × 72 kırpıntı" });
+s.addImage({ path: G(FOTO ? "foto_72.png" : "yuz_72.png"), x: adimX(0) + 1.65, y: 3.35, w: 1.0, h: 1.0, altText: "72 × 72 piksellik yüz kırpıntısı", objectName: "72 × 72 kırpıntı" });
 const tb = BD.map((r) => r.t);
 dalga(s, [["Modelin dalgası", BD.map((r) => +r.ham)]], tb, adimX(1) + 0.05, 2.1, AW - 0.1, 1.95, [C.accent4], { altText: "Modelin ürettiği ham nabız dalgası" });
 dalga(s, [["Süzülmüş dalga", BD.map((r) => +r.temiz)]], tb, adimX(2) + 0.05, 2.1, AW - 0.1, 1.95, [C.accent1], { altText: "Süzgeçten geçmiş nabız dalgası" });
@@ -123,8 +125,8 @@ dalga(s, [["Güç", BS.map((r) => +r.guc)]], BS.map((r) => String(Math.round(+r.
 [1, 2, 3].forEach((i) => ok(s, adimX(i) - 0.33, 2.9, C.accent2));
 T(s, "76,5", adimX(3) + 1.25, 1.85, 1.4, 0.6, { fontSize: 36, bold: true, color: C.accent2 });
 T(s, "atım/dakika", adimX(3) + 1.25, 2.48, 1.4, 0.3, { fontSize: 14 });
-T(s, "Örnek kayıt: sentetik yüz videosu, 30 saniye. Gerçek nabız 76,2 atım/dakika.", 0.7, 6.45, 11, 0.35, { fontSize: 16, color: C.accent4 });
-s.addNotes("[0:35–1:10]\nSistem dört adımda çalışıyor. Önce yüzü bulup küçük bir kareye indiriyoruz. Sonra bir sinir ağı, arka arkaya gelen karelerden nabız dalgasını çıkarıyor. Üçüncü adımda insan nabzı olamayacak frekansları süzüyoruz. Son adımda spektrumun tepesi bize nabzı veriyor. Bu örnekte gerçek nabız 76,2; sistem 76,5 buldu.");
+T(s, FOTO ? "1. adım: yapay zekâyla üretilmiş fotoğraf (yalnız yüz bulma ve kırpma). 2–4. adım: sentetik yüz videosu, 30 saniye; gerçek nabız 76,2." : "Örnek kayıt: sentetik yüz videosu, 30 saniye. Gerçek nabız 76,2 atım/dakika.", 0.7, 6.45, 11, 0.35, { fontSize: 16, color: C.accent4 });
+s.addNotes("[0:35–1:10]\nSistem dört adımda çalışıyor. Önce yüzü bulup küçük bir kareye indiriyoruz. Sonra bir sinir ağı, arka arkaya gelen karelerden nabız dalgasını çıkarıyor. Üçüncü adımda insan nabzı olamayacak frekansları süzüyoruz. Son adımda spektrumun tepesi bize nabzı veriyor. Bu örnekte gerçek nabız 76,2; sistem 76,5 buldu.\n(Sorulursa: ilk adımdaki fotoğraf yapay zekâyla üretildi ve yalnız yüz bulmayı gösteriyor; fotoğraf durağan olduğu için ondan nabız ölçülmez. Dalga ve spektrum sentetik videodan.)");
 
 // 4 ------------------------------------------------------------------ kanıt
 s = add("ICERIK", "Kamera, parmaktaki sensöre yakın bir ritim buluyor");
