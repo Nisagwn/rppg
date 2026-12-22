@@ -129,6 +129,9 @@ h1 { font-size: 17px; line-height: 1.15; margin: 0; font-weight: 700; letter-spa
 .progress[hidden] { display: none; }
 .progress div { height: 100%; width: 0; background: linear-gradient(90deg, #ff8a8a, var(--accent)); box-shadow: 0 0 10px var(--accent); transition: width 1s linear; }
 .stage:has(.progress:not([hidden])) .flip { bottom: 26px; }
+.progress.busy div { transition: none; background: linear-gradient(90deg, var(--accent) 0%, #ffb4b4 50%, var(--accent) 100%) 0 0 / 200% 100%;
+  animation: shimmer 1.1s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
 
 /* ------------------------------------------------------------ nabız monitörü (kompakt: solda sayı, sağda dalga) */
 .monitor {
@@ -336,6 +339,6 @@ footer a:hover { color: var(--text); }
   .help-body h3:first-child { margin-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .heart.steady, .live-chip i { animation: none; }
+  .heart.steady, .live-chip i, .progress.busy div { animation: none; }
   * { transition-duration: .01ms !important; }
 }

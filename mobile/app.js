@@ -772,7 +772,7 @@ function drawWave(now = performance.now()) {
 // Ölçüm bitti: çizgi durur, kalbin solunda sonuç ("72 BPM") yazar
 function drawResult(ctx, hx, w, h, dpr) {
   const val = els.hr.textContent;
-  if (!/^\d+$/.test(val)) return;
+  if (quick.on || !/^\d+$/.test(val)) return;    // tek ölçüm hesaplanırken ara değer sonuç gibi yazılmasın
   const big = Math.round(Math.min(22, h / (3.2 * dpr)) * dpr), small = Math.round(big * 0.5);
   ctx.save();
   ctx.font = `700 ${big}px system-ui, -apple-system, "Segoe UI", sans-serif`;
@@ -1214,9 +1214,11 @@ function quickCompute(early = false) {
   if (!early) for (let k0 = quick.nextK; k0 + DL_T <= kLast; k0 += hop) quick.queue.push(k0);
   quick.total = quick.queue.length;
   if (!quick.total && !dl.busy && !dl.acc.size) { quickFail("Kayıt çok kısa; tekrar deneyin"); return; }
+  // kayıt bitti: çubuk geri sarılmaz (yeniden ölçüyor gibi görünüyordu), dolu kalır ve "hesaplanıyor" parıltısı gösterir
   els.progressWrap.hidden = false;
-  els.progress.style.width = "0%";
-  setStatus("Hesaplanıyor…", "fair");
+  els.progressWrap.classList.add("busy");
+  els.progress.style.width = "100%";
+  setStatus("Sonuç hesaplanıyor…", "fair");
   const go = () => {
     if (quick.phase !== "hesap") return;
     if (dl.failed) quickFail(`Model açılamadı (${dl.failed})`);
@@ -1229,7 +1231,7 @@ function quickCompute(early = false) {
 function quickNext() {
   while (quick.queue.length) {
     const k0 = quick.queue.shift();
-    els.progress.style.width = `${(100 * (quick.total - quick.queue.length)) / quick.total}%`;
+    setStatus(`Sonuç hesaplanıyor… %${Math.round((100 * (quick.total - quick.queue.length)) / quick.total)}`, "fair");
     if (quickRun(k0)) return;                   // yüzün kaybolduğu bölüm: pencere atlanır, sıradakine geçilir
   }
   quickFinish();
@@ -1280,6 +1282,7 @@ function clearInterim() {                        // yarım kalan ölçümün ara
 }
 
 function quickEnd() {
+  els.progressWrap.classList.remove("busy");
   quick.on = false;
   quick.phase = "";
   quick.queue = [];
@@ -1289,6 +1292,7 @@ function quickEnd() {
   dl.acc.clear();
   dl.t0 = null;
   syncButtons();
+  if (wave.mode === "done") drawWave();          // hesap bitti: çizgideki sonuç etiketi artık çizilebilir
 }
 
 // ------------------------------------------------------------------ kamera
