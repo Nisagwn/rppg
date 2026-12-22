@@ -592,3 +592,22 @@ doğru zaman eşleştirmesiyle 1,78'e indi. Test kümeleri model seçiminde de k
   hesabı doğru çalışıyor; yüzdeki gürültü tabanı model dalgasından/yüz hattından geliyor.
 - **Açık iş:** HRV'nin geçerliliği sınanmadı. UBFC/PURE'un PPG etiketlerinden gerçek RMSSD'yi hesaplayıp model dalgasının RMSSD'siyle
   kişi düzeyinde karşılaştırmak gerekiyor (Bland–Altman, Wilcoxon). Sınanana kadar makalede HRV sonucu verilmez.
+
+### 3.34 Arayüz akıcılığı: sürekli monitör, sabit düzen, oksimetre kutusu gizli, v28 (23 Aralık 2026)
+
+- **Kullanıcı şikâyeti (v27):** çizgi akarken donuyordu; ölçüm başında "aranıyor" animasyonu ile gerçek dalga arasında kopma vardı;
+  sonuç gelince kartlar sonradan açılıp sayfayı kaydırıyordu; her ölçümden sonra "Oksimetre / saat (BPM)" kutusu çıkıyordu.
+- **Nedenler:** (1) çizginin başı en son model verisine yetişince duruyordu (`min(latest, …)`), model parçaları telefonda 1.3–3 s
+  arayla geliyor. (2) Kamera kilidinden sonra (2. s) `resetMeasurement` dalgayı baştan başlatıyordu. (3) Her yeni parça bütün dalgayı
+  yeniden süzüp z-puanladığı için ekrandaki geçmiş de değişiyordu. (4) Kartlar `hidden` idi; görüntü kutusunun en-boy oranı kamera
+  açılınca videoya göre değişiyordu. (5) Kanvasta `shadowBlur` her karede telefonda pahalı.
+- **Çözüm:** tek sürekli monitör: kalp çizginin ucunda, ölçüm başlar başlamaz düz çizgide yürür, veri gelince aynı çizgi dalgalanır.
+  Baş gerçek zaman hızında ilerler (en çok ±%15 düzeltme), veri gecikirse durmaz, çizgi yumuşakça düzleşir ve gecikme payı büyür.
+  Kalbin geçtiği örnekler sabitlenir (sonraki parça geçmişi değiştirmez). Kartlar ve dalga baştan görünür, görüntü kutusu sabit,
+  durum sorusu düğmelerin altında. Parlama `shadowBlur` yerine geniş yarı saydam çizgi, tuval en çok 2x yoğunlukta.
+  Oksimetre karşılaştırma kutusu ve yüz bölge kutuları yalnızca geliştirici modunda (`?gelistirici=1`); kullanıcı yüz köşelerini görür.
+- **Tarayıcı sınaması** (sentetik 84 BPM yüz, 390x780 görünüm): akış sırasında çizginin en uzun duruşu 55 ms (v27'de veri
+  aralarında saniyelerce duruyordu); kartların ve düğmenin dikey konumu ölçüm boyunca sabit, birikimli düzen kayması (CLS) 0.009;
+  tek ölçüm 84 BPM, canlı izleme ve model-hata senaryosu BAŞARILI; "Tekrar ölç" aynı kamerayla 84 BPM.
+- **Not:** 3x ekran yoğunluğu öykünmesinde bu dizüstü bilgisayarda kare aralıkları `DL_MAX_GAP`'i aşıp model pencereleri boş döndü
+  (v27'de de aynı); zayıf telefonlarda kare atlaması ölçümü bozabilir, ayrıca izlenmeli.
