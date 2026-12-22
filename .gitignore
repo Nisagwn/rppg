@@ -32,3 +32,6 @@ results/**/kismi_sonuclar.csv
 
 # FacePhys'ten ince ayarlı ağırlıklar: lisans gereği herkese açık depoya konmaz
 results/derin_ogrenme/kaggle_tur10_H/*.pth
+
+# Sunumdaki gerçek fotoğraftan üretilen görseller (scripts/sunum_foto.py)
+results/makale/sunum/foto_*.png
