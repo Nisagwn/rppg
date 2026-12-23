@@ -611,3 +611,17 @@ doğru zaman eşleştirmesiyle 1,78'e indi. Test kümeleri model seçiminde de k
   tek ölçüm 84 BPM, canlı izleme ve model-hata senaryosu BAŞARILI; "Tekrar ölç" aynı kamerayla 84 BPM.
 - **Not:** 3x ekran yoğunluğu öykünmesinde bu dizüstü bilgisayarda kare aralıkları `DL_MAX_GAP`'i aşıp model pencereleri boş döndü
   (v27'de de aynı); zayıf telefonlarda kare atlaması ölçümü bozabilir, ayrıca izlenmeli.
+
+### 3.35 Parmak modunda HRV şişiyordu: ham dalga ters yönlü, v36 (23 Aralık 2026)
+
+- **Sorun:** Flaşla parmakta kan arttıkça geçen ışık azalır; kameranın ham dalgası ters yönlüdür. Parmak modu tepeleri bu ters
+  dalgada arıyordu; tepe sanılan yer atımlar arasındaki düz bölgeydi, atım zamanları oynuyor ve RMSSD şişiyordu. Nabız (spektrum)
+  işaretten etkilenmez. v26 sınaması (3.33) parlaklığı atımla artan yapay videoyla yapıldığı için bunu göstermemişti.
+- **Sınama** (`mobile/dsp.js` + `hrv.js`, uygulamanın akışıyla; yapay parmak sinyali: 30 Hz, kare aralığı ±6 ms, dikrotik tümsekli
+  dalga, AC %0,83, IBI'de %4 sapma): nabız hatası 56/71/96/129 BPM'de ortalama 0,6 / 1,4 / 1,0 / 1,9 BPM (değişmedi).
+  RMSSD gerçek / önce / sonra: 39 / – / 36, 52 / 133 / 53, 40 / 67 / 51, 29 / 55 / 63 ms. 55–72 BPM'de düzeldi; 96 ve 129 BPM'de
+  hâlâ fazla (30 Hz'de dikrotik tümsek tepeyi kaydırıyor olabilir). AC %0,22 ve altında nabız da güvenilmez, uygulama "Sinyal zayıf" diyor.
+- **Düzeltme (v36):** parmak modunda analiz dalgası (`res.bvp`, 20 s'lik `vit.x`) işareti çevrilerek kullanılıyor.
+- **Tarayıcı sınaması yapılamadı:** Chrome'un sahte kamerası y4m'yi dosyanın kare hızından yavaş veriyor (30 fps dosya → 18 fps,
+  15 fps → 7,6 fps); video yavaş oynayınca nabız da düşük görünüyor. Bu düzenekle parmak modu ölçülemez. Gerçek telefonda,
+  oksimetreyle birlikte denenmeli.
