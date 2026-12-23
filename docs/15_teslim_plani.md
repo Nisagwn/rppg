@@ -25,10 +25,12 @@
 | Her videoda önceki ve sonraki hata | Makale Şekil 8, slayt 7 |
 | 20'ye yakın eğitimden en iyi ince ayar ve en iyi sıfırdan eğitim | Makale Tablo 3, slayt 6 | `scripts/sunum_pptx.js` | `scripts/makale_gorselleri.py` |
 | Nabız dalgası, spektrum, nabzın değişimi | Makale Şekil 9 (dalga: slayt 12) | `scripts/makale_ornek_dalga.py` |
-| Referansla uyum, gecikme, kişi ve kamera başına hata | Makale Şekil 10–12 (slayt 13, 16, 10) | `scripts/makale_gorselleri.py` |
+| Referansla uyum, gecikme, kişi ve kamera başına hata | Makale Şekil 10–12 (slayt 16, 10) | `scripts/makale_gorselleri.py` |
 | Grafikler (PowerPoint'te düzenlenebilir) | Slayt 3, 5–7, 10, 12, 14–17 | `scripts/sunum_pptx.js` |
 | Yüz görselleri ve renk büyütmeli GIF'ler (yapay zekâ fotoğrafı) | Makale Şekil 1, 4; slayt 2, 3, 17 | `scripts/sunum_foto.py` |
-| Adım grafikleri, kişi simgeleri, dağılım (kırmızı-siyah) | Slayt 3, 4, 13 | `scripts/sunum_gorselleri.py` |
+| 100 ölçümde kaç doğru: POS, hazır model, ince ayarlı (kare tablosu) | Slayt 13 | `scripts/sunum_pptx.js` (`test_kamera_tur5/test_ozet.csv`) |
+| Etiket kayması: önce/sonra ve görüntü–etiket uyumu | Slayt 15 | `scripts/sunum_pptx.js` (`VERI_KALITESI.md`) |
+| Adım grafikleri, kişi simgeleri (kırmızı-siyah) | Slayt 3, 4 | `scripts/sunum_gorselleri.py` |
 
 İsteğe bağlı: uygulamayı gerçek telefonda kullanırken çekilmiş bir fotoğraf (yüzü görünen kişinin izniyle).
 Veri setlerindeki kişilerin yüzleri lisans ve gizlilik nedeniyle kullanılmaz. `docs/canli_demo_arayuz.png` gerçek bir
