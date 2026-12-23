@@ -1593,12 +1593,15 @@ function stop(keepStatus = false) {
 // ------------------------------------------------------------------ ölçüm sırasında yönlendirme
 // Yüz kutusu (pico ölçeği) karenin kısa kenarına göre: MCD masaüstü kameralarında ~0.3, telefon kol boyunda ~0.4–0.5.
 // Küçük yüzde cilt pikseli az, sinyal gürültülü; kenara taşan yüzde kırpıntı eksik kalır.
-const FACE_MIN = 0.18, FACE_MAX = 0.8;
+const FACE_MIN = 0.18, FACE_MAX = 0.8, LOW_FPS = 20;
 function faceHint() {
   if (state.mode !== "face" || !state.bbox) return "";
   const W = els.work.width, H = els.work.height, b = state.bbox, r = b.w / Math.min(W, H), luma = meanLuma();
   if (luma < QUICK_MIN_LUMA) return "ışık yetersiz, yüzünüze önden ışık gelsin";
   if (luma > QUICK_MAX_LUMA) return "görüntü çok parlak";
+  // Loşta kamera pozlamayı uzatıp 30 yerine ~15 kare verir; görüntü eşiği geçecek kadar aydınlık olsa da nabız bozulur.
+  const ft = state.frameTimes, fps = ft.length > 15 ? (ft.length - 1) / (ft[ft.length - 1] - ft[0] || 1) : 30;
+  if (fps < LOW_FPS) return `kamera yavaşladı (${fps.toFixed(0)} kare/sn), ışığı artırın`;
   if (r < FACE_MIN) return "telefonu yüzünüze yaklaştırın";
   if (r > FACE_MAX) return "telefonu biraz uzaklaştırın";
   const m = 0.75 * b.w * (DL_BOX - 1);             // model kutusu (x1.5) kareden taşıyorsa
