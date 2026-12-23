@@ -440,12 +440,14 @@ function analyzeStep() {
     const long = dlSeries(KEEP_SEC);                // HRV ve kayan çizgi için son 20 s
     vit = { x: preprocessBvp(long.x), tEnd: long.t[long.t.length - 1] };
   } else {                                          // parmak: G ve R kanalından SNR'si yüksek olan
-    const cands = [1, 0].map((ch) => analyzeWindow(t, rgb, ch));
+    // Kan arttıkça geçen ışık azalır: ham dalga ters yönlüdür. Atım tepeleri (HRV, kayan çizgi) için çevrilir;
+    // spektrum, dolayısıyla nabız, işaretten etkilenmez.
+    const cands = [1, 0].map((ch) => analyzeWindow(t, rgb, ch)).map((r) => ({ ...r, bvp: r.bvp.map((v) => -v) }));
     const snrOf = (r) => windowSnr(BPM_GRID, r.spec, BPM_GRID[r.spec.indexOf(Math.max(...r.spec))]);
     const best = snrOf(cands[0]) >= snrOf(cands[1]) ? 0 : 1;
     res = cands[best];
     const v20 = S.filter((s) => s.rgb && s.t >= tEnd - KEEP_SEC), r20 = analyzeWindow(v20.map((s) => s.t), v20.map((s) => s.rgb), [1, 0][best]);
-    vit = { x: r20.bvp, tEnd: v20[0].t + (r20.n - 1) / DL_FS };
+    vit = { x: r20.bvp.map((v) => -v), tEnd: v20[0].t + (r20.n - 1) / DL_FS };
   }
 
   const m = valid.reduce((a, s) => a + s.motion, 0) / valid.length;
