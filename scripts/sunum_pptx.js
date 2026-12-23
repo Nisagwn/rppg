@@ -334,18 +334,33 @@ dalga(s, [["Parmaktaki sensör", TD.map((r) => +r.parmak)], ["Yüz videosu", TD.
 T(s, "En iyisi değil, tipik bir telefon kaydı", 9.0, 5.6, 3.6, 0.8, { fontSize: 18, bold: true, color: C.text2, valign: "middle" });
 s.addNotes("Soru: \"Yüzden bulunan dalga gerçekten nabza benziyor mu?\"\nBu gerçek bir telefon kaydı. Kırmızı çizgi parmaktaki sensör, açık çizgi ince ayarlı modelin yüzden bulduğu dalga. Birebir aynı değiller ama atım aralıkları benzer; nabız için gereken de bu. En iyi kaydı değil, tipik olanı seçtim.\n(Sorulursa: iki dalga, karşılaştırma için zamanda 0,33 saniye hizalandı; korelasyon 0,53.)");
 
-// 13 ----------------------------------------------------------------- dağılım
-s = ek("Ne kadar doğru?", "Telefon testinde ölçümlerin %92,8'i 5 atım içinde");
-{ const { w, h } = png(G("dagilim.png")), H = 5.3;
-  s.addImage({ path: G("dagilim.png"), x: 0.7, y: 1.5, w: H * w / h, h: H, altText: "4.746 pencerede yüz videosundan ölçülen nabız ile parmaktaki sensör", objectName: "Dağılım" }); }
-[[ACIK, "Fark en fazla 5 atım/dakika"], [C.accent1, "Fark 5 atımdan büyük"]].forEach(([c, t], i) => {
-  s.addShape(S.ellipse, { x: 7.5, y: 1.75 + i * 0.5, w: 0.24, h: 0.24, fill: { color: c }, objectName: "Renk anahtarı" });
-  T(s, t, 7.9, 1.67 + i * 0.5, 4.8, 0.4, { valign: "middle" });
+// 13 ----------------------------------------------------------------- doğruluk: 100 ölçümde kaç doğru
+s = ek("Ne kadar doğru?", "Telefonda 100 ölçümün 93'ü doğru çıkıyor");
+// ≤5 BPM yüzdesi, telefon / yan USB testi (results/derin_ogrenme/test_kamera_tur5/test_ozet.csv, Viterbi'li)
+const KO = csv2(path.join(ROOT, "results", "derin_ogrenme", "test_kamera_tur5", "test_ozet.csv"));
+const p5 = (y) => { const r = KO.find((q) => q["yöntem"] === y); if (!r) throw new Error(`test_ozet'te yok: ${y}`); return Math.round(+r["≤5 BPM %"]); };
+const WAF = [["Klasik yöntem (POS)", p5("POS (yüz kırpıntısı)+Viterbi"), ACIK, C.text1], ["Hazır model", p5("FactorizePhys PURE (hazır)+Viterbi"), ACIK, C.text1],
+  ["İnce ayarlı model", p5("FactorizePhys ince ayarlı (son epoch)+Viterbi"), "EF4444", C.accent1]];
+if (WAF[2][1] !== Math.round(+ST[TEL]["≤5BPM%"])) throw new Error("slayt 13: yüzdeler tablo_istatistik ile uyuşmuyor");
+const KARE = 0.25, ARA = 0.05;
+WAF.forEach(([ad, n, renk, yazi], w) => {
+  const x0 = 0.7 + w * 4.15, y0 = 2.35;
+  if (w === 2) kutu(s, x0 - 0.2, 1.6, 3.45 + 0.4, 4.6, PANEL_KIRMIZI, "Vurgu zemini");
+  T(s, ad, x0, 1.7, 3.45, 0.4, { fontSize: 20, bold: true, color: w === 2 ? C.background1 : C.text2 });
+  for (let k = 0; k < 100; k++) {
+    const r = Math.floor(k / 10), c = k % 10, dolu = k < n;
+    s.addShape(S.rect, { x: x0 + c * (KARE + ARA), y: y0 + r * (KARE + ARA), w: KARE, h: KARE, fill: { color: dolu ? renk : BG, transparency: dolu ? 0 : 100 },
+      line: dolu ? { type: "none" } : { color: "3A4150", width: 1 }, objectName: `${ad} ölçüm ${k + 1}` });
+  }
+  T(s, [{ text: String(n), options: { fontSize: 40, bold: true, color: yazi } }, { text: " / 100 doğru", options: { fontSize: 18, color: C.accent6 } }], x0, 5.4, 3.45, 0.7, { valign: "middle" });
 });
-tablo(s, [["", "Önden", "Telefon/yan"], ...[["Ortalama hata", "MAE_video", tr], ["5 atım içinde", "≤5BPM%", (v) => "%" + v.toFixed(1).replace(".", ",")], ["RMSE", "RMSE", tr], ["Korelasyon (r)", "r", tr], ["Ortalama sapma", "BA_sapma", (v) => (v < 0 ? "−" : "+") + tr(Math.abs(v))]]
-  .map(([ad, k, f]) => [ad, f(+ST[ANA][k]), f(+ST[TEL][k])])], 7.5, 3.0, [2.2, 1.45, 1.55], 0.46);
-T(s, "Önden test 18 kişi, telefon/yan test 10 kişi; ikisi de 28 video. Hata birimi atım/dakika.", 7.5, 6.05, 5.2, 0.6, { fontSize: 14, color: C.accent4 });
-s.addNotes("Soru: \"Ne kadar doğru?\"\nHer nokta 10 saniyelik bir ölçüm. Çizgiye yakın olan nokta doğru demek. Kırmızı noktalar 5 atımdan fazla yanılanlar. Telefon testinde genel bir kayma yok; hata, bazı pencerelerdeki büyük yanılmalardan geliyor.\nKorelasyon kişiler arası nabız farkını da yansıttığı için tek başına doğruluk ölçütü değil.");
+[0, 1].forEach((i) => ok(s, 0.7 + (i + 1) * 4.15 - 0.55, 3.75, C.accent1, 0.3));
+s.addShape(S.rect, { x: 0.7, y: 6.42, w: 0.22, h: 0.22, fill: { color: ACIK }, objectName: "Dolu kare" });
+s.addShape(S.rect, { x: 0.7 + 0.32, y: 6.42, w: 0.22, h: 0.22, fill: { color: BG, transparency: 100 }, line: { color: "3A4150", width: 1 }, objectName: "Boş kare" });
+T(s, [{ text: "Her kare 10 saniyelik bir ölçüm. ", options: { bold: true, color: C.text2 } },
+  { text: "Dolu kare: kameranın bulduğu nabız, parmaktaki sensörden en fazla 5 atım/dakika farklı. Boş kare: daha fazla şaştı.", options: {} }],
+  1.4, 6.33, 11.3, 0.4, { fontSize: 16, valign: "middle" });
+s.addNotes(`Soru: "Ne kadar doğru?"\nTelefon ve yan kamera testinde 4.746 ölçüm var; burada her kare 100 ölçümden biri. Kameranın bulduğu nabız, parmak sensöründen en fazla 5 atım farklıysa kare dolu. Klasik yöntem 100 ölçümün ${WAF[0][1]}'ünde, hazır model ${WAF[1][1]}'ında, ince ayarlı model ${WAF[2][1]}'ünde doğru.\n(Sorulursa: ortalama hata ${tr(mae(TEL))}, ölçümlerin yarısında hata 1 atımdan az (ortanca 0,97). Önden kamerada 100'de ${Math.round(+ST[ANA]["≤5BPM%"])}, ortalama hata ${tr(mae(ANA))}. Ortalama sapma ${tr(+ST[TEL].BA_sapma)}: genel bir kayma yok, hata bazı ölçümlerdeki büyük yanılmalardan geliyor. Ayrıntılı dağılım makalede Şekil 10.)`);
 
 // 14 ----------------------------------------------------------------- modeller
 s = ek("Hazır model kullandın, katkın ne? Daha yeni bir model denedin mi?", "En düşük hata ince ayarlı FactorizePhys'te");
@@ -363,23 +378,29 @@ sutun(s, [["Sıfırdan eğitim de yakın: 1,96", "Aradaki fark anlamlı değil (
 s.addNotes("Soru: \"Hazır model kullandın, katkın ne?\" ya da \"Daha yeni model denedin mi?\"\nHazır model telefonda 7,47 yanılıyor, ince ayardan sonra 1,64. Aynı ağı sıfırdan eğittiğimde de 1,96; yani belirleyici olan eğitim verisi görünüyor. 2026 tarihli FacePhys'i de ince ayarladım, 2,97 verdi. Ayrıca etiket kaymalarını buldum ve modeli tarayıcıya taşıyıp uçtan uca ölçtüm.\n(FacePhys logosu lisansı gereği gösteriliyor; silme.)");
 
 // 15 ----------------------------------------------------------------- etiket kayması
-s = ek("Veride sorun var mıydı?", "İki kameranın etiketleri görüntüden kayıktı");
-const nabiz = (t) => { const f = 2 * Math.PI * t / 0.75; return Math.sin(f) + 0.45 * Math.sin(2 * f - 0.9); };   // şematik, 80 atım/dk
-const te = Array.from({ length: 91 }, (_, i) => i / 30);
-[["Önden kamera", 0, "karşılaştırma ölçütü"], ["Telefon", 4, "yaklaşık 130 ms"], ["Yan USB kamera", 8, "yaklaşık 270 ms"]].forEach(([ad, k, t], i) => {
-  const y = 1.55 + i * 1.2;
-  kutu(s, 0.7, y, 7.6, 1.1, C.background2, `${ad} zemini`);
-  ikili(s, ad, t, 0.95, y, 2.2, 1.1, { h: { fontSize: 18, color: C.text2 }, t: { color: k ? C.accent2 : C.accent4 }, kutu: { valign: "middle" } });
-  dalga(s, [["Görüntüdeki nabız", te.map(nabiz)], ["Etiket (parmak sensörü)", te.map((x) => nabiz(x + k / 30))   /* etiket erken: CAMERA_SHIFT onu geciktirir */]], te.map(String), 3.2, y + 0.05, 5.0, 1.0, [C.accent1, C.accent2], { valAxisMinVal: -1.5, valAxisMaxVal: 1.5, altText: `${ad}: etiket ile görüntü arasındaki kayma, şematik` });
+s = ek("Veride sorun var mıydı?", "Telefon ve yan kamerada etiket ile görüntü kayıktı");
+// Sol: yan kamerada düzeltmeden önce ve sonra (şematik, 80 atım/dk)
+const nabiz = (t) => { const f = 2 * Math.PI * t / 0.75; return Math.sin(f) + 0.45 * Math.sin(2 * f - 0.9); };
+const te = Array.from({ length: 76 }, (_, i) => i / 30);
+[["Önce: yan kamera", 8, "Etiket görüntüden 270 ms önde: neredeyse tersi", C.accent2], ["Sonra: 8 kare kaydırdım", 0, "Etiket görüntüyle aynı anda: iki çizgi üst üste", C.accent1]].forEach(([h, k, t, c], i) => {
+  const y = 1.6 + i * 2.05;
+  kutu(s, 0.7, y, 5.6, 1.85, C.background2, `${h} zemini`);
+  T(s, h, 0.95, y + 0.12, 5.2, 0.38, { fontSize: 18, bold: true, color: i ? C.accent1 : C.text2 });
+  dalga(s, [["Görüntüdeki nabız", te.map(nabiz)], ["Etiket", te.map((x) => nabiz(x + k / 30))]], te.map(String), 0.9, y + 0.5, 5.2, 0.95, [ACIK, c], { valAxisMinVal: -1.6, valAxisMaxVal: 1.6, altText: `${h}: görüntü ile etiket, şematik` });
+  T(s, t, 0.95, y + 1.45, 5.2, 0.32, { fontSize: 14, color: C.accent6 });
 });
-T(s, "Çizim şematiktir", 0.95, 5.2, 2, 0.3, { fontSize: 14, color: C.accent4, valign: "middle" });
-[[C.accent1, "Görüntüdeki nabız"], [C.accent2, "Etiket (parmak sensörü)"]].forEach(([c, t], i) => { cizgi(s, 3.35 + i * 2.3, 5.35, 0.35, 0, c, { width: 4 }); T(s, t, 3.8 + i * 2.3, 5.2, 2.3, 0.3, { fontSize: 14, valign: "middle" }); });
-kutu(s, 0.7, 5.65, 7.6, 1.2, PANEL_KIRMIZI, "Açıklama zemini");
-T(s, [{ text: "Ne gösteriyor? ", options: { bold: true, color: C.background1 } },
-  { text: "Her satır bir kamera. Kırmızı çizgi görüntüdeki nabız, pembe çizgi o ana yazılmış sensör etiketi. Önden kamerada ikisi çakışıyor; telefonda etiket 4 kare, yan kamerada 8 kare önde. Kayık etiketle eğitilen model, dalgayı yanlış anda öğrenir.", options: { color: C.accent6 } }],
-  0.95, 5.65, 7.15, 1.2, { fontSize: 15, valign: "middle" });
-sutun(s, [["Nasıl buldum?", "Kamera başına 150 videoda görüntü ile etiketin en iyi örtüştüğü anı ölçtüm."], ["Neden gizli kalır?", "Nabız sayısı değişmez, yalnız dalganın zamanı kayar. Model ise dalgayı öğrenir."], ["Etkisi", "Etiketleri düzelttim. Hata 1,90'dan 1,71'e indi ama fark anlamlı değil (p = 0,49)."]], 8.8, 3.9);
-s.addNotes("Soru: \"Veride sorun var mıydı?\"\nSlayt, aynı parmak sensörü etiketinin üç kamerada görüntüyle ne kadar örtüştüğünü gösteriyor. MCD veri setinin üç kamerası aynı parmak sensörünü paylaşıyor. Önden kameraya göre telefonda 4 kare, yan kamerada 8 kare kayma ölçtüm. 270 milisaniye, nabız periyodunun yarısına yakın; yani yan kamerada etiket neredeyse ters duruyordu. Ayrıca bu veri setinin parmak sinyali diğerlerine göre ters işaretliydi; onu da çevirdim.\nDüzeltmenin doğruluğa katkısı istatistiksel olarak gösterilemedi.");
+[[ACIK, "Görüntüdeki nabız"], [C.accent2, "Etiket (parmak sensörü)"]].forEach(([c, t], i) => { cizgi(s, 0.95 + i * 2.6, 5.8, 0.35, 0, c, { width: 4 }); T(s, t, 1.4 + i * 2.6, 5.65, 2.3, 0.3, { fontSize: 14, valign: "middle" }); });
+// Sağ: görüntü–etiket uyumu (POS–etiket korelasyonu, gecikme 0; her kamera 150 video; results/derin_ogrenme/VERI_KALITESI.md)
+s.addChart(pres.charts.BAR, [{ name: "Düzeltmeden önce", labels: ["Önden", "Telefon", "Yan kamera"], values: [0.30, -0.12, -0.26] }, { name: "Düzeltmeden sonra", labels: ["Önden", "Telefon", "Yan kamera"], values: [0.30, 0.14, 0.15] }],
+  { ...YAZI(), ...BASLIK("Görüntü ile etiketin uyumu (korelasyon)"), x: 6.7, y: 1.5, w: 6.0, h: 4.0, barDir: "col", barGrouping: "clustered", barGapWidthPct: 50,
+    chartColors: ["6B7280", "EF4444"], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "+0.00;−0.00;0.00", valAxisHidden: true, valAxisMinVal: -0.4, valAxisMaxVal: 0.42,
+    catAxisLabelPos: "low", catAxisLabelFontSize: 18, showLegend: true, legendPos: "b", altText: "Görüntü–etiket korelasyonu: telefonda −0,12'den +0,14'e, yan kamerada −0,26'dan +0,15'e" });
+T(s, "Sıfırın altı:\netiket görüntünün tersi", 6.85, 3.55, 2.1, 0.6, { fontSize: 14, color: C.accent2 });
+kutu(s, 6.7, 5.6, 6.0, 1.25, PANEL_KIRMIZI, "Sonuç zemini");
+T(s, [{ text: "Neden önemli? ", options: { bold: true, color: C.background1 } },
+  { text: "Eğitim videolarının %60'ı bu iki kameradan; model yanlış zamanlı dalgayı öğreniyordu. Düzeltince telefon testinde hata 1,90'dan 1,71'e indi (p = 0,49, kesin değil).", options: { color: C.accent6 } }],
+  6.95, 5.6, 5.6, 1.25, { fontSize: 15, valign: "middle" });
+s.addNotes("Soru: \"Veride sorun var mıydı?\"\nEvet. MCD veri setinde üç kamera aynı parmak sensörünü paylaşıyor, ama telefon ve yan kameranın etiketi görüntüye göre erken kaydedilmiş: telefonda 4 kare, yan kamerada 8 kare, yani 270 milisaniye. Bu, nabız periyodunun yarısına yakın; soldaki üst çizimde görüldüğü gibi etiket görüntünün neredeyse tersi oluyor. Sağdaki grafik bunu ölçüyor: düzeltmeden önce telefon ve yan kamerada uyum sıfırın altında, yani etiket ters. Etiketleri kaydırınca üçü de pozitif oldu.\n(Sorulursa: her kamerada 150 videoda görüntüden klasik yöntemle çıkan dalga ile etiketi kaydırarak en iyi örtüştüğü anı buldum. Önden kameranın kendisi de 3 kare kayık ama bu beklenen: kan parmağa yüzden geç ulaşır, test etiketleri de bu hizada. Ayrıca bu veri setinin parmak sinyali ters işaretliydi, onu da çevirdim. Düzeltmenin hataya katkısı istatistiksel olarak kesin değil.)");
 
 // 16 ----------------------------------------------------------------- uygulama hatası
 s = ek("Uygulamadaki hata neden düştü, modeli mi değiştirdin?", "Uygulamanın hatası iki adımda 4,28'den 1,78'e indi");
