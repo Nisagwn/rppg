@@ -13,7 +13,7 @@ import pandas as pd  # noqa: E402
 OUT = os.path.join(os.path.dirname(__file__), "..", "results", "makale")
 ORDER = ["POS (yüz kırpıntısı)", "FactorizePhys, PURE hazır ağırlık", "FacePhys, hazır ağırlık", "FacePhys, ince ayarlı",
          "FactorizePhys, sıfırdan", "Bu çalışma"]
-NAMES = ["POS", "FactorizePhys, hazır", "FacePhys, hazır", "FacePhys, ince ayarlı", "Bizim: sıfırdan eğitim", "Bizim: ince ayar"]
+NAMES = ["POS", "FactorizePhys, hazır", "FacePhys, hazır", "FacePhys, ince ayarlı", "FactorizePhys, sıfırdan", "FactorizePhys, ince ayarlı"]
 RENK = {"Bu çalışma": "#E4572E", "FactorizePhys, sıfırdan": "#0F766E"}
 
 
@@ -36,6 +36,9 @@ def main():
         ax.tick_params(labelsize=9, left=False)
         ax.spines[["top", "right", "left"]].set_visible(False)
     axes[0].set_yticks([-i for i in range(len(NAMES))], NAMES)
+    for lab, key in zip(axes[0].get_yticklabels(), ORDER):   # bu çalışmada eğitilen iki model kalın ve renkli
+        if key in RENK:
+            lab.set_fontweight("bold"); lab.set_color(RENK[key])
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "sekil_yontemler.png"))
 

@@ -367,7 +367,7 @@ const body = [
     ["FactorizePhys, ince ayarlı (bu çalışma)", `**${f(K.MAE_video)}**`, `**${ozGa(K)}**`, "–", "–"],
   ], [4000, 1250, 2350, 900, 1000]),
   caption("Tablo 3. Yöntemlerin MAE'si (BPM). Sabit kestirici dışındaki yöntemlerin tümünde Viterbi kullanılmıştır. p: ince ayarlı modelle kişi düzeyinde eşleştirilmiş Wilcoxon testi."),
-  ...figure(FIG("yontemler"), TAM, "Şekil 7. Yöntemlerin kişi başına MAE'si ve %95 güven aralığı. POS, yüz kırpıntısı üzerinde hesaplanmıştır. Bu çalışmada eğitilen iki model renkli gösterilmiştir; FacePhys sonuçları Bölüm 3.3'te ele alınmıştır."),
+  ...figure(FIG("yontemler"), TAM, "Şekil 7. Yöntemlerin kişi başına MAE'si ve %95 güven aralığı. POS, yüz kırpıntısı üzerinde hesaplanmıştır. Bu çalışmada eğitilen iki model (FactorizePhys, ince ayarlı ve sıfırdan) renkli ve kalın gösterilmiştir; FacePhys sonuçları Bölüm 3.3'te ele alınmıştır."),
   ...figure(FIG("eslesmis"), TAM, "Şekil 8. Hazır ağırlıklardan ince ayara geçişte her test videosunun hatası. İki koşulda da Viterbi kullanılmıştır."),
   P("Şekil 9, telefon ve yan USB testinden tipik bir kaydı göstermektedir. Kayıt, hatası 28 videonun medyanına (0,97 BPM) en yakın telefon " +
     "kaydı olarak seçilmiştir. Kestirilen dalganın biçimi parmak PPG'sinden yer yer ayrılsa da iki spektrumun tepesi birbirine yakındır ve " +
