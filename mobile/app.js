@@ -125,6 +125,7 @@ state.detector = ["pico", "yunet"].includes(params.get("yuz")) ? params.get("yuz
 state.picoMiss = 0;
 state.picoSkipUntil = -Infinity;
 
+// Adım 2 — YuNet yüz bulucusunu ayrı iş parçacığında (face_worker.js) açar ve sonuçlarını yüz kutusuna işler.
 function faceInit() {
   if (fd.worker || fd.failed || state.detector === "pico") return;
   try {
@@ -168,6 +169,7 @@ function faceRequest(tSec) {
   fd.worker.postMessage({ type: "detect", id: fd.id, rgba: img.data.buffer, w, h, thr: 0.5 }, [img.data.buffer]);
 }
 
+// Bulunan yüzü (pico ya da YuNet) yumuşatarak kutuya yazar ve "yüz en son ne zaman görüldü" bilgisini günceller.
 function applyDetection(f, tSec) {
   state.dc.hits++;
   state.bbox = smoothBox(state.bbox, f, state.bbox ? 0.3 : 1);
@@ -188,6 +190,7 @@ async function loadFaceDetector() {
 // 0.4–2.5 katı ölçekler taranır: IoU > 0.2 ile yüz kümesine girebilecek tespitler (0.45–2.24 kat) bu aralıkta kalır
 // ve ölçek ızgarası (minsize·1.1^k) korunur, yani yüzün tespiti tam taramayla aynıdır (20 MCD kesitinde 0 px fark).
 const DET_SCALE = 1.1, DET_TRACK_RANGE = [0.4, 2.5];
+// Adım 2 — pico ile yüz arar: kareyi griye çevirir, kaskadı çalıştırır, en güvenilir tespiti kare kutu olarak döndürür.
 function detectFace(d, W, H, track) {
   const gray = new Uint8Array(W * H);
   for (let i = 0, j = 0; i < gray.length; i++, j += 4) gray[i] = (2 * d[j] + 7 * d[j + 1] + d[j + 2]) / 10;
@@ -207,6 +210,7 @@ function detectFace(d, W, H, track) {
   return best && { x: best.c - best.sz / 2, y: best.r - best.sz / 2, w: best.sz, h: best.sz };
 }
 
+// Kutuyu eskisiyle yenisinin ağırlıklı ortalaması yapar; kutu kareden kareye titremez.
 function smoothBox(prev, cur, a = 0.15) {
   if (!prev) return { ...cur };
   const out = {};
@@ -214,12 +218,14 @@ function smoothBox(prev, cur, a = 0.15) {
   return out;
 }
 
+// Yüz kutusuna göre kesirle verilen bölgeyi (alın, yanak) piksel dikdörtgenine çevirir, kare dışına taşırmaz.
 function roiRect(box, [fx, fy, fw, fh], W, H) {
   const x = Math.max(0, Math.round(box.x + fx * box.w)), y = Math.max(0, Math.round(box.y + fy * box.h));
   const x2 = Math.min(W, Math.round(box.x + (fx + fw) * box.w)), y2 = Math.min(H, Math.round(box.y + (fy + fh) * box.h));
   return { x, y, w: Math.max(0, x2 - x), h: Math.max(0, y2 - y) };
 }
 
+// Dikdörtgendeki ortalama R, G, B (istenirse yalnız cilt pikselleri); parmak modunda nabız buradan çıkar.
 function meanRgb(d, W, r, skinOnly) {
   let R = 0, G = 0, B = 0, c = 0;
   for (let y = r.y; y < r.y + r.h; y++) {
@@ -275,6 +281,8 @@ function grayPatch(d, W, r) {                      // hareket indeksi için seyr
 }
 
 // ------------------------------------------------------------------ kare işleme
+// Her kamera karesinde çalışır: parlaklığı izler, 4 karede bir yüz arar (adım 2), bölge renklerini ve hareketi ölçer,
+// yüz kırpıntısını alır (adım 3) ve yeterince kare biriktiyse modele pencere gönderir (adım 4).
 function processFrame(tSec) {
   const v = els.video, W = els.work.width, H = els.work.height;
   if (!W || !H) return;
@@ -379,6 +387,7 @@ function drawOverlay(rois) {
 }
 
 // ------------------------------------------------------------------ analiz (saniyede bir)
+// Saniyede bir çalışır: tek ölçümde quickStep, canlıda analyzeStep; ardından teşhis satırını kaydeder.
 function analyze() {
   const reason = quick.on ? quickStep() : analyzeStep();
   const dc = state.dc;
@@ -389,6 +398,7 @@ function analyze() {
   state.dc = { frames: 0, face: 0, tries: 0, hits: 0, qmax: 0, pico: 0, yunet: 0 };
 }
 
+// Canlı ölçüm: son 10 s'lik birleşik dalgayı süzer (adım 6), spektrumdan ve takipten nabzı bulur (adım 7), ekrana yazar.
 // Dönüş: ölçüm yapılmadıysa nedeni ("kare_az", "yuz_yok", "isinma", "model_isinma"), yapıldıysa undefined
 function analyzeStep() {
   if (state.mode === "face" && dl.failed) {      // model yoksa tahmin gösterme
@@ -840,6 +850,7 @@ function drawHeart(ctx, x, y, dpr, now) {
 }
 
 // v: { x: z-puanlı dalga (30 Hz), tEnd }. hr null ise (sinyal zayıf) atım ve HRV aranmaz.
+// Kayan dalgayı ve atımları çizer, sinyal düzeyini gösterir, atımlardan HRV ve stres hesaplatır (deneysel).
 function showVitals(v, hr, snr, live) {
   if (!v || v.x.length < 2) return;
   waveUpdate(v.x, v.tEnd, hr ? findPeaks(v.x, DL_FS, hr) : [], live);
@@ -852,6 +863,7 @@ function showVitals(v, hr, snr, live) {
   renderHrv(vit.last, live && !h);
 }
 
+// HRV (RMSSD) ve stres kartlarını doldurur; geçerli değer yoksa "--" gösterir.
 function renderHrv(h, stale) {
   els.metrics.classList.toggle("stale", Boolean(h && stale));
   if (!h) {
@@ -950,6 +962,7 @@ const forcedEp = ["wasm", "webgpu"].includes(params.get("ep")) ? params.get("ep"
 const savedEp = () => { try { return localStorage.getItem(EP_KEY) || ""; } catch { return ""; } };
 const saveEp = (ep) => { try { localStorage.setItem(EP_KEY, ep); } catch { /* gizli sekme */ } };
 
+// Adım 4 — modeli açar: kayıtlı arka ucu (wasm/WebGPU) seçer, önceki deneme başarısızsa baştan dener.
 function dlInit() {
   if (dl.failed) {                              // önceki deneme başarısız: Başlat'a yeniden basılınca baştan dene
     dl.worker?.terminate();
@@ -962,6 +975,7 @@ function dlInit() {
   dlStart(ep);
 }
 
+// Model iş parçacığını (dl_worker.js) başlatır ve verilen arka uçla modeli yüklemesini ister.
 function dlStart(ep) {
   try {
     dl.worker = new Worker("dl_worker.js", { type: "module" });
@@ -998,6 +1012,7 @@ function dlTryGpu() {                          // arka planda WebGPU denemesi; �
   w.postMessage({ type: "load", ep: "webgpu", bench: true, model: selectedModel.key });
 }
 
+// Model iş parçacığından gelen mesajlar: "ready" (yüklendi), "error" (hata), "bvp" (bir pencerenin nabız dalgası).
 function dlMessage(e) {
   const m = e.data;
   if (m.type === "ready") {
@@ -1023,6 +1038,7 @@ function dlMessage(e) {
   }
 }
 
+// Yeni ölçüm için kırpıntıları ve birleşik dalgayı siler; geç gelen eski sonuçlar gen numarasıyla ayıklanır.
 function dlReset() {
   dl.gen++;
   dl.frames = [];
@@ -1032,7 +1048,8 @@ function dlReset() {
   dl.box = null;
 }
 
-function dlCapture(tSec) {                     // yüz kutusundan 72x72 RGB kırpıntı (tam çözünürlüklü kareden)
+// Adım 3 — yüz kutusunu x1.5 büyütür, ~1 s sabit tutar, tam çözünürlüklü kareden 72x72 RGB kırpıntı alıp belleğe ekler.
+function dlCapture(tSec) {
   const v = els.video, b = state.bbox, vw = v.videoWidth, vh = v.videoHeight, sc = vw / els.work.width;
   if (!dl.canvas) {
     dl.canvas = document.createElement("canvas");
@@ -1062,6 +1079,7 @@ function dlCapture(tSec) {                     // yüz kutusundan 72x72 RGB kır
   while (dl.frames.length && tSec - dl.frames[0].t > keep) dl.frames.shift();
 }
 
+// Adım 4 (canlı) — 161 karelik yeni pencere dolduysa 30 fps'ye hizalama planını çıkarır ve pencereyi modele gönderir.
 function dlSchedule() {
   if (!dl.ready || dl.busy || dl.frames.length < 2 || dl.t0 === null) return;
   const F = dl.frames, kLast = Math.floor((F[F.length - 1].t - dl.t0) * DL_FS);
@@ -1089,6 +1107,7 @@ function dlSchedule() {
   dl.worker.postMessage({ type: "run", px, ia: plan.ia, w: plan.w, T, k0, gen: dl.gen }, [plan.ia.buffer, plan.w.buffer]);
 }
 
+// Adım 5 — pencerenin dalgasını normalize edip Hann (sin²) ağırlığıyla birleşik dalgaya ekler: pencere ortası ağır basar.
 function dlAddBvp(k0, bvp, keepAll = false) {
   let m = 0, s = 0;
   for (const v of bvp) m += v;
@@ -1106,7 +1125,8 @@ function dlAddBvp(k0, bvp, keepAll = false) {
   for (const k of dl.acc.keys()) if (k < kMin) dl.acc.delete(k);
 }
 
-function dlSeries(winSec) {                    // son winSec saniyenin birleşik nabız dalgası (30 Hz)
+// Adım 5 — son winSec saniyenin birleşik nabız dalgası (30 Hz): ağırlıklı toplam / toplam ağırlık.
+function dlSeries(winSec) {
   if (!dl.acc.size) return null;
   const ks = [...dl.acc.keys()].sort((a, b) => a - b), kMax = ks[ks.length - 1];
   const t = [], x = [];
@@ -1121,6 +1141,7 @@ function dlSeries(winSec) {                    // son winSec saniyenin birleşik
 }
 
 // ------------------------------------------------------------------ hızlı ölçüm
+// Tek ölçümü (20 s) ya da araştırma kaydını (60 s) başlatır; kaydı onaysız başlatmaz.
 function quickStart(record = false) {
   if (state.running || state.mode !== "face") return;
   if (record && AUTOTEST === null && !window.confirm(
@@ -1232,6 +1253,7 @@ function quickWave() {
   if (e) waveUpdate(e.bvp, e.tEnd, snrLevel(e.snr) !== "bad" ? findPeaks(e.bvp, DL_FS, e.hr) : [], true);
 }
 
+// Kayıt bitti (20 s doldu ya da erken bitiş): kamerayı kapatır, kalan pencereleri sıraya koyup hesaplatır.
 function quickCompute(early = false) {
   quick.phase = "hesap";
   const F = dl.frames.slice();                  // stop() düğmeleri de "Hesaplanıyor…" durumuna geçirir
@@ -1256,6 +1278,7 @@ function quickCompute(early = false) {
   go();
 }
 
+// Sıradaki pencereyi modele gönderir; sıra bittiyse sonucu yazdırır (quickFinish).
 function quickNext() {
   while (quick.queue.length) {
     const k0 = quick.queue.shift();
@@ -1264,6 +1287,7 @@ function quickNext() {
   quickFinish();
 }
 
+// Adım 7 (tek ölçüm) — son nabzı ve sinyal kalitesini ekrana yazar, geçmişe ekler; sinyal zayıfsa sayı göstermez.
 function quickFinish() {
   const e = quickEstimate();
   if (!e || e.span < WIN_SEC - 1 / DL_FS - 1e-6) { quickFail("Yüz kaydın çoğunda bulunamadı; ışığı artırıp tekrar deneyin"); return; }
@@ -1294,6 +1318,7 @@ function quickFinish() {
   quickEnd();
 }
 
+// Ölçüm sonuçsuz bitti: kamerayı kapatır, ara değeri siler ve nedeni yazar.
 function quickFail(msg) {
   if (state.running) stop(true);
   clearInterim();
@@ -1346,6 +1371,8 @@ function cameraErrorMessage(error) {
   return messages[error?.name] || error?.message || "beklenmeyen bir tarayıcı hatası oluştu.";
 }
 
+// Adım 1 — beyaz dengesini ve odağı kilitler (pozlama değil): kameranın kendi ayarı rengi değiştirip nabzı bozmasın.
+// Kilit görüntüyü karartır ya da patlatırsa otomatiğe geri döner.
 async function lockCamera(track) {
   const caps = track.getCapabilities?.() || {}, cur = track.getSettings?.() || {};
   const want = [
@@ -1401,6 +1428,8 @@ function closeCamera() {
   els.stage.classList.remove("running", "preview");
 }
 
+// Adım 1 — kamerayı açar (640x480, 30 fps, ön/arka), yüz bulucuyu ve modeli yükler, her kare için processFrame'i,
+// saniyede bir analyze'ı çalıştırır.
 async function start() {
   if (state.running || state.starting) return;
   if (!navigator.mediaDevices?.getUserMedia) {
