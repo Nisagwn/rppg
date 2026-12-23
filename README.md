@@ -165,13 +165,21 @@ tamamlandığı varsayılmamalı. Örneğin PhysDrive denetiminde RGB–BVP zama
 
 - **Yüz modu (ön ya da arka kamera):** eğitilmiş model (5. tur FactorizePhys) + canlı ileri-Bayes nabız takibi. Yüz bulma: pico, bulamazsa YuNet.
 - **Nabzımı ölç:** ana düğme; model kayıt sürerken çalışır, ilk değer yaklaşık 12 saniyede görünür. Sinyal iyiyse 13–15 saniyede, değilse en geç 20 saniyede tek sonuç verir ([süre karşılaştırması](results/olcum_suresi/SONUCLAR.md)). **Canlı izle:** nabzı durdurulana kadar sürekli gösterir.
-- **Gelişmiş:** SNR, spektrum, CSV / ham veri / teşhis indirme ve araştırma kaydı.
+- **Gelişmiş (geliştirici modu):** SNR, kare hızı, spektrum, CSV / ham veri / teşhis indirme ve araştırma kaydı.
+  Normal ekranda gizlidir; adresin sonuna `?gelistirici=1` ekleyince görünür (`?gelistirici=0` kapatır).
 - **Araştırma kaydı (60 s):** açık onaydan sonra modelin gördüğü 72×72 yüz kırpıntılarını geçici bellekte toplar; kullanıcı indirirse `.rppgrec` dosyası oluşturur (yaklaşık 25–30 MB). Kayıt sırasında eklenen oksimetre BPM örnekleri zaman damgalı CSV'ye aktarılır; bunlar PPG dalgası veya eğitim etiketi değildir. Tek bir son BPM değeri eski test akışıyla kullanılabilir. Ayrıntı: [`kayıt akışı planı`](docs/12_kayit_akisi_plani.md).
 - **Arka uç seçimi:** ilk açılışta işlemci (wasm) ve ekran kartı (WebGPU) kısa bir denemeyle karşılaştırılır, en az 1.5 kat hızlıysa WebGPU kullanılır ve seçim hatırlanır (iki arka ucun çıktısı aynı: `mobile/test/webgpu_check.mjs`).
 - **Duruma göre bilgi:** sonuçtan sonra isteğe bağlı durum seçimi (dinleniyordum / hareketliydim / spor yaptım) ve kısa açıklama; teşhis değildir.
 - **Ölçüm geçmişi** (yalnızca bu tarayıcıda) ve ölçüm sırasında yönlendirme (yaklaşın / uzaklaşın / ortalayın / ışık).
+  v38'den beri kamera saniyede 20 karenin altına düşünce "kamera yavaşladı (… kare/sn), ışığı artırın" uyarısı da çıkar.
+  Loş ortamda kameralar pozlamayı uzatıp 30 yerine ~15 kare verir; görüntü yeterince aydınlık görünse de nabız sinyali zayıflar.
 - **Parmak modu (arka kamera + flaş):** temaslı PPG; yüz ölçümünü oksimetresiz doğrulamak için.
 - Oturum **CSV** olarak indirilebilir. Tüm hesaplama telefonda yapılır.
+
+**Yerelde çalıştırma:** `mobile/` klasörünü herhangi bir statik sunucuyla açın, örneğin
+`cd mobile && python -m http.server 8765`, sonra `http://localhost:8765/`. Kamera yalnızca `localhost` ya da HTTPS
+üzerinde çalışır. Bazı sunucular (Windows'ta `python -m http.server`) `.mjs` dosyalarını `text/plain` gönderir;
+v37'den beri service worker bunu düzeltir. İlk açılışta hata görürseniz sayfayı bir kez yenileyin.
 
 Sinyal işleme kodu ([`mobile/dsp.js`](mobile/dsp.js)) Python paketinin birebir karşılığı; testler aynı girdide
 1e-9 düzeyinde aynı sonucu doğrular.
@@ -299,5 +307,7 @@ tests/         pytest testleri (mobil node testleri: mobile/test/)
 | "Kamera açılamadı" | Kamerayı kullanan başka uygulamayı (Teams, Zoom) kapatın ya da `--camera 1` deneyin. |
 | "YÜZ BULUNAMADI" | Tarayıcı uygulamasında pico önden yüzlerde çalışır, kaçırılan karelerde YuNet devreye girer; yüzü kadraja alın ve ışığı artırın. Haar kaskadı yalnız klasik Python hattındadır. |
 | Nabız saçma değerlerde | 10 s ısınmayı bekleyin, hareketsiz durun, arkadan gelen ışıktan kaçının. |
+| Uygulamada sürekli "Sinyal zayıf" | Çoğunlukla ışık yetersiz: kamera loşta saniyede ~15 kareye düşer (uygulama "kamera yavaşladı" der). Işık yüze önden gelsin (pencereye ya da lambaya dönün), yüz çerçevenin ortasında olsun, kıpırdamayın. Eşik bilerek düşürülmez: zayıf sinyalde gösterilen nabız güvenilmez. Kare hızı ve SNR için `?gelistirici=1` ile **Gelişmiş** bölümüne bakın. |
+| "Model açılamadı" / "yüz dedektörü yüklenemedi" (yerelde) | Sayfayı yenileyin (yeni service worker `.mjs` türünü düzeltir). Sürmezse tarayıcı konsolunda `Failed to fetch dynamically imported module` hatasına bakın: sunucu `.mjs` dosyalarını JavaScript türüyle göndermiyordur. |
 | `cv2 ... CascadeClassifier` hatası | OpenCV 5 kurulmuş: `pip install "opencv-python>=4.8,<5"`. |
 | `pip install` hatası | Python 3.11 ya da 3.12 önerilir. |
