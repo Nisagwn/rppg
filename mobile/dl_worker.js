@@ -6,7 +6,7 @@
 // Arka uç: "wasm" (işlemci, varsayılan) ya da "webgpu" (ekran kartı). WebGPU paketi ~27 MB ve yalnızca istenince yüklenir;
 // app.js ikisini kısa bir denemeyle (bench_ms) karşılaştırıp hızlı olanı seçer. İki arka ucun çıktısı aynı
 // (test/webgpu_check.mjs: korelasyon 0.99999999, en büyük fark 0.0006).
-import { packWindow } from "./dl_pack.js";
+import { compensateExposure, packWindow } from "./dl_pack.js";
 import { selectModel } from "./model_selection.js";
 
 // Çok iş parçacığı SharedArrayBuffer ister; sayfa service worker'ın eklediği COOP/COEP başlıklarıyla yalıtılmışsa
@@ -56,9 +56,9 @@ self.onmessage = async (e) => {
       // Ana iş parçacığı yalnızca kırpıntıları ve enterpolasyon planını gönderir; tensör burada doldurulur.
       // Sürüm geçişinde (service worker yeni worker'ı eski sayfaya verir) eski sayfa hazır tensör gönderir.
       const frames = msg.frames || packWindow(msg.px, msg.ia, msg.w, msg.T, SIZE * SIZE);
-      const t0 = performance.now();
+      const t0 = performance.now(), expo = compensateExposure(frames, T, SIZE);
       const bvp = await infer(frames);
-      self.postMessage({ type: "bvp", k0: msg.k0, gen: msg.gen, bvp, ms: performance.now() - t0 }, [bvp.buffer]);
+      self.postMessage({ type: "bvp", k0: msg.k0, gen: msg.gen, bvp, ms: performance.now() - t0, expo }, [bvp.buffer]);
     }
   } catch (err) {
     self.postMessage({ type: "error", message: String(err?.message || err) });

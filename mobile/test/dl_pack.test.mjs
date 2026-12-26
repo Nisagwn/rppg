@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { packWindow, planWindow } from "../dl_pack.js";
+import { compensateExposure, packWindow, planWindow } from "../dl_pack.js";
 
 const P = 72 * 72, T = 161, FS = 30, MAX_GAP = 0.35;
 
@@ -73,4 +73,30 @@ test("yalnızca pencerenin karelerini seçer", () => {
   const F = frames(360, 9), plan = planWindow(F, F[0].t, 160, T, FS, MAX_GAP);
   assert.ok(plan.lo > 0 && plan.hi < F.length - 1);
   assert.ok(plan.hi - plan.lo + 1 <= T + 10);
+});
+
+// Sentetik pencere: arka plan 100, yüz 140 + nabız (%0.5); gain(i) bütün kareyi, bgOnly(i) yalnızca arka planı ölçekler
+function scene(gain, bgOnly = () => 1) {
+  const x = new Float32Array(3 * T * P);
+  for (let c = 0; c < 3; c++) for (let i = 0; i < T; i++) for (let p = 0; p < P; p++) {
+    const r = Math.floor(p / 72), q = p % 72, face = r >= 16 && r < 64 && q >= 18 && q < 54;
+    x[c * T * P + i * P + p] = gain(i) * (face ? 140 * (1 + 0.005 * Math.sin((2 * Math.PI * 1.2 * i) / FS)) : 100 * bgOnly(i));
+  }
+  return x;
+}
+const wobble = (i) => 1 + 0.04 * Math.sin((2 * Math.PI * 0.9 * i) / FS);
+
+test("pozlama telafisi: bütün kare oynuyorsa geri alınır, nabız kalır", () => {
+  const x = scene(wobble), clean = scene(() => 1);
+  assert.equal(compensateExposure(x, T, 72), true);
+  const at = 40 * 72 + 36, g = x[at] / clean[at];
+  for (let i = 0; i < T; i++) assert.ok(Math.abs(x[i * P + at] / clean[i * P + at] / g - 1) < 1e-5);
+});
+
+test("pozlama telafisi: sabit ışıkta ya da yalnızca arka plan oynarken girdi değişmez", () => {
+  for (const make of [() => scene(() => 1), () => scene(() => 1, wobble)]) {
+    const x = make(), before = x.slice();
+    assert.equal(compensateExposure(x, T, 72), false);
+    assert.deepEqual(x, before);
+  }
 });

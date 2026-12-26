@@ -32,3 +32,44 @@ export function packWindow(px, ia, w, T, P) {
   }
   return out;
 }
+
+// Otomatik pozlama telafisi: kameranın parlaklığı kendiliğinden oynatması (%1–3) nabızdan (~%0.5) büyüktür ve "sinyal zayıf"
+// sonucunun başlıca nedenidir. Pozlama bütün kareyi aynı oranda değiştirir, nabız ise arka planda yoktur: arka plan köşeleri ile
+// yüz birlikte oynuyorsa her kare arka plan parlaklığına göre ölçeklenir. Birlikte oynamıyorsa (hareketli arka plan, sabit ışık)
+// girdiye dokunulmaz. x: packWindow çıktısı [3, T, size, size], yerinde değişir. Dönüş: telafi uygulandı mı.
+export const EXPO_MIN_STD = 0.01, EXPO_MIN_CORR = 0.8, EXPO_HALF = 30;
+export function compensateExposure(x, T, size) {
+  const P = size * size, bg = new Float64Array(T), face = new Float64Array(T);
+  const edge = size / 8, top = Math.round((16 * size) / 72), side = [Math.round(size / 4), Math.round((3 * size) / 4)];
+  for (let i = 0; i < T; i++) {
+    let b = 0, nb = 0, f = 0, nf = 0;
+    for (let c = 0; c < 3; c++) {
+      const o = c * T * P + i * P;
+      for (let r = 0; r < size; r++) {
+        for (let q = 0; q < size; q++) {
+          if (r < top) { if (q < edge || q >= size - edge) { b += x[o + r * size + q]; nb++; } }
+          else if (r < size - 8 && q >= side[0] && q < side[1]) { f += x[o + r * size + q]; nf++; }
+        }
+      }
+    }
+    bg[i] = b / nb;
+    face[i] = f / nf;
+  }
+  const rel = (v) => Float64Array.from(v, (y, i) => {          // 2 s'lik hareketli ortalamaya göre oransal oynama
+    let s = 0;
+    for (let k = i - EXPO_HALF; k <= i + EXPO_HALF; k++) s += v[Math.min(T - 1, Math.max(0, k))];
+    return y / (s / (2 * EXPO_HALF + 1) || 1) - 1;
+  });
+  const a = rel(bg), h = rel(face), avg = (v) => v.reduce((p, y) => p + y, 0) / T, ma = avg(a), mh = avg(h);
+  let saa = 0, shh = 0, sah = 0;
+  for (let i = 0; i < T; i++) { saa += (a[i] - ma) ** 2; shh += (h[i] - mh) ** 2; sah += (a[i] - ma) * (h[i] - mh); }
+  if (Math.sqrt(saa / T) <= EXPO_MIN_STD || !(sah / Math.sqrt(saa * shh) > EXPO_MIN_CORR)) return false;
+  const med = Array.from(bg).sort((p, q) => p - q)[T >> 1];
+  for (let c = 0; c < 3; c++) {
+    for (let i = 0; i < T; i++) {
+      const g = med / (bg[i] || med), o = c * T * P + i * P;
+      for (let p = 0; p < P; p++) x[o + p] *= g;
+    }
+  }
+  return true;
+}
