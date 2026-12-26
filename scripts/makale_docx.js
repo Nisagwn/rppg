@@ -120,7 +120,7 @@ const sumT = (body, from = "t=1") => new MathSum({ children: body, subScript: [m
 const body = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 },
     children: [run("Telefon Tarayıcısında Çalışan Derin Öğrenme Tabanlı Temassız Nabız Ölçümü: Geliştirme ve Uçtan Uca Doğrulama", { size: 36, bold: true })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [run("Nisa Güven", { size: 22, bold: true })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [run("Hayrunnisa Güven", { size: 22, bold: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 },
     children: [run("Fırat Üniversitesi Teknoloji Fakültesi Yazılım Mühendisliği Bölümü", { size: 18, bold: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 280 }, children: [run("230541066@firat.edu.tr", { size: 18 })] }),
@@ -591,7 +591,7 @@ CITED.forEach((k, i) => {
 });
 
 const doc = new Document({
-  creator: "Nisa Güven", title: "Telefon Tarayıcısında Çalışan Derin Öğrenme Tabanlı Temassız Nabız Ölçümü", language: "tr-TR",
+  creator: "Hayrunnisa Güven", title: "Telefon Tarayıcısında Çalışan Derin Öğrenme Tabanlı Temassız Nabız Ölçümü", language: "tr-TR",
   styles: { default: { document: { run: { font: FONT, size: 24 } } } },
   numbering: { config: [
     { reference: "madde", levels: [{ level: 0, format: "bullet", text: "•", alignment: AlignmentType.LEFT,
