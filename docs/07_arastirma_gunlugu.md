@@ -637,3 +637,4 @@ doğru zaman eşleştirmesiyle 1,78'e indi. Test kümeleri model seçiminde de k
 - **Çözüm B, uzatma:** 20 s'de zayıfsa en çok 40 s. Sonuç veren klip telefon/USB'de %79,5 → %91,1, ana kümede %90,9 → %98,9;
   gösterilenlerin MAE'si 0,83 → 1,11 ve 0,65 → 0,78 BPM.
 - **Sınır:** nedenin kullanıcının kamerasında da bu olduğu ölçülmedi. [Ayrıntı](../results/zayif_sinyal/SONUCLAR.md)
+- **v40:** 40 s uzun bulundu, üst sınır 30 s yapıldı. Sonuç veren klip telefon/USB'de %89,3, ana kümede %95,5 (adım 40).

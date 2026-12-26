@@ -1,4 +1,4 @@
-# "Sinyal zayıf" neden çıkıyor, ne değişti? (v39)
+# "Sinyal zayıf" neden çıkıyor, ne değişti? (v39–v40)
 
 `python scripts/zayif_sinyal.py bozulma` ve `python scripts/zayif_sinyal.py uzatma`. Model tur5; uygulama SNR ≤ −1 dB'de sonuç göstermez.
 
@@ -47,6 +47,9 @@ Eşik aynı; son 20 s'lik pencere eşiği geçip art arda iki tahmin 2 BPM için
 |---|---:|---:|---:|---:|
 | Ana (88 klip) | 90,9 → 98,9 | 0,65 → 0,78 | 0 → 0 | 14,8 → 15,8 |
 | Telefon/USB (112 klip) | 79,5 → 91,1 | 0,83 → 1,11 | 0 → 2,0 | 16,5 → 19,0 |
+
+**v40: üst sınır 30 s.** 40 s kullanıcıya uzun geldi. Aynı koşudan (`uzatma.csv`) 30 s'de kesilince sonuç veren klip ana kümede %95,5,
+telefon/USB'de %89,3 (MAE 0,75 ve 1,10; ort. süre 15,4 ve 18,1 s); yavaş telefonda (adım 80) %92,0 ve %86,6.
 
 Bedeli: önceden sonuçsuz kalan zor ölçümler de gösterildiği için ortalama hata biraz artıyor.
 

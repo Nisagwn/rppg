@@ -37,8 +37,8 @@ Diğer deneylerde kullanılan veri setleri [aşağıda](#proje-deneylerinde-kull
 
 ## Güncel durum — 26 Aralık 2026
 
-**Uygulama v39: "Sinyal zayıf" daha seyrek.** Kameranın otomatik pozlamasından gelen parlaklık oynaması arka plana bakılarak geri alınıyor;
-20 saniyede sinyal zayıfsa ölçüm en çok 40 saniyeye uzuyor. Sonuç veren ölçüm oranı telefon/USB kliplerinde %80 → %91.
+**Uygulama v40: "Sinyal zayıf" daha seyrek.** Kameranın otomatik pozlamasından gelen parlaklık oynaması arka plana bakılarak geri alınıyor;
+20 saniyede sinyal zayıfsa ölçüm en çok 30 saniyeye uzuyor. Sonuç veren ölçüm oranı telefon/USB kliplerinde %80 → %89.
 Bu, kayıtlı videolarda ölçüldü; gerçek telefonda henüz ölçülmedi. [Deney ve sınırlar](results/zayif_sinyal/SONUCLAR.md)
 
 **2026 tarihli FacePhys de tur5'i geçmedi (10. tur H).** Bizim veriyle ince ayar hatasını yarıya indirdi (telefon/USB 5,93 → 2,97 BPM),
@@ -189,7 +189,7 @@ tamamlandığı varsayılmamalı. Örneğin PhysDrive denetiminde RGB–BVP zama
 "Ana ekrana ekle" ile uygulama gibi kullanılır ve sonra internetsiz açılır.
 
 - **Yüz modu (ön ya da arka kamera):** eğitilmiş model (5. tur FactorizePhys) + canlı ileri-Bayes nabız takibi. Yüz bulma: pico, bulamazsa YuNet.
-- **Nabzımı ölç:** ana düğme; model kayıt sürerken çalışır, ilk değer yaklaşık 12 saniyede görünür. Sinyal iyiyse 13–15 saniyede, değilse 20 saniyede tek sonuç verir; sinyal zayıfsa ölçüm en çok 40 saniyeye uzar ([süre karşılaştırması](results/olcum_suresi/SONUCLAR.md)). **Canlı izle:** nabzı durdurulana kadar sürekli gösterir.
+- **Nabzımı ölç:** ana düğme; model kayıt sürerken çalışır, ilk değer yaklaşık 12 saniyede görünür. Sinyal iyiyse 13–15 saniyede, değilse 20 saniyede tek sonuç verir; sinyal zayıfsa ölçüm en çok 30 saniyeye uzar ([süre karşılaştırması](results/olcum_suresi/SONUCLAR.md)). **Canlı izle:** nabzı durdurulana kadar sürekli gösterir.
 - **Gelişmiş (geliştirici modu):** SNR, kare hızı, spektrum, CSV / ham veri / teşhis indirme ve araştırma kaydı.
   Normal ekranda gizlidir; adresin sonuna `?gelistirici=1` ekleyince görünür (`?gelistirici=0` kapatır).
 - **Araştırma kaydı (60 s):** açık onaydan sonra modelin gördüğü 72×72 yüz kırpıntılarını geçici bellekte toplar; kullanıcı indirirse `.rppgrec` dosyası oluşturur (yaklaşık 25–30 MB). Kayıt sırasında eklenen oksimetre BPM örnekleri zaman damgalı CSV'ye aktarılır; bunlar PPG dalgası veya eğitim etiketi değildir. Tek bir son BPM değeri eski test akışıyla kullanılabilir. Ayrıntı: [`kayıt akışı planı`](docs/12_kayit_akisi_plani.md).

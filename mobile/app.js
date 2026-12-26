@@ -49,7 +49,7 @@ els.advanced.hidden = !DEV;
 // ?autotest kamerayı kendiliğinden açar ve araştırma kaydının onayını atlar: yalnızca yerel sunucuda ya da otomasyonla
 // açılmış tarayıcıda geçerli, yayındaki siteye verilen bir bağlantıyla çalışmaz.
 const AUTOTEST = ["localhost", "127.0.0.1"].includes(location.hostname) || navigator.webdriver ? params.get("autotest") : null;
-const VERSION = "v39";
+const VERSION = "v40";
 const selectedModel = selectModel(params.get("model"));
 document.getElementById("version").textContent = VERSION + (selectedModel.key === "pure" ? " · PURE S1" : "");
 
@@ -947,8 +947,8 @@ const DL_BOX_SEC = 1.0, DL_BOX_MOVE = 0.2;
 const QUICK_SEC = 20, REC_SEC = 60, QUICK_KEEP_SEC = 75, QUICK_MIN_LUMA = 45, QUICK_MAX_LUMA = 235, QUICK_MIN_SNR = -1;
 const QUICK_LIVE_MAX_MS = 1200, QUICK_REST_SEC = 4, QUICK_EARLY_SEC = 12, QUICK_EARLY_SNR = 3, QUICK_EARLY_DIFF = 2;
 // 20 s sonunda sinyal zayıfsa ölçüm bitmez, en çok QUICK_MAX_SEC'e uzar: son 20 s'lik pencere eşiği geçip art arda iki tahmin
-// uyuşunca biter. Eşik aynıdır; test videolarında sonuçsuz ölçüm telefon/USB'de %20 -> %9 (results/zayif_sinyal/SONUCLAR.md).
-const QUICK_MAX_SEC = 40;
+// uyuşunca biter. Eşik aynıdır; test videolarında sonuçsuz ölçüm telefon/USB'de %20 -> %11 (results/zayif_sinyal/SONUCLAR.md).
+const QUICK_MAX_SEC = 30;
 const quick = { on: false, phase: "", queue: [], t0: null, total: 0, sec: QUICK_SEC, record: false, done: false, t0Epoch: 0, refSamples: [],
   nextK: null, prevHr: null, agree: false, ext: false, gap: false, slow: 0, restUntil: 0 };   // sıradaki pencere, önceki tahmin, boşluk, art arda yavaş pencere
 window.__rppgQuick = quick; // tarayıcı testleri için
