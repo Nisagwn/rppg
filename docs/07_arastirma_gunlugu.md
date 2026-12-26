@@ -625,3 +625,15 @@ doğru zaman eşleştirmesiyle 1,78'e indi. Test kümeleri model seçiminde de k
 - **Tarayıcı sınaması yapılamadı:** Chrome'un sahte kamerası y4m'yi dosyanın kare hızından yavaş veriyor (30 fps dosya → 18 fps,
   15 fps → 7,6 fps); video yavaş oynayınca nabız da düşük görünüyor. Bu düzenekle parmak modu ölçülemez. Gerçek telefonda,
   oksimetreyle birlikte denenmeli.
+
+### 3.36 "Sinyal zayıf" şikâyeti: pozlama telafisi ve ölçümü uzatma, v39 (26 Aralık 2026)
+
+- **Şikâyet:** uygulama kullanıcının cihazında sürekli "Sinyal zayıf" veriyordu. v38'in yayını da GitHub'daki geçici bir hata yüzünden
+  başarısız olmuş, sitede v37 kalmıştı.
+- **Deney:** 40 MCD test kaydına yapay kamera bozulmaları. Düşük kare hızı az etkili (zayıf: webcam %0 → %5, telefon %20 → %25–30);
+  kareden kareye %3 parlaklık oynaması çok etkili (webcam %30, telefon %90). −1 dB eşiği doğru yerde, değiştirilmedi.
+- **Çözüm A, pozlama telafisi:** %3 oynamada zayıf oranı webcam %30 → %15, telefon %90 → %55 (kişi düzeyinde SNR p = 0,010, hata p = 0,084);
+  bozulmasız 40 kaydın yalnız birinde devreye girdi.
+- **Çözüm B, uzatma:** 20 s'de zayıfsa en çok 40 s. Sonuç veren klip telefon/USB'de %79,5 → %91,1, ana kümede %90,9 → %98,9;
+  gösterilenlerin MAE'si 0,83 → 1,11 ve 0,65 → 0,78 BPM.
+- **Sınır:** nedenin kullanıcının kamerasında da bu olduğu ölçülmedi. [Ayrıntı](../results/zayif_sinyal/SONUCLAR.md)

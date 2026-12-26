@@ -14,7 +14,32 @@ sinyal işlemeyle başlayıp derin öğrenmeye uzanıyor; sonunda telefonun tara
 
 ---
 
-## Güncel durum — 19 Aralık 2026
+## Veri seti
+
+Veri setleri bu pakette **yoktur**; hepsi internetten alınmıştır, kendi topladığımız veri yoktur. Uygulamadaki model (5. tur) şu üç
+veri setiyle eğitildi: toplam 3098 video, 634 kişi, 39,4 saat.
+
+| Veri seti | Eğitimde kullanılan | Bağlantı |
+|---|---|---|
+| **MCD-rPPG** (Egorov vd., 2025) | 3006 video; önden webcam, yan USB ve telefon kamerası, dinlenme ve egzersiz sonrası | https://huggingface.co/datasets/kyegorov/mcd_rppg (indirilen kopya: https://huggingface.co/datasets/akramic/mcd_rppg) |
+| **UBFC-rPPG** (Bobbia vd., 2019) | 34 kişi, webcam | https://sites.google.com/view/ybenezeth/ubfcrppg (indirilen kopya: https://huggingface.co/datasets/thachha901/UBFC) |
+| **PURE** (Stricker vd., 2014) | 58 oturum, 10 kişi, 6 hareket senaryosu | https://huggingface.co/datasets/Thinhnb29/PURE |
+
+- **İçerik:** her kayıtta kişinin yüz videosu ve aynı anda parmaktan ölçülen nabız dalgası (PPG) var. Model videodan bu dalgayı öğrenir.
+- **Ön işleme:** yüz bulunur, kutu 1,5 kat büyütülür, 72×72 RGB'ye küçültülür, 30 kare/s'ye örneklenir. MCD'nin PPG'si ters işaretli
+  olduğu için çevrilir. Yüzün karelerin yarısından azında bulunduğu videolar çıkarılır.
+- **Test:** 8 UBFC ve 10 MCD kişisi ayrıldı, eğitimde hiç kullanılmadı (28 ana test videosu, 28 telefon/USB videosu).
+- **İndirme:** `python scripts/dl_prepare.py --mcd 60 --ubfc 10`; elle indirme: [`docs/03_veri_seti_indirme.md`](docs/03_veri_seti_indirme.md).
+
+Diğer deneylerde kullanılan veri setleri [aşağıda](#proje-deneylerinde-kullanılan-eğitim-verileri).
+
+---
+
+## Güncel durum — 26 Aralık 2026
+
+**Uygulama v39: "Sinyal zayıf" daha seyrek.** Kameranın otomatik pozlamasından gelen parlaklık oynaması arka plana bakılarak geri alınıyor;
+20 saniyede sinyal zayıfsa ölçüm en çok 40 saniyeye uzuyor. Sonuç veren ölçüm oranı telefon/USB kliplerinde %80 → %91.
+Bu, kayıtlı videolarda ölçüldü; gerçek telefonda henüz ölçülmedi. [Deney ve sınırlar](results/zayif_sinyal/SONUCLAR.md)
 
 **2026 tarihli FacePhys de tur5'i geçmedi (10. tur H).** Bizim veriyle ince ayar hatasını yarıya indirdi (telefon/USB 5,93 → 2,97 BPM),
 ama tur5 1,64'te (kişi düzeyinde p = 0,004). Ana testte 1,46'ya karşı 1,10. Uygulama modeli değişmedi.
@@ -164,7 +189,7 @@ tamamlandığı varsayılmamalı. Örneğin PhysDrive denetiminde RGB–BVP zama
 "Ana ekrana ekle" ile uygulama gibi kullanılır ve sonra internetsiz açılır.
 
 - **Yüz modu (ön ya da arka kamera):** eğitilmiş model (5. tur FactorizePhys) + canlı ileri-Bayes nabız takibi. Yüz bulma: pico, bulamazsa YuNet.
-- **Nabzımı ölç:** ana düğme; model kayıt sürerken çalışır, ilk değer yaklaşık 12 saniyede görünür. Sinyal iyiyse 13–15 saniyede, değilse en geç 20 saniyede tek sonuç verir ([süre karşılaştırması](results/olcum_suresi/SONUCLAR.md)). **Canlı izle:** nabzı durdurulana kadar sürekli gösterir.
+- **Nabzımı ölç:** ana düğme; model kayıt sürerken çalışır, ilk değer yaklaşık 12 saniyede görünür. Sinyal iyiyse 13–15 saniyede, değilse 20 saniyede tek sonuç verir; sinyal zayıfsa ölçüm en çok 40 saniyeye uzar ([süre karşılaştırması](results/olcum_suresi/SONUCLAR.md)). **Canlı izle:** nabzı durdurulana kadar sürekli gösterir.
 - **Gelişmiş (geliştirici modu):** SNR, kare hızı, spektrum, CSV / ham veri / teşhis indirme ve araştırma kaydı.
   Normal ekranda gizlidir; adresin sonuna `?gelistirici=1` ekleyince görünür (`?gelistirici=0` kapatır).
 - **Araştırma kaydı (60 s):** açık onaydan sonra modelin gördüğü 72×72 yüz kırpıntılarını geçici bellekte toplar; kullanıcı indirirse `.rppgrec` dosyası oluşturur (yaklaşık 25–30 MB). Kayıt sırasında eklenen oksimetre BPM örnekleri zaman damgalı CSV'ye aktarılır; bunlar PPG dalgası veya eğitim etiketi değildir. Tek bir son BPM değeri eski test akışıyla kullanılabilir. Ayrıntı: [`kayıt akışı planı`](docs/12_kayit_akisi_plani.md).
@@ -307,7 +332,7 @@ tests/         pytest testleri (mobil node testleri: mobile/test/)
 | "Kamera açılamadı" | Kamerayı kullanan başka uygulamayı (Teams, Zoom) kapatın ya da `--camera 1` deneyin. |
 | "YÜZ BULUNAMADI" | Tarayıcı uygulamasında pico önden yüzlerde çalışır, kaçırılan karelerde YuNet devreye girer; yüzü kadraja alın ve ışığı artırın. Haar kaskadı yalnız klasik Python hattındadır. |
 | Nabız saçma değerlerde | 10 s ısınmayı bekleyin, hareketsiz durun, arkadan gelen ışıktan kaçının. |
-| Uygulamada sürekli "Sinyal zayıf" | Çoğunlukla ışık yetersiz: kamera loşta saniyede ~15 kareye düşer (uygulama "kamera yavaşladı" der). Işık yüze önden gelsin (pencereye ya da lambaya dönün), yüz çerçevenin ortasında olsun, kıpırdamayın. Eşik bilerek düşürülmez: zayıf sinyalde gösterilen nabız güvenilmez. Kare hızı ve SNR için `?gelistirici=1` ile **Gelişmiş** bölümüne bakın. |
+| Uygulamada sürekli "Sinyal zayıf" | Çoğunlukla ışık az ya da değişken: kamera pozlamayı sürekli ayarlar, parlaklık nabızdan çok oynar. v39 bunun bir kısmını telafi eder. Işık sabit olsun ve yüze önden gelsin (pencereye ya da lambaya dönün), yüz çerçevenin ortasında olsun, kıpırdamayın. Eşik bilerek düşürülmez: zayıf sinyalde gösterilen nabız güvenilmez. Kare hızı ve SNR için `?gelistirici=1` ile **Gelişmiş** bölümüne bakın. |
 | "Model açılamadı" / "yüz dedektörü yüklenemedi" (yerelde) | Sayfayı yenileyin (yeni service worker `.mjs` türünü düzeltir). Sürmezse tarayıcı konsolunda `Failed to fetch dynamically imported module` hatasına bakın: sunucu `.mjs` dosyalarını JavaScript türüyle göndermiyordur. |
 | `cv2 ... CascadeClassifier` hatası | OpenCV 5 kurulmuş: `pip install "opencv-python>=4.8,<5"`. |
 | `pip install` hatası | Python 3.11 ya da 3.12 önerilir. |

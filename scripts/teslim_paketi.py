@@ -16,7 +16,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DAHIL = ("rppg/", "scripts/", "mobile/", "tests/", "configs/", "kaggle/rppg_", "results/makale/",
          "results/derin_ogrenme/kaggle_tur5/last.pth", "results/derin_ogrenme/kaggle_tur5/SONUCLAR.md",
          "README.md", "requirements.txt", "pytest.ini", "CALISTIR.bat", "KURULUM_WINDOWS.bat", "kurulum.sh",
-         "docs/mimari_guncel.svg", "docs/mobil_qr.png")
+         "docs/mimari_guncel.svg", "docs/mobil_qr.png", "docs/03_veri_seti_indirme.md", "docs/07_arastirma_gunlugu.md",
+         "results/zayif_sinyal/", "results/olcum_suresi/SONUCLAR.md")
 GIZLI = re.compile(rb"hf_[A-Za-z0-9]{20,}|\"key\": *\"[0-9a-f]{32}\"|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}"
                    rb"|KGAT_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY")
 
