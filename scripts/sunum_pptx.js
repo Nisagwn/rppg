@@ -228,7 +228,7 @@ s = add("ICERIK", "Uygulama nasıl çalışıyor?");
 const AKIS = [["Kamera", "Saniyede 30 kare; ön ya da arka kamera"], ["Yüzü bul", "pico, bulamazsa YuNet; 4 karede bir"],
   ["Kırp", "Yüz kutusu × 1,5 → 72 × 72 piksel"], ["Model", "161 kareden 160 örneklik nabız dalgası (ONNX)"],
   ["Birleştir", "Üst üste binen pencereler, ortası ağır basar"], ["Süz", "Dakikada 42–210 atım dışı atılır"],
-  ["Nabız (BPM)", "Spektrumun tepesi; 12–15 s'de, en geç 20 s'de"]];
+  ["Nabız (BPM)", "Spektrumun tepesi; çoğunlukla 12–20 s'de"]];
 const AX = [0.7, 3.8, 6.9, 10.0], AW2 = 2.7, AH = 1.75, AY = [1.55, 3.85];
 const yer = (i) => (i < 4 ? [AX[i], AY[0]] : [AX[6 - i + 1], AY[1]]);    // yılan düzeni: üst satır sağa, alt satır sola
 AKIS.forEach(([h, t], i) => {
